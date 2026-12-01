@@ -12,7 +12,8 @@ rsmm enable bloodlust
 rsmm apply
 ```
 
-Settings live in `config.toml` (or the Settings panel in the desktop app);
+Change settings in game under Settings, then Mods, or in `config.toml` or the desktop
+app's Settings panel;
 the available fields and their ranges are declared in `config_schema.toml`.
 
 ## Requires hero capture

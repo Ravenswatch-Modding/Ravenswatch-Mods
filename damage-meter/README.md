@@ -112,7 +112,7 @@ etc. below to pin them yourself.
 
 ## Settings
 
-Edit `config.toml` next to this README (it ships with every key spelled out and
+Change settings in game under Settings, then Mods, except the four player name fields (`player_1` to `player_4`), which show read-only there. Or edit `config.toml` next to this README (it ships with every key spelled out and
 commented), or use the desktop app's mod settings panel. `rsmm install-loader`
 copies `config.toml` into the game; the loader reads only that file, so a key
 you delete falls back to the mod's built-in default, not to the schema's.
