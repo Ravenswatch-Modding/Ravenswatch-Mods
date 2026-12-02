@@ -1,0 +1,446 @@
+# Written by rsmm map-editor. Hand edits are fine; the editor reads this file back.
+
+[mod]
+enabled = false
+id          = "test-all-pois-storm-island"
+name        = "Test: every POI (Storm Island)"
+version     = "0.1.0"
+author      = "RSMM map editor"
+description = "A new map from Storm Island."
+license     = "MIT"
+tags        = ["maps", "generation"]
+# Every player loads the chapter's scenery from their own copy, so
+# everyone in the lobby needs this mod at the same version.
+experimental = true
+
+[[content]]
+kind    = "map"
+id      = "Test_All_Pois_StormIsland"
+base    = "Storm_Island"
+chapter = 1
+place   = { "new0" = "Storm_Island/64x64_Hill_Gnoll_Camp", "new1" = "Storm_Island/64x64_Pit_Crab_Camp", "new2" = "Storm_Island/64x64_Red_Pits_Neutral_Camp", "new3" = "Storm_Island/64x64_Ruins_Nest_Roc_Camp", "new4" = "Storm_Island/64x64_Ship_Wreck_Camp", "new5" = "Storm_Island/64x64_Sinbad_Roc_Quest_Cave_Entrance", "new6" = "Storm_Island/64x64_Storm_Island_Map_Boss_Update3", "new7" = "Storm_Island/64x64_Storm_Island_SubmergedPalace_Cultist_Camp", "new8" = "Storm_Island/64x64_Whale_Cemetery_Neutral_Camp", "new9" = "Storm_Island/Remote_Sinbad_Roc_Quest_Arena", "new10" = "Storm_Island/Underground_Crab_Mini_Boss_Den", "new11" = "Storm_Island/40x40_Crab_Mini_Boss_Den_Entrance_LiveOps", "new12" = "Storm_Island/40x40_Giant_Ruin_Crystal_Field", "new13" = "Storm_Island/40x40_Giant_Walkway_Neutral_Camp", "new14" = "Storm_Island/40x40_Giant_Whale_Skeleton_CrystalField", "new15" = "Storm_Island/40x40_Jinn_Boss_Shrine_Arena", "new16" = "Storm_Island/40x40_Nest_Roc_Camp", "new17" = "Storm_Island/40x40_Old_Reserve_Camp", "new18" = "Storm_Island/40x40_Pools_Crab_Camp", "new19" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Combat_Room_01", "new20" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Cursed_Room_01", "new21" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Gold_Room_01", "new22" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Mirror_Room_01", "new23" = "Storm_Island/40x40_Sinbad_Cyclop_Cave_Entrance", "new24" = "Storm_Island/40x40_Small_Wreck_Cultist_Camp", "new25" = "Storm_Island/40x40_Starting_Tile_Update3", "new26" = "Storm_Island/40x40_Storm_Island_Altar_Of_Heroes", "new27" = "Storm_Island/40x40_Storm_Island_Cauldron_T1", "new28" = "Storm_Island/40x40_Storm_Island_Cauldron_T2", "new29" = "Storm_Island/40x40_Storm_Island_Cauldron_T3", "new30" = "Storm_Island/40x40_Storm_Island_Grimoire_T1", "new31" = "Storm_Island/40x40_Storm_Island_Grimoire_T2", "new32" = "Storm_Island/40x40_Storm_Island_Grimoire_T3", "new33" = "Storm_Island/40x40_Storm_Island_Key_Keeper", "new34" = "Storm_Island/40x40_Storm_Island_Refugee_Camp_01", "new35" = "Storm_Island/40x40_Storm_Island_Wishing_Well_T1", "new36" = "Storm_Island/40x40_Storm_Island_Wishing_Well_T2", "new37" = "Storm_Island/40x40_Storm_Island_Wishing_Well_T3", "new38" = "Storm_Island/40x40_Survival_Neutral_Camp", "new39" = "Storm_Island/40x40_Tribal_Outpost_Gnoll_Camp", "new40" = "Storm_Island/40x40_Tumor_01", "new41" = "Storm_Island/6x6_Bleeding_01", "new42" = "Storm_Island/6x6_Blocker_01", "new43" = "Storm_Island/6x6_Blocker_Jars_01", "new44" = "Storm_Island/6x6_Crystal_01", "new45" = "Storm_Island/6x6_Dark_Hills_Refugee_01", "new46" = "Storm_Island/6x6_Healing_01", "new47" = "Storm_Island/6x6_Ruin_01", "new48" = "Storm_Island/6x6_StormIsland_CorpseMasterTile_01", "new49" = "Storm_Island/6x6_Storm_Island_Collectible_Key", "new50" = "Storm_Island/6x6_Storm_Island_Refugee_01", "new51" = "Storm_Island/6x6_Teleporter_01", "new52" = "Storm_Island/6x6_Wandering_Camp_01", "new53" = "Storm_Island/3x3_Blocker_01", "new54" = "Storm_Island/3x3_Blocker_Props_01", "new55" = "Storm_Island/3x3_Blocker_Props_02", "new56" = "Storm_Island/3x3_Crystal_01", "new57" = "Storm_Island/3x3_Crystal_02", "new58" = "Storm_Island/3x3_Storm_Island_Collectible_Key" }
+blank   = { height = 0.0 }
+
+[content.tilegen.kinds."Altar_Of_Heroes"]
+count = 0
+
+[content.tilegen.kinds."Camp"]
+count = 0
+
+[content.tilegen.kinds."Corpse_Master"]
+count = 0
+
+[content.tilegen.kinds."Crystal"]
+count = 0
+
+[content.tilegen.kinds."Fountain"]
+count = 0
+
+[content.tilegen.kinds."Key"]
+count = 0
+
+[content.tilegen.kinds."Key_Keeper"]
+count = 0
+
+[content.tilegen.kinds."Map_Boss"]
+count = 0
+
+[content.tilegen.kinds."Ruin"]
+count = 0
+
+[content.tilegen.kinds."Special"]
+count = 0
+
+[content.tilegen.kinds."Start"]
+count = 0
+
+[content.tilegen.kinds."Teleporter"]
+count = 0
+
+[content.tilegen.kinds."Thieves_Entrance"]
+count = 0
+
+[content.tilegen.kinds."Wandering_Camp"]
+count = 0
+
+[content.tilegen.fill]
+"3x3" = []
+"40x40" = []
+"64x64" = []
+"6x6" = []
+
+[content.tilegen.remove_slots]
+"25" = [-7.5, 20.000001907348633, 6.0]
+"26" = [52.0, 20.000001907348633, -32.0]
+"27" = [-14.5, 20.000001907348633, -77.5]
+"28" = [-157.5, 12.0, 100.5]
+"29" = [81.5, 4.000004768371582, 91.5]
+"30" = [168.5, 4.000004768371582, 158.5]
+"31" = [151.5, 4.000004768371582, 193.5]
+"32" = [126.5, 4.000004768371582, 193.5]
+"33" = [94.5, 4.000004768371582, 105.5]
+"34" = [189.0, 4.0, 64.52959442138672]
+"35" = [196.5, 0.0, 42.5]
+"36" = [173.5, 0.0, -13.5]
+"37" = [198.0, 0.0, -48.5]
+"38" = [139.0, 8.0, -16.5]
+"39" = [52.5, 20.0, 63.5]
+"40" = [-38.5, 20.0, 91.5]
+"41" = [-66.5, 20.0, 34.5]
+"42" = [33.5, 20.0, -18.5]
+"43" = [57.5, 20.0, -1.5]
+"44" = [-93.5, 24.0, 35.5]
+"45" = [-109.5, 24.0, -12.5]
+"46" = [-151.5, 24.0, 18.5]
+"47" = [-103.5, 11.999999046325684, -58.5]
+"48" = [-148.5, 11.999999046325684, -58.5]
+"49" = [-118.5, 11.999999046325684, -48.0]
+"50" = [-143.0, 8.0, -78.0]
+"51" = [-188.5, 8.0, -86.5]
+"52" = [-149.5, 8.0, -158.5]
+"53" = [-174.5, 8.0, -160.5]
+"54" = [-84.0, 12.0, -162.5]
+"55" = [-29.5, 12.0, -192.0]
+"56" = [-45.0, 12.0, -93.5]
+"57" = [13.5, 12.0, -158.5]
+"58" = [11.5, 12.0, -186.5]
+"59" = [102.5, 4.000003814697266, -158.49998474121094]
+"60" = [49.5, 4.000003814697266, -112.49998474121094]
+"61" = [43.0, 4.000003814697266, -141.99998474121094]
+"62" = [163.5, 0.0, -113.49998474121094]
+"63" = [36.5, 4.000004768371582, 143.5]
+"64" = [9.924396514892578, 4.0, 192.58311462402344]
+"65" = [86.0, 4.000004768371582, 187.5]
+"66" = [66.5, 4.000004768371582, 164.5]
+"67" = [-39.5, 12.0, 192.0]
+"68" = [-90.5, 12.0, 201.5]
+"69" = [-86.5, 12.0, 118.5]
+"70" = [-173.0, 12.0, 157.5]
+"71" = [-133.5, 12.0, 98.5]
+"72" = [-104.5, 12.0, 196.5]
+"73" = [84.5, 8.0, 17.5]
+"74" = [-9.0, 12.0, 103.5]
+"75" = [-83.5, 11.999999046325684, -51.5]
+"76" = [194.5, 4.0, 113.50001525878906]
+"77" = [3.5, 20.0, -100.5]
+"78" = [-46.5, 20.0, 1.5]
+"79" = [165.5, 4.0, 62.5]
+"80" = [88.5, 4.0, 161.5]
+"81" = [-91.5, 12.0, 146.5]
+"82" = [-15.0, 20.0, 90.5]
+"83" = [-185.5, 8.0, -56.5]
+"84" = [-54.5, 12.0, -160.5]
+"85" = [121.5, 0.0, -74.5]
+"86" = [120.5, 0.0, -92.5]
+"87" = [-39.5, 12.0, 164.5]
+"88" = [96.5, 8.0, 28.5]
+"89" = [-39.5, 12.0, -124.5]
+"90" = [-126.99999237060547, 8.0, -163.0]
+"91" = [-190.0, 8.0, -138.0]
+"92" = [-184.5, 8.0, -68.0]
+"93" = [-109.0, 12.0, -48.0]
+"94" = [-68.0, 12.0, -48.0]
+"95" = [-49.0, 12.0, -169.0]
+"96" = [-2.0, 12.0, -194.0]
+"97" = [59.0, 8.0, -175.0]
+"98" = [110.0, 4.000003814697266, -143.0]
+"99" = [81.0, 4.000003814697266, -96.0]
+"100" = [107.0, 0.0, -72.0]
+"101" = [177.0, 0.0, -116.0]
+"102" = [201.0, 0.0, -63.0]
+"103" = [204.0, 0.0, 5.0]
+"104" = [184.0, 0.0, -17.0]
+"105" = [88.5, 8.0, 46.0]
+"106" = [82.0, 8.0, -20.0]
+"107" = [178.99998474121094, 4.000003814697266, 60.0]
+"108" = [135.99998474121094, 4.000003814697266, 110.0]
+"109" = [174.99998474121094, 4.000003814697266, 125.0]
+"110" = [166.99998474121094, 4.000003814697266, 193.0]
+"111" = [76.99998474121094, 4.000003814697266, 157.5]
+"112" = [6.9999847412109375, 4.000003814697266, 152.0]
+"113" = [-38.00001525878906, 12.0, 175.0]
+"114" = [-102.00001525878906, 12.0, 187.0]
+"115" = [-83.00001525878906, 12.0, 133.0]
+"116" = [-174.00001525878906, 12.0, 172.0]
+"117" = [-118.00001525878906, 12.0, 95.0]
+"118" = [43.99998474121094, 20.0, 60.0]
+"119" = [3.9999847412109375, 20.0, 6.0]
+"120" = [43.49998474121094, 20.0, -6.0]
+"121" = [-63.00001525878906, 20.0, 7.0]
+"122" = [-99.0000228881836, 24.0, 47.0]
+"123" = [-154.00003051757812, 24.0, 30.0]
+"124" = [37.99998474121094, 20.0, -43.0]
+"125" = [16.999984741210938, 20.0, -105.0]
+"126" = [-170.0, 12.0, -51.0]
+"127" = [-4.5000152587890625, 12.0, 114.00000762939453]
+"128" = [66.99998474121094, 4.000003814697266, 89.0]
+"129" = [68.99998474121094, 4.000003814697266, 193.0]
+"130" = [-38.0, 12.0, -133.0]
+"131" = [-107.0, 7.999999523162842, -115.5]
+"132" = [-17.0, 20.0, 6.0]
+"133" = [84.0, 8.0, 29.0]
+"134" = [-63.0, 20.0, 64.0]
+"135" = [-48.0, 20.0, 93.0]
+"136" = [60.0, 20.0, 56.0]
+"137" = [-29.0, 20.0, -9.5]
+"138" = [156.0, 0.0, -31.0]
+"139" = [177.0, 0.0, -31.0]
+"140" = [-171.0, 12.0, 103.0]
+"141" = [-118.0, 12.0, 201.0]
+"142" = [7.0, 4.0, 179.0]
+"143" = [-64.0, 12.0, -161.0]
+"144" = [-21.0, 20.0, 51.000003814697266]
+"145" = [160.0, 0.0, -74.0]
+"146" = [127.0, 4.0, 153.0]
+"147" = [-131.0, 12.000001907348633, 141.0]
+"148" = [-148.0, 8.0, -118.0]
+"149" = [174.0, 0.0, 15.0]
+"150" = [40.0, 20.0, 25.0]
+"151" = [2.0, 20.0, -25.0]
+"152" = [12.0, 20.0, -75.0]
+"153" = [167.0, 4.000004768371582, 92.0]
+"154" = [65.0, 4.000004768371582, 120.0]
+"155" = [38.0, 4.000004768371582, 175.0]
+"156" = [80.0, 4.000003814697266, -132.0]
+"157" = [-68.0, 12.0, 173.0]
+"158" = [-123.0, 24.0, 20.0]
+"159" = [-75.0, 12.0, -78.0]
+"160" = [-68.0, 12.0, -131.0]
+"161" = [-18.0, 12.0, -163.0]
+"162" = [112.0, 8.0, 2.0]
+
+[[content.tilegen.add_slots]]
+group = "64x64"
+pos   = [-218.0, 0.0, -218.0]
+
+[[content.tilegen.add_slots]]
+group = "64x64"
+pos   = [-148.0, 0.0, -218.0]
+
+[[content.tilegen.add_slots]]
+group = "64x64"
+pos   = [-78.0, 0.0, -218.0]
+
+[[content.tilegen.add_slots]]
+group = "64x64"
+pos   = [-8.0, 0.0, -218.0]
+
+[[content.tilegen.add_slots]]
+group = "64x64"
+pos   = [62.0, 0.0, -218.0]
+
+[[content.tilegen.add_slots]]
+group = "64x64"
+pos   = [132.0, 0.0, -218.0]
+
+[[content.tilegen.add_slots]]
+group = "64x64"
+pos   = [202.0, 0.0, -218.0]
+
+[[content.tilegen.add_slots]]
+group = "64x64"
+pos   = [-218.0, 0.0, -148.0]
+
+[[content.tilegen.add_slots]]
+group = "64x64"
+pos   = [-148.0, 0.0, -148.0]
+
+[[content.tilegen.add_slots]]
+group = "64x64"
+pos   = [-78.0, 0.0, -148.0]
+
+[[content.tilegen.add_slots]]
+group = "64x64"
+pos   = [-8.0, 0.0, -148.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-230.0, 0.0, -90.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-184.0, 0.0, -90.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-138.0, 0.0, -90.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-92.0, 0.0, -90.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-46.0, 0.0, -90.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [0.0, 0.0, -90.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [46.0, 0.0, -90.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [92.0, 0.0, -90.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [138.0, 0.0, -90.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [184.0, 0.0, -90.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [230.0, 0.0, -90.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-230.0, 0.0, -44.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-184.0, 0.0, -44.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-138.0, 0.0, -44.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-92.0, 0.0, -44.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-46.0, 0.0, -44.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [0.0, 0.0, -44.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [46.0, 0.0, -44.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [92.0, 0.0, -44.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [138.0, 0.0, -44.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [184.0, 0.0, -44.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [230.0, 0.0, -44.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-230.0, 0.0, 2.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-184.0, 0.0, 2.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-138.0, 0.0, 2.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-92.0, 0.0, 2.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [-46.0, 0.0, 2.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [0.0, 0.0, 2.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [46.0, 0.0, 2.0]
+
+[[content.tilegen.add_slots]]
+group = "40x40"
+pos   = [92.0, 0.0, 2.0]
+
+[[content.tilegen.add_slots]]
+group = "6x6"
+pos   = [-247.0, 0.0, 31.0]
+
+[[content.tilegen.add_slots]]
+group = "6x6"
+pos   = [-235.0, 0.0, 31.0]
+
+[[content.tilegen.add_slots]]
+group = "6x6"
+pos   = [-223.0, 0.0, 31.0]
+
+[[content.tilegen.add_slots]]
+group = "6x6"
+pos   = [-211.0, 0.0, 31.0]
+
+[[content.tilegen.add_slots]]
+group = "6x6"
+pos   = [-199.0, 0.0, 31.0]
+
+[[content.tilegen.add_slots]]
+group = "6x6"
+pos   = [-187.0, 0.0, 31.0]
+
+[[content.tilegen.add_slots]]
+group = "6x6"
+pos   = [-175.0, 0.0, 31.0]
+
+[[content.tilegen.add_slots]]
+group = "6x6"
+pos   = [-163.0, 0.0, 31.0]
+
+[[content.tilegen.add_slots]]
+group = "6x6"
+pos   = [-151.0, 0.0, 31.0]
+
+[[content.tilegen.add_slots]]
+group = "6x6"
+pos   = [-139.0, 0.0, 31.0]
+
+[[content.tilegen.add_slots]]
+group = "6x6"
+pos   = [-127.0, 0.0, 31.0]
+
+[[content.tilegen.add_slots]]
+group = "6x6"
+pos   = [-115.0, 0.0, 31.0]
+
+[[content.tilegen.add_slots]]
+group = "3x3"
+pos   = [-248.5, 0.0, 41.5]
+
+[[content.tilegen.add_slots]]
+group = "3x3"
+pos   = [-239.5, 0.0, 41.5]
+
+[[content.tilegen.add_slots]]
+group = "3x3"
+pos   = [-230.5, 0.0, 41.5]
+
+[[content.tilegen.add_slots]]
+group = "3x3"
+pos   = [-221.5, 0.0, 41.5]
+
+[[content.tilegen.add_slots]]
+group = "3x3"
+pos   = [-212.5, 0.0, 41.5]
+
+[[content.tilegen.add_slots]]
+group = "3x3"
+pos   = [-203.5, 0.0, 41.5]
