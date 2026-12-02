@@ -15,3 +15,8 @@ fishermans-camp/pois/*/*.glb
 fishermans-camp/pois/*/*.png
 fishermans-camp/_parked/
 __pycache__/
+apply-test/
+pet-spawn-probe
+test
+tools
+wwww/
