@@ -1,0 +1,512 @@
+[mod]
+enabled      = true
+id           = "test-all-pois"
+name         = "Test: every POI"
+version      = "0.1.0"
+author       = "RSMM"
+description  = "Chapters 1-3 are flat test maps with every tile of that biome laid out in rows."
+sdk_version  = ">=3.0,<4"
+license      = "MIT"
+tags         = ["maps", "generation", "test"]
+multiplayer_scope = "deterministic-shared"
+experimental = true
+
+# Dark_Hills: 72 tiles, chapter 1.
+[[content]]
+kind    = "map"
+id      = "Test_All_Pois_DarkHills"
+base    = "Dark_Hills"
+chapter = 0
+blank   = { height = 0.0 }
+
+[content.place]
+"new0" = "Dark_Hills/64x64_Chest_Deep_Forest_Treants_Camp"
+"new1" = "Dark_Hills/64x64_Chest_Graveyard_WhiteLadies_Camp"
+"new2" = "Dark_Hills/64x64_Dark_Hills_Map_Boss_Update3"
+"new3" = "Dark_Hills/64x64_Dark_Hills_Menhir_Cultist_Camp"
+"new4" = "Dark_Hills/64x64_Full_Pontoons_Neutral_Camp"
+"new5" = "Dark_Hills/64x64_Hamlet_Undead_Hogs_Camp"
+"new6" = "Dark_Hills/64x64_HighFishermanPlatform_Ghouls_Camp"
+"new7" = "Dark_Hills/64x64_JackQuest_JackOldHouseCamp"
+"new8" = "Dark_Hills/64x64_JackQuest_OgreArena"
+"new9" = "Dark_Hills/64x64_Stone_House"
+"new10" = "Dark_Hills/64x64_Windmill_Hill_Neutral_Camp"
+"new11" = "Dark_Hills/Stone_Reserve_Underground_01"
+"new12" = "Dark_Hills/Stone_Reserve_Underground_02"
+"new13" = "Dark_Hills/40x40_Boss_Ghoul_Den_Entrance_LiveOps"
+"new14" = "Dark_Hills/40x40_Boss_Shrine_White_Lady_LiveOps"
+"new15" = "Dark_Hills/40x40_Cenotaph_Statues_Alley_WhiteLadies_Camp"
+"new16" = "Dark_Hills/40x40_Chest_SmallPool_Ghouls_Camp"
+"new17" = "Dark_Hills/40x40_Coach_Attack_Neutral_Camp"
+"new18" = "Dark_Hills/40x40_Damaged_Forest_Treant_Camp"
+"new19" = "Dark_Hills/40x40_DarkHills_Thieves_Stashes_Entrance_Combat_Room_01"
+"new20" = "Dark_Hills/40x40_DarkHills_Thieves_Stashes_Entrance_Cursed_Room_01"
+"new21" = "Dark_Hills/40x40_DarkHills_Thieves_Stashes_Entrance_Gold_Room_01"
+"new22" = "Dark_Hills/40x40_DarkHills_Thieves_Stashes_Entrance_Mirror_Room_01"
+"new23" = "Dark_Hills/40x40_Dark_Hills_Altar_Of_Heroes"
+"new24" = "Dark_Hills/40x40_Dark_Hills_Cauldron_T1"
+"new25" = "Dark_Hills/40x40_Dark_Hills_Cauldron_T2"
+"new26" = "Dark_Hills/40x40_Dark_Hills_Cauldron_T3"
+"new27" = "Dark_Hills/40x40_Dark_Hills_Grimoire_T1"
+"new28" = "Dark_Hills/40x40_Dark_Hills_Grimoire_T2"
+"new29" = "Dark_Hills/40x40_Dark_Hills_Grimoire_T3"
+"new30" = "Dark_Hills/40x40_Dark_Hills_Key_Keeper"
+"new31" = "Dark_Hills/40x40_Dark_Hills_Refugee_Camp_01"
+"new32" = "Dark_Hills/40x40_Dark_Hills_Start_Update3"
+"new33" = "Dark_Hills/40x40_Dark_Hills_Wishing_Well_T1"
+"new34" = "Dark_Hills/40x40_Dark_Hills_Wishing_Well_T2"
+"new35" = "Dark_Hills/40x40_Entrenched_Small_Fort_Neutral_Camp"
+"new36" = "Dark_Hills/40x40_JackQuest_BeanstalkGrowsPlace"
+"new37" = "Dark_Hills/40x40_Nightmare_Tumor_Field"
+"new38" = "Dark_Hills/40x40_Old_Shipyard_CrystalField"
+"new39" = "Dark_Hills/40x40_Stones_Sacrifice_Cultist_Camp"
+"new40" = "Dark_Hills/40x40_Straw_House"
+"new41" = "Dark_Hills/40x40_Straw_Reserve_01"
+"new42" = "Dark_Hills/40x40_Straw_Reserve_02"
+"new43" = "Dark_Hills/40x40_Treant_Hill_Camp"
+"new44" = "Dark_Hills/40x40_Windmill_Farm_Undead_Hogs_Camp"
+"new45" = "Dark_Hills/40x40_Wood_House"
+"new46" = "Dark_Hills/Ghoul_Underground_Boss_Den"
+"new47" = "Dark_Hills/6x6_3Pigs_Material_Crates"
+"new48" = "Dark_Hills/6x6_Bleeding_01"
+"new49" = "Dark_Hills/6x6_Blocker_01"
+"new50" = "Dark_Hills/6x6_Blocker_02"
+"new51" = "Dark_Hills/6x6_Blocker_03"
+"new52" = "Dark_Hills/6x6_Blocker_04"
+"new53" = "Dark_Hills/6x6_Cart_3Pigs_Material_01"
+"new54" = "Dark_Hills/6x6_Cart_3Pigs_Material_02"
+"new55" = "Dark_Hills/6x6_Collectible_Key"
+"new56" = "Dark_Hills/6x6_CorpseMasterTile_01"
+"new57" = "Dark_Hills/6x6_Crystal_01"
+"new58" = "Dark_Hills/6x6_Healing_01"
+"new59" = "Dark_Hills/6x6_Ruin_01"
+"new60" = "Dark_Hills/6x6_Stone_Reserve_Entrance_01"
+"new61" = "Dark_Hills/6x6_Stone_Reserve_Entrance_02"
+"new62" = "Dark_Hills/6x6_Teleporter_01"
+"new63" = "Dark_Hills/6x6_Wandering_Camp_01"
+"new64" = "Dark_Hills/3x3_Blocker_01"
+"new65" = "Dark_Hills/3x3_Blocker_Props_01"
+"new66" = "Dark_Hills/3x3_Blocker_Props_02"
+"new67" = "Dark_Hills/3x3_Cart_3Pigs_Material"
+"new68" = "Dark_Hills/3x3_Cart_3Pigs_Material_02"
+"new69" = "Dark_Hills/3x3_Collectible_Key"
+"new70" = "Dark_Hills/3x3_Crystal_01"
+"new71" = "Dark_Hills/3x3_Crystal_02"
+
+[content.tilegen]
+add_slots = [
+  { group = "64x64", pos = [-218.0, 0.0, -218.0] },
+  { group = "64x64", pos = [-148.0, 0.0, -218.0] },
+  { group = "64x64", pos = [-78.0, 0.0, -218.0] },
+  { group = "64x64", pos = [-8.0, 0.0, -218.0] },
+  { group = "64x64", pos = [62.0, 0.0, -218.0] },
+  { group = "64x64", pos = [132.0, 0.0, -218.0] },
+  { group = "64x64", pos = [202.0, 0.0, -218.0] },
+  { group = "64x64", pos = [-218.0, 0.0, -148.0] },
+  { group = "64x64", pos = [-148.0, 0.0, -148.0] },
+  { group = "64x64", pos = [-78.0, 0.0, -148.0] },
+  { group = "64x64", pos = [-8.0, 0.0, -148.0] },
+  { group = "64x64", pos = [62.0, 0.0, -148.0] },
+  { group = "64x64", pos = [132.0, 0.0, -148.0] },
+  { group = "40x40", pos = [-230.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-184.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-138.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-92.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-46.0, 0.0, -90.0] },
+  { group = "40x40", pos = [0.0, 0.0, -90.0] },
+  { group = "40x40", pos = [46.0, 0.0, -90.0] },
+  { group = "40x40", pos = [92.0, 0.0, -90.0] },
+  { group = "40x40", pos = [138.0, 0.0, -90.0] },
+  { group = "40x40", pos = [184.0, 0.0, -90.0] },
+  { group = "40x40", pos = [230.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-230.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-184.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-138.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-92.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-46.0, 0.0, -44.0] },
+  { group = "40x40", pos = [0.0, 0.0, -44.0] },
+  { group = "40x40", pos = [46.0, 0.0, -44.0] },
+  { group = "40x40", pos = [92.0, 0.0, -44.0] },
+  { group = "40x40", pos = [138.0, 0.0, -44.0] },
+  { group = "40x40", pos = [184.0, 0.0, -44.0] },
+  { group = "40x40", pos = [230.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-230.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-184.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-138.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-92.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-46.0, 0.0, 2.0] },
+  { group = "40x40", pos = [0.0, 0.0, 2.0] },
+  { group = "40x40", pos = [46.0, 0.0, 2.0] },
+  { group = "40x40", pos = [92.0, 0.0, 2.0] },
+  { group = "40x40", pos = [138.0, 0.0, 2.0] },
+  { group = "40x40", pos = [184.0, 0.0, 2.0] },
+  { group = "40x40", pos = [230.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-230.0, 0.0, 48.0] },
+  { group = "6x6", pos = [-247.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-235.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-223.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-211.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-199.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-187.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-175.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-163.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-151.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-139.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-127.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-115.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-103.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-91.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-79.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-67.0, 0.0, 77.0] },
+  { group = "6x6", pos = [-55.0, 0.0, 77.0] },
+  { group = "3x3", pos = [-248.5, 0.0, 87.5] },
+  { group = "3x3", pos = [-239.5, 0.0, 87.5] },
+  { group = "3x3", pos = [-230.5, 0.0, 87.5] },
+  { group = "3x3", pos = [-221.5, 0.0, 87.5] },
+  { group = "3x3", pos = [-212.5, 0.0, 87.5] },
+  { group = "3x3", pos = [-203.5, 0.0, 87.5] },
+  { group = "3x3", pos = [-194.5, 0.0, 87.5] },
+  { group = "3x3", pos = [-185.5, 0.0, 87.5] },
+]
+
+[content.tilegen.kinds]
+"Teleporter" = { count = 0 }
+"Start" = { count = 0 }
+"Map_Boss" = { count = 0 }
+"Altar_Of_Heroes" = { count = 0 }
+"Thieves_Entrance" = { count = 0 }
+"Special" = { count = 0 }
+"Key_Keeper" = { count = 0 }
+"Corpse_Master" = { count = 0 }
+"Camp" = { count = 0 }
+"Ruin" = { count = 0 }
+"Fountain" = { count = 0 }
+"Key" = { count = 0 }
+"Wandering_Camp" = { count = 0 }
+"Crystal" = { count = 0 }
+
+[content.tilegen.fill]
+"3x3" = []
+"6x6" = []
+"40x40" = []
+"64x64" = []
+
+# Storm_Island: 59 tiles, chapter 2.
+[[content]]
+kind    = "map"
+id      = "Test_All_Pois_StormIsland"
+base    = "Storm_Island"
+chapter = 1
+blank   = { height = 0.0 }
+
+[content.place]
+"new0" = "Storm_Island/64x64_Hill_Gnoll_Camp"
+"new1" = "Storm_Island/64x64_Pit_Crab_Camp"
+"new2" = "Storm_Island/64x64_Red_Pits_Neutral_Camp"
+"new3" = "Storm_Island/64x64_Ruins_Nest_Roc_Camp"
+"new4" = "Storm_Island/64x64_Ship_Wreck_Camp"
+"new5" = "Storm_Island/64x64_Sinbad_Roc_Quest_Cave_Entrance"
+"new6" = "Storm_Island/64x64_Storm_Island_Map_Boss_Update3"
+"new7" = "Storm_Island/64x64_Storm_Island_SubmergedPalace_Cultist_Camp"
+"new8" = "Storm_Island/64x64_Whale_Cemetery_Neutral_Camp"
+"new9" = "Storm_Island/Remote_Sinbad_Roc_Quest_Arena"
+"new10" = "Storm_Island/Underground_Crab_Mini_Boss_Den"
+"new11" = "Storm_Island/40x40_Crab_Mini_Boss_Den_Entrance_LiveOps"
+"new12" = "Storm_Island/40x40_Giant_Ruin_Crystal_Field"
+"new13" = "Storm_Island/40x40_Giant_Walkway_Neutral_Camp"
+"new14" = "Storm_Island/40x40_Giant_Whale_Skeleton_CrystalField"
+"new15" = "Storm_Island/40x40_Jinn_Boss_Shrine_Arena"
+"new16" = "Storm_Island/40x40_Nest_Roc_Camp"
+"new17" = "Storm_Island/40x40_Old_Reserve_Camp"
+"new18" = "Storm_Island/40x40_Pools_Crab_Camp"
+"new19" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Combat_Room_01"
+"new20" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Cursed_Room_01"
+"new21" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Gold_Room_01"
+"new22" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Mirror_Room_01"
+"new23" = "Storm_Island/40x40_Sinbad_Cyclop_Cave_Entrance"
+"new24" = "Storm_Island/40x40_Small_Wreck_Cultist_Camp"
+"new25" = "Storm_Island/40x40_Starting_Tile_Update3"
+"new26" = "Storm_Island/40x40_Storm_Island_Altar_Of_Heroes"
+"new27" = "Storm_Island/40x40_Storm_Island_Cauldron_T1"
+"new28" = "Storm_Island/40x40_Storm_Island_Cauldron_T2"
+"new29" = "Storm_Island/40x40_Storm_Island_Cauldron_T3"
+"new30" = "Storm_Island/40x40_Storm_Island_Grimoire_T1"
+"new31" = "Storm_Island/40x40_Storm_Island_Grimoire_T2"
+"new32" = "Storm_Island/40x40_Storm_Island_Grimoire_T3"
+"new33" = "Storm_Island/40x40_Storm_Island_Key_Keeper"
+"new34" = "Storm_Island/40x40_Storm_Island_Refugee_Camp_01"
+"new35" = "Storm_Island/40x40_Storm_Island_Wishing_Well_T1"
+"new36" = "Storm_Island/40x40_Storm_Island_Wishing_Well_T2"
+"new37" = "Storm_Island/40x40_Storm_Island_Wishing_Well_T3"
+"new38" = "Storm_Island/40x40_Survival_Neutral_Camp"
+"new39" = "Storm_Island/40x40_Tribal_Outpost_Gnoll_Camp"
+"new40" = "Storm_Island/40x40_Tumor_01"
+"new41" = "Storm_Island/6x6_Bleeding_01"
+"new42" = "Storm_Island/6x6_Blocker_01"
+"new43" = "Storm_Island/6x6_Blocker_Jars_01"
+"new44" = "Storm_Island/6x6_Crystal_01"
+"new45" = "Storm_Island/6x6_Dark_Hills_Refugee_01"
+"new46" = "Storm_Island/6x6_Healing_01"
+"new47" = "Storm_Island/6x6_Ruin_01"
+"new48" = "Storm_Island/6x6_StormIsland_CorpseMasterTile_01"
+"new49" = "Storm_Island/6x6_Storm_Island_Collectible_Key"
+"new50" = "Storm_Island/6x6_Storm_Island_Refugee_01"
+"new51" = "Storm_Island/6x6_Teleporter_01"
+"new52" = "Storm_Island/6x6_Wandering_Camp_01"
+"new53" = "Storm_Island/3x3_Blocker_01"
+"new54" = "Storm_Island/3x3_Blocker_Props_01"
+"new55" = "Storm_Island/3x3_Blocker_Props_02"
+"new56" = "Storm_Island/3x3_Crystal_01"
+"new57" = "Storm_Island/3x3_Crystal_02"
+"new58" = "Storm_Island/3x3_Storm_Island_Collectible_Key"
+
+[content.tilegen]
+add_slots = [
+  { group = "64x64", pos = [-218.0, 0.0, -218.0] },
+  { group = "64x64", pos = [-148.0, 0.0, -218.0] },
+  { group = "64x64", pos = [-78.0, 0.0, -218.0] },
+  { group = "64x64", pos = [-8.0, 0.0, -218.0] },
+  { group = "64x64", pos = [62.0, 0.0, -218.0] },
+  { group = "64x64", pos = [132.0, 0.0, -218.0] },
+  { group = "64x64", pos = [202.0, 0.0, -218.0] },
+  { group = "64x64", pos = [-218.0, 0.0, -148.0] },
+  { group = "64x64", pos = [-148.0, 0.0, -148.0] },
+  { group = "64x64", pos = [-78.0, 0.0, -148.0] },
+  { group = "64x64", pos = [-8.0, 0.0, -148.0] },
+  { group = "40x40", pos = [-230.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-184.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-138.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-92.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-46.0, 0.0, -90.0] },
+  { group = "40x40", pos = [0.0, 0.0, -90.0] },
+  { group = "40x40", pos = [46.0, 0.0, -90.0] },
+  { group = "40x40", pos = [92.0, 0.0, -90.0] },
+  { group = "40x40", pos = [138.0, 0.0, -90.0] },
+  { group = "40x40", pos = [184.0, 0.0, -90.0] },
+  { group = "40x40", pos = [230.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-230.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-184.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-138.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-92.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-46.0, 0.0, -44.0] },
+  { group = "40x40", pos = [0.0, 0.0, -44.0] },
+  { group = "40x40", pos = [46.0, 0.0, -44.0] },
+  { group = "40x40", pos = [92.0, 0.0, -44.0] },
+  { group = "40x40", pos = [138.0, 0.0, -44.0] },
+  { group = "40x40", pos = [184.0, 0.0, -44.0] },
+  { group = "40x40", pos = [230.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-230.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-184.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-138.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-92.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-46.0, 0.0, 2.0] },
+  { group = "40x40", pos = [0.0, 0.0, 2.0] },
+  { group = "40x40", pos = [46.0, 0.0, 2.0] },
+  { group = "40x40", pos = [92.0, 0.0, 2.0] },
+  { group = "6x6", pos = [-247.0, 0.0, 31.0] },
+  { group = "6x6", pos = [-235.0, 0.0, 31.0] },
+  { group = "6x6", pos = [-223.0, 0.0, 31.0] },
+  { group = "6x6", pos = [-211.0, 0.0, 31.0] },
+  { group = "6x6", pos = [-199.0, 0.0, 31.0] },
+  { group = "6x6", pos = [-187.0, 0.0, 31.0] },
+  { group = "6x6", pos = [-175.0, 0.0, 31.0] },
+  { group = "6x6", pos = [-163.0, 0.0, 31.0] },
+  { group = "6x6", pos = [-151.0, 0.0, 31.0] },
+  { group = "6x6", pos = [-139.0, 0.0, 31.0] },
+  { group = "6x6", pos = [-127.0, 0.0, 31.0] },
+  { group = "6x6", pos = [-115.0, 0.0, 31.0] },
+  { group = "3x3", pos = [-248.5, 0.0, 41.5] },
+  { group = "3x3", pos = [-239.5, 0.0, 41.5] },
+  { group = "3x3", pos = [-230.5, 0.0, 41.5] },
+  { group = "3x3", pos = [-221.5, 0.0, 41.5] },
+  { group = "3x3", pos = [-212.5, 0.0, 41.5] },
+  { group = "3x3", pos = [-203.5, 0.0, 41.5] },
+]
+
+[content.tilegen.kinds]
+"Start" = { count = 0 }
+"Teleporter" = { count = 0 }
+"Map_Boss" = { count = 0 }
+"Altar_Of_Heroes" = { count = 0 }
+"Thieves_Entrance" = { count = 0 }
+"Special" = { count = 0 }
+"Key_Keeper" = { count = 0 }
+"Corpse_Master" = { count = 0 }
+"Camp" = { count = 0 }
+"Fountain" = { count = 0 }
+"Ruin" = { count = 0 }
+"Key" = { count = 0 }
+"Wandering_Camp" = { count = 0 }
+"Crystal" = { count = 0 }
+
+[content.tilegen.fill]
+"40x40" = []
+"64x64" = []
+"6x6" = []
+"3x3" = []
+
+# Avalon: 63 tiles, chapter 3.
+[[content]]
+kind    = "map"
+id      = "Test_All_Pois_Avalon"
+base    = "Avalon"
+chapter = 2
+blank   = { height = 0.0 }
+
+[content.place]
+"new0" = "Avalon/64x64_Avalon_Blood_Canal_Neutral_Camp"
+"new1" = "Avalon/64x64_Avalon_Cloister_Cultist_Camp"
+"new2" = "Avalon/64x64_Gardens_Camp"
+"new3" = "Avalon/64x64_Loop_Walkway_Camp"
+"new4" = "Avalon/64x64_Octo_Hall_Knight_Camp"
+"new5" = "Avalon/64x64_Ponds_And_Fountains_Camp"
+"new6" = "Avalon/64x64_Quest_Mordred_Arena_Fix"
+"new7" = "Avalon/64x64_Quest_Mordred_Arena_Interval"
+"new8" = "Avalon/64x64_Terraces_Camp"
+"new9" = "Avalon/64x64_Tree_Quest_Orchard"
+"new10" = "Avalon/40x40_Avalon_Altar_Of_Heroes"
+"new11" = "Avalon/40x40_Avalon_Cauldron_T1"
+"new12" = "Avalon/40x40_Avalon_Cauldron_T2"
+"new13" = "Avalon/40x40_Avalon_Cauldron_T3"
+"new14" = "Avalon/40x40_Avalon_Circle_Grove_Neutral"
+"new15" = "Avalon/40x40_Avalon_Grimoire_T1"
+"new16" = "Avalon/40x40_Avalon_Grimoire_T2"
+"new17" = "Avalon/40x40_Avalon_Grimoire_T3"
+"new18" = "Avalon/40x40_Avalon_Key_Keeper"
+"new19" = "Avalon/40x40_Avalon_Refugee_Camp_01"
+"new20" = "Avalon/40x40_Avalon_Starting_Tile_Update3"
+"new21" = "Avalon/40x40_Avalon_Thieves_Stashes_Entrance_Combat_Room_01"
+"new22" = "Avalon/40x40_Avalon_Thieves_Stashes_Entrance_Cursed_Room_01"
+"new23" = "Avalon/40x40_Avalon_Thieves_Stashes_Entrance_Gold_Room_01"
+"new24" = "Avalon/40x40_Avalon_Thieves_Stashes_Entrance_Mirror_Room_01"
+"new25" = "Avalon/40x40_Avalon_Tumor_01"
+"new26" = "Avalon/40x40_Avalon_Wishing_Well_T2"
+"new27" = "Avalon/40x40_Avalon_Wishing_Well_T3"
+"new28" = "Avalon/40x40_Avalon_Wolf_Boss_Den_Entrance"
+"new29" = "Avalon/40x40_Bridge_Ponds_Camp"
+"new30" = "Avalon/40x40_Cross_Plaza_Camp"
+"new31" = "Avalon/40x40_High_Monument_Camp"
+"new32" = "Avalon/40x40_Pillars_Central_Pit_Camp"
+"new33" = "Avalon/40x40_Three_Paths_Octo_Plaza"
+"new34" = "Avalon/40x40_Triple_Descending_Stairs_Crystal_Field"
+"new35" = "Avalon/40x40_Witch_Boss_Shrine_LiveOps"
+"new36" = "Avalon/40x40_Witch_Garden_Camp"
+"new37" = "Avalon/20x20_Stairs_Entrance_S"
+"new38" = "Avalon/20x20_Stairs_Entrance_SE"
+"new39" = "Avalon/20x20_Stairs_Entrance_SW"
+"new40" = "Avalon/9x9_Bleeding_Wall_Down"
+"new41" = "Avalon/9x9_Blocker_Wall_Down_01"
+"new42" = "Avalon/9x9_Blocker_Wall_Down_02"
+"new43" = "Avalon/9x9_Blocker_Wall_Down_03"
+"new44" = "Avalon/9x9_Healing_Wall_Down"
+"new45" = "Avalon/9x9_Mordred_Underground_Entrance_Fix"
+"new46" = "Avalon/9x9_Mordred_Underground_Entrance_Interval"
+"new47" = "Avalon/9x9_Tree_Quest_Round_Table_Room_Entrance"
+"new48" = "Avalon/6x6_Avalon_CorpseMasterTile_01"
+"new49" = "Avalon/6x6_Avalon_Refugee_01"
+"new50" = "Avalon/6x6_Bleeding_01"
+"new51" = "Avalon/6x6_Blocker_01"
+"new52" = "Avalon/6x6_Blocker_Wall_Up_01"
+"new53" = "Avalon/6x6_Collectible_Key"
+"new54" = "Avalon/6x6_Crystal_01"
+"new55" = "Avalon/6x6_Healing_01"
+"new56" = "Avalon/6x6_Ruin_01"
+"new57" = "Avalon/6x6_Teleporter"
+"new58" = "Avalon/6x6_Wandering_Camp_01"
+"new59" = "Avalon/3x3_Blocker_01"
+"new60" = "Avalon/3x3_Blocker_Props_01"
+"new61" = "Avalon/3x3_Collectible_Key"
+"new62" = "Avalon/3x3_Crystal_01"
+
+[content.tilegen]
+add_slots = [
+  { group = "64x64", pos = [-218.0, 0.0, -218.0] },
+  { group = "64x64", pos = [-148.0, 0.0, -218.0] },
+  { group = "64x64", pos = [-78.0, 0.0, -218.0] },
+  { group = "64x64", pos = [-8.0, 0.0, -218.0] },
+  { group = "64x64", pos = [62.0, 0.0, -218.0] },
+  { group = "64x64", pos = [132.0, 0.0, -218.0] },
+  { group = "64x64", pos = [202.0, 0.0, -218.0] },
+  { group = "64x64", pos = [-218.0, 0.0, -148.0] },
+  { group = "64x64", pos = [-148.0, 0.0, -148.0] },
+  { group = "64x64", pos = [-78.0, 0.0, -148.0] },
+  { group = "40x40", pos = [-230.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-184.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-138.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-92.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-46.0, 0.0, -90.0] },
+  { group = "40x40", pos = [0.0, 0.0, -90.0] },
+  { group = "40x40", pos = [46.0, 0.0, -90.0] },
+  { group = "40x40", pos = [92.0, 0.0, -90.0] },
+  { group = "40x40", pos = [138.0, 0.0, -90.0] },
+  { group = "40x40", pos = [184.0, 0.0, -90.0] },
+  { group = "40x40", pos = [230.0, 0.0, -90.0] },
+  { group = "40x40", pos = [-230.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-184.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-138.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-92.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-46.0, 0.0, -44.0] },
+  { group = "40x40", pos = [0.0, 0.0, -44.0] },
+  { group = "40x40", pos = [46.0, 0.0, -44.0] },
+  { group = "40x40", pos = [92.0, 0.0, -44.0] },
+  { group = "40x40", pos = [138.0, 0.0, -44.0] },
+  { group = "40x40", pos = [184.0, 0.0, -44.0] },
+  { group = "40x40", pos = [230.0, 0.0, -44.0] },
+  { group = "40x40", pos = [-230.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-184.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-138.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-92.0, 0.0, 2.0] },
+  { group = "40x40", pos = [-46.0, 0.0, 2.0] },
+  { group = "20x20", pos = [-240.0, 0.0, 38.0] },
+  { group = "20x20", pos = [-214.0, 0.0, 38.0] },
+  { group = "20x20", pos = [-188.0, 0.0, 38.0] },
+  { group = "9x9", pos = [-245.5, 0.0, 58.5] },
+  { group = "9x9", pos = [-230.5, 0.0, 58.5] },
+  { group = "9x9", pos = [-215.5, 0.0, 58.5] },
+  { group = "9x9", pos = [-200.5, 0.0, 58.5] },
+  { group = "9x9", pos = [-185.5, 0.0, 58.5] },
+  { group = "9x9", pos = [-170.5, 0.0, 58.5] },
+  { group = "9x9", pos = [-155.5, 0.0, 58.5] },
+  { group = "9x9", pos = [-140.5, 0.0, 58.5] },
+  { group = "6x6", pos = [-247.0, 0.0, 72.0] },
+  { group = "6x6", pos = [-235.0, 0.0, 72.0] },
+  { group = "6x6", pos = [-223.0, 0.0, 72.0] },
+  { group = "6x6", pos = [-211.0, 0.0, 72.0] },
+  { group = "6x6", pos = [-199.0, 0.0, 72.0] },
+  { group = "6x6", pos = [-187.0, 0.0, 72.0] },
+  { group = "6x6", pos = [-175.0, 0.0, 72.0] },
+  { group = "6x6", pos = [-163.0, 0.0, 72.0] },
+  { group = "6x6", pos = [-151.0, 0.0, 72.0] },
+  { group = "6x6", pos = [-139.0, 0.0, 72.0] },
+  { group = "6x6", pos = [-127.0, 0.0, 72.0] },
+  { group = "3x3", pos = [-248.5, 0.0, 82.5] },
+  { group = "3x3", pos = [-239.5, 0.0, 82.5] },
+  { group = "3x3", pos = [-230.5, 0.0, 82.5] },
+  { group = "3x3", pos = [-221.5, 0.0, 82.5] },
+]
+
+[content.tilegen.kinds]
+"Teleporter" = { count = 0 }
+"Start" = { count = 0 }
+"Altar_Of_Heroes" = { count = 0 }
+"Thieves_Entrance" = { count = 0 }
+"Special" = { count = 0 }
+"Key_Keeper" = { count = 0 }
+"Camp" = { count = 0 }
+"Fountain" = { count = 0 }
+"Ruin" = { count = 0 }
+"Key" = { count = 0 }
+"Wandering_Camp" = { count = 0 }
+"Corpse_Master" = { count = 0 }
+"Crystal" = { count = 0 }
+"Stairs_Entrance_SW" = { count = 0 }
+"Stairs_Entrance_S" = { count = 0 }
+"Stairs_Entrance_SE" = { count = 0 }
+
+[content.tilegen.fill]
+"3x3" = []
+"6x6" = []
+"40x40" = []
+"64x64" = []
+"9x9" = []
+"20x20" = []
