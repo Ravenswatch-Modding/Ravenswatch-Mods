@@ -1,7 +1,6 @@
 # Written by rsmm map-editor. Hand edits are fine; the editor reads this file back.
 
 [mod]
-enabled = true
 id          = "test-all-pois-avalon"
 name        = "Test: every POI (Avalon)"
 version     = "0.1.0"
@@ -18,7 +17,8 @@ kind    = "map"
 id      = "Test_All_Pois_Avalon"
 base    = "Avalon"
 chapter = 2
-place   = { "new0" = "Avalon/64x64_Avalon_Blood_Canal_Neutral_Camp", "new1" = "Avalon/64x64_Avalon_Cloister_Cultist_Camp", "new2" = "Avalon/64x64_Gardens_Camp", "new3" = "Avalon/64x64_Loop_Walkway_Camp", "new4" = "Avalon/64x64_Octo_Hall_Knight_Camp", "new5" = "Avalon/64x64_Ponds_And_Fountains_Camp", "new6" = "Avalon/64x64_Quest_Mordred_Arena_Fix", "new7" = "Avalon/64x64_Quest_Mordred_Arena_Interval", "new8" = "Avalon/64x64_Terraces_Camp", "new9" = "Avalon/64x64_Tree_Quest_Orchard", "new10" = "Avalon/40x40_Avalon_Altar_Of_Heroes", "new11" = "Avalon/40x40_Avalon_Cauldron_T1", "new12" = "Avalon/40x40_Avalon_Cauldron_T2", "new13" = "Avalon/40x40_Avalon_Cauldron_T3", "new14" = "Avalon/40x40_Avalon_Circle_Grove_Neutral", "new15" = "Avalon/40x40_Avalon_Grimoire_T1", "new16" = "Avalon/40x40_Avalon_Grimoire_T2", "new17" = "Avalon/40x40_Avalon_Grimoire_T3", "new18" = "Avalon/40x40_Avalon_Key_Keeper", "new19" = "Avalon/40x40_Avalon_Refugee_Camp_01", "new20" = "Avalon/40x40_Avalon_Starting_Tile_Update3", "new21" = "Avalon/40x40_Avalon_Thieves_Stashes_Entrance_Combat_Room_01", "new22" = "Avalon/40x40_Avalon_Thieves_Stashes_Entrance_Cursed_Room_01", "new23" = "Avalon/40x40_Avalon_Thieves_Stashes_Entrance_Gold_Room_01", "new24" = "Avalon/40x40_Avalon_Thieves_Stashes_Entrance_Mirror_Room_01", "new25" = "Avalon/40x40_Avalon_Tumor_01", "new26" = "Avalon/40x40_Avalon_Wishing_Well_T2", "new27" = "Avalon/40x40_Avalon_Wishing_Well_T3", "new28" = "Avalon/40x40_Avalon_Wolf_Boss_Den_Entrance", "new29" = "Avalon/40x40_Bridge_Ponds_Camp", "new30" = "Avalon/40x40_Cross_Plaza_Camp", "new31" = "Avalon/40x40_High_Monument_Camp", "new32" = "Avalon/40x40_Pillars_Central_Pit_Camp", "new33" = "Avalon/40x40_Three_Paths_Octo_Plaza", "new34" = "Avalon/40x40_Triple_Descending_Stairs_Crystal_Field", "new35" = "Avalon/40x40_Witch_Boss_Shrine_LiveOps", "new36" = "Avalon/40x40_Witch_Garden_Camp", "new37" = "Avalon/20x20_Stairs_Entrance_S", "new38" = "Avalon/20x20_Stairs_Entrance_SE", "new39" = "Avalon/20x20_Stairs_Entrance_SW", "new40" = "Avalon/9x9_Bleeding_Wall_Down", "new41" = "Avalon/9x9_Blocker_Wall_Down_01", "new42" = "Avalon/9x9_Blocker_Wall_Down_02", "new43" = "Avalon/9x9_Blocker_Wall_Down_03", "new44" = "Avalon/9x9_Healing_Wall_Down", "new45" = "Avalon/9x9_Mordred_Underground_Entrance_Fix", "new46" = "Avalon/9x9_Mordred_Underground_Entrance_Interval", "new47" = "Avalon/9x9_Tree_Quest_Round_Table_Room_Entrance", "new48" = "Avalon/6x6_Avalon_CorpseMasterTile_01", "new49" = "Avalon/6x6_Avalon_Refugee_01", "new50" = "Avalon/6x6_Bleeding_01", "new51" = "Avalon/6x6_Blocker_01", "new52" = "Avalon/6x6_Blocker_Wall_Up_01", "new53" = "Avalon/6x6_Collectible_Key", "new54" = "Avalon/6x6_Crystal_01", "new55" = "Avalon/6x6_Healing_01", "new56" = "Avalon/6x6_Ruin_01", "new57" = "Avalon/6x6_Teleporter", "new58" = "Avalon/6x6_Wandering_Camp_01", "new59" = "Avalon/3x3_Blocker_01", "new60" = "Avalon/3x3_Blocker_Props_01", "new61" = "Avalon/3x3_Collectible_Key", "new62" = "Avalon/3x3_Crystal_01" }
+place   = { "new0" = "Avalon/64x64_Avalon_Blood_Canal_Neutral_Camp", "new1" = "Avalon/64x64_Avalon_Cloister_Cultist_Camp", "new2" = "Avalon/64x64_Gardens_Camp", "new3" = "Avalon/64x64_Loop_Walkway_Camp", "new4" = "Avalon/64x64_Octo_Hall_Knight_Camp", "new5" = "Avalon/64x64_Ponds_And_Fountains_Camp", "new6" = "Avalon/64x64_Terraces_Camp", "new7" = "Avalon/64x64_Tree_Quest_Orchard", "new8" = "Avalon/40x40_Avalon_Altar_Of_Heroes", "new9" = "Avalon/40x40_Avalon_Cauldron_T1", "new10" = "Avalon/40x40_Avalon_Cauldron_T2", "new11" = "Avalon/40x40_Avalon_Cauldron_T3", "new12" = "Avalon/40x40_Avalon_Circle_Grove_Neutral", "new13" = "Avalon/40x40_Avalon_Grimoire_T1", "new14" = "Avalon/40x40_Avalon_Grimoire_T2", "new15" = "Avalon/40x40_Avalon_Grimoire_T3", "new16" = "Avalon/40x40_Avalon_Key_Keeper", "new17" = "Avalon/40x40_Avalon_Refugee_Camp_01", "new18" = "Avalon/40x40_Avalon_Starting_Tile_Update3", "new19" = "Avalon/40x40_Avalon_Thieves_Stashes_Entrance_Combat_Room_01", "new20" = "Avalon/40x40_Avalon_Thieves_Stashes_Entrance_Cursed_Room_01", "new21" = "Avalon/40x40_Avalon_Thieves_Stashes_Entrance_Gold_Room_01", "new22" = "Avalon/40x40_Avalon_Thieves_Stashes_Entrance_Mirror_Room_01", "new23" = "Avalon/40x40_Avalon_Tumor_01", "new24" = "Avalon/40x40_Avalon_Wishing_Well_T2", "new25" = "Avalon/40x40_Avalon_Wishing_Well_T3", "new26" = "Avalon/40x40_Avalon_Wolf_Boss_Den_Entrance", "new27" = "Avalon/40x40_Bridge_Ponds_Camp", "new28" = "Avalon/40x40_Cross_Plaza_Camp", "new29" = "Avalon/40x40_High_Monument_Camp", "new30" = "Avalon/40x40_Pillars_Central_Pit_Camp", "new31" = "Avalon/40x40_Three_Paths_Octo_Plaza", "new32" = "Avalon/40x40_Triple_Descending_Stairs_Crystal_Field", "new33" = "Avalon/40x40_Witch_Boss_Shrine_LiveOps", "new34" = "Avalon/40x40_Witch_Garden_Camp", "new35" = "Avalon/20x20_Stairs_Entrance_S", "new36" = "Avalon/20x20_Stairs_Entrance_SE", "new37" = "Avalon/20x20_Stairs_Entrance_SW", "new38" = "Avalon/9x9_Bleeding_Wall_Down", "new39" = "Avalon/9x9_Blocker_Wall_Down_01", "new40" = "Avalon/9x9_Blocker_Wall_Down_02", "new41" = "Avalon/9x9_Blocker_Wall_Down_03", "new42" = "Avalon/9x9_Healing_Wall_Down", "new43" = "Avalon/9x9_Tree_Quest_Round_Table_Room_Entrance", "new44" = "Avalon/6x6_Avalon_CorpseMasterTile_01", "new45" = "Avalon/6x6_Avalon_Refugee_01", "new46" = "Avalon/6x6_Bleeding_01", "new47" = "Avalon/6x6_Blocker_01", "new48" = "Avalon/6x6_Blocker_Wall_Up_01", "new49" = "Avalon/6x6_Collectible_Key", "new50" = "Avalon/6x6_Crystal_01", "new51" = "Avalon/6x6_Healing_01", "new52" = "Avalon/6x6_Ruin_01", "new53" = "Avalon/6x6_Teleporter", "new54" = "Avalon/6x6_Wandering_Camp_01", "new55" = "Avalon/3x3_Blocker_01", "new56" = "Avalon/3x3_Blocker_Props_01", "new57" = "Avalon/3x3_Collectible_Key", "new58" = "Avalon/3x3_Crystal_01" }
+place_links = "underground"
 blank   = { height = 0.0 }
 
 [content.tilegen.kinds."Altar_Of_Heroes"]
@@ -247,14 +247,6 @@ group = "64x64"
 pos   = [-218.0, 0.0, -148.0]
 
 [[content.tilegen.add_slots]]
-group = "64x64"
-pos   = [-148.0, 0.0, -148.0]
-
-[[content.tilegen.add_slots]]
-group = "64x64"
-pos   = [-78.0, 0.0, -148.0]
-
-[[content.tilegen.add_slots]]
 group = "40x40"
 pos   = [-230.0, 0.0, -90.0]
 
@@ -397,14 +389,6 @@ pos   = [-185.5, 0.0, 58.5]
 [[content.tilegen.add_slots]]
 group = "9x9"
 pos   = [-170.5, 0.0, 58.5]
-
-[[content.tilegen.add_slots]]
-group = "9x9"
-pos   = [-155.5, 0.0, 58.5]
-
-[[content.tilegen.add_slots]]
-group = "9x9"
-pos   = [-140.5, 0.0, 58.5]
 
 [[content.tilegen.add_slots]]
 group = "6x6"

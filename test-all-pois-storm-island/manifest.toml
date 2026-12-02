@@ -1,7 +1,6 @@
 # Written by rsmm map-editor. Hand edits are fine; the editor reads this file back.
 
 [mod]
-enabled = true
 id          = "test-all-pois-storm-island"
 name        = "Test: every POI (Storm Island)"
 version     = "0.1.0"
@@ -18,7 +17,8 @@ kind    = "map"
 id      = "Test_All_Pois_StormIsland"
 base    = "Storm_Island"
 chapter = 1
-place   = { "new0" = "Storm_Island/64x64_Hill_Gnoll_Camp", "new1" = "Storm_Island/64x64_Pit_Crab_Camp", "new2" = "Storm_Island/64x64_Red_Pits_Neutral_Camp", "new3" = "Storm_Island/64x64_Ruins_Nest_Roc_Camp", "new4" = "Storm_Island/64x64_Ship_Wreck_Camp", "new5" = "Storm_Island/64x64_Sinbad_Roc_Quest_Cave_Entrance", "new6" = "Storm_Island/64x64_Storm_Island_Map_Boss_Update3", "new7" = "Storm_Island/64x64_Storm_Island_SubmergedPalace_Cultist_Camp", "new8" = "Storm_Island/64x64_Whale_Cemetery_Neutral_Camp", "new9" = "Storm_Island/Remote_Sinbad_Roc_Quest_Arena", "new10" = "Storm_Island/Underground_Crab_Mini_Boss_Den", "new11" = "Storm_Island/40x40_Crab_Mini_Boss_Den_Entrance_LiveOps", "new12" = "Storm_Island/40x40_Giant_Ruin_Crystal_Field", "new13" = "Storm_Island/40x40_Giant_Walkway_Neutral_Camp", "new14" = "Storm_Island/40x40_Giant_Whale_Skeleton_CrystalField", "new15" = "Storm_Island/40x40_Jinn_Boss_Shrine_Arena", "new16" = "Storm_Island/40x40_Nest_Roc_Camp", "new17" = "Storm_Island/40x40_Old_Reserve_Camp", "new18" = "Storm_Island/40x40_Pools_Crab_Camp", "new19" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Combat_Room_01", "new20" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Cursed_Room_01", "new21" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Gold_Room_01", "new22" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Mirror_Room_01", "new23" = "Storm_Island/40x40_Sinbad_Cyclop_Cave_Entrance", "new24" = "Storm_Island/40x40_Small_Wreck_Cultist_Camp", "new25" = "Storm_Island/40x40_Starting_Tile_Update3", "new26" = "Storm_Island/40x40_Storm_Island_Altar_Of_Heroes", "new27" = "Storm_Island/40x40_Storm_Island_Cauldron_T1", "new28" = "Storm_Island/40x40_Storm_Island_Cauldron_T2", "new29" = "Storm_Island/40x40_Storm_Island_Cauldron_T3", "new30" = "Storm_Island/40x40_Storm_Island_Grimoire_T1", "new31" = "Storm_Island/40x40_Storm_Island_Grimoire_T2", "new32" = "Storm_Island/40x40_Storm_Island_Grimoire_T3", "new33" = "Storm_Island/40x40_Storm_Island_Key_Keeper", "new34" = "Storm_Island/40x40_Storm_Island_Refugee_Camp_01", "new35" = "Storm_Island/40x40_Storm_Island_Wishing_Well_T1", "new36" = "Storm_Island/40x40_Storm_Island_Wishing_Well_T2", "new37" = "Storm_Island/40x40_Storm_Island_Wishing_Well_T3", "new38" = "Storm_Island/40x40_Survival_Neutral_Camp", "new39" = "Storm_Island/40x40_Tribal_Outpost_Gnoll_Camp", "new40" = "Storm_Island/40x40_Tumor_01", "new41" = "Storm_Island/6x6_Bleeding_01", "new42" = "Storm_Island/6x6_Blocker_01", "new43" = "Storm_Island/6x6_Blocker_Jars_01", "new44" = "Storm_Island/6x6_Crystal_01", "new45" = "Storm_Island/6x6_Dark_Hills_Refugee_01", "new46" = "Storm_Island/6x6_Healing_01", "new47" = "Storm_Island/6x6_Ruin_01", "new48" = "Storm_Island/6x6_StormIsland_CorpseMasterTile_01", "new49" = "Storm_Island/6x6_Storm_Island_Collectible_Key", "new50" = "Storm_Island/6x6_Storm_Island_Refugee_01", "new51" = "Storm_Island/6x6_Teleporter_01", "new52" = "Storm_Island/6x6_Wandering_Camp_01", "new53" = "Storm_Island/3x3_Blocker_01", "new54" = "Storm_Island/3x3_Blocker_Props_01", "new55" = "Storm_Island/3x3_Blocker_Props_02", "new56" = "Storm_Island/3x3_Crystal_01", "new57" = "Storm_Island/3x3_Crystal_02", "new58" = "Storm_Island/3x3_Storm_Island_Collectible_Key" }
+place   = { "new0" = "Storm_Island/64x64_Hill_Gnoll_Camp", "new1" = "Storm_Island/64x64_Pit_Crab_Camp", "new2" = "Storm_Island/64x64_Red_Pits_Neutral_Camp", "new3" = "Storm_Island/64x64_Ruins_Nest_Roc_Camp", "new4" = "Storm_Island/64x64_Ship_Wreck_Camp", "new5" = "Storm_Island/64x64_Storm_Island_Map_Boss_Update3", "new6" = "Storm_Island/64x64_Storm_Island_SubmergedPalace_Cultist_Camp", "new7" = "Storm_Island/64x64_Whale_Cemetery_Neutral_Camp", "new8" = "Storm_Island/40x40_Crab_Mini_Boss_Den_Entrance_LiveOps", "new9" = "Storm_Island/40x40_Giant_Ruin_Crystal_Field", "new10" = "Storm_Island/40x40_Giant_Walkway_Neutral_Camp", "new11" = "Storm_Island/40x40_Giant_Whale_Skeleton_CrystalField", "new12" = "Storm_Island/40x40_Jinn_Boss_Shrine_Arena", "new13" = "Storm_Island/40x40_Nest_Roc_Camp", "new14" = "Storm_Island/40x40_Old_Reserve_Camp", "new15" = "Storm_Island/40x40_Pools_Crab_Camp", "new16" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Combat_Room_01", "new17" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Cursed_Room_01", "new18" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Gold_Room_01", "new19" = "Storm_Island/40x40_SI_Thieves_Stashes_Entrance_Mirror_Room_01", "new20" = "Storm_Island/40x40_Small_Wreck_Cultist_Camp", "new21" = "Storm_Island/40x40_Starting_Tile_Update3", "new22" = "Storm_Island/40x40_Storm_Island_Altar_Of_Heroes", "new23" = "Storm_Island/40x40_Storm_Island_Cauldron_T1", "new24" = "Storm_Island/40x40_Storm_Island_Cauldron_T2", "new25" = "Storm_Island/40x40_Storm_Island_Cauldron_T3", "new26" = "Storm_Island/40x40_Storm_Island_Grimoire_T1", "new27" = "Storm_Island/40x40_Storm_Island_Grimoire_T2", "new28" = "Storm_Island/40x40_Storm_Island_Grimoire_T3", "new29" = "Storm_Island/40x40_Storm_Island_Key_Keeper", "new30" = "Storm_Island/40x40_Storm_Island_Refugee_Camp_01", "new31" = "Storm_Island/40x40_Storm_Island_Wishing_Well_T1", "new32" = "Storm_Island/40x40_Storm_Island_Wishing_Well_T2", "new33" = "Storm_Island/40x40_Storm_Island_Wishing_Well_T3", "new34" = "Storm_Island/40x40_Survival_Neutral_Camp", "new35" = "Storm_Island/40x40_Tribal_Outpost_Gnoll_Camp", "new36" = "Storm_Island/40x40_Tumor_01", "new37" = "Storm_Island/6x6_Bleeding_01", "new38" = "Storm_Island/6x6_Blocker_01", "new39" = "Storm_Island/6x6_Blocker_Jars_01", "new40" = "Storm_Island/6x6_Crystal_01", "new41" = "Storm_Island/6x6_Dark_Hills_Refugee_01", "new42" = "Storm_Island/6x6_Healing_01", "new43" = "Storm_Island/6x6_Ruin_01", "new44" = "Storm_Island/6x6_StormIsland_CorpseMasterTile_01", "new45" = "Storm_Island/6x6_Storm_Island_Collectible_Key", "new46" = "Storm_Island/6x6_Storm_Island_Refugee_01", "new47" = "Storm_Island/6x6_Teleporter_01", "new48" = "Storm_Island/6x6_Wandering_Camp_01", "new49" = "Storm_Island/3x3_Blocker_01", "new50" = "Storm_Island/3x3_Blocker_Props_01", "new51" = "Storm_Island/3x3_Blocker_Props_02", "new52" = "Storm_Island/3x3_Crystal_01", "new53" = "Storm_Island/3x3_Crystal_02", "new54" = "Storm_Island/3x3_Storm_Island_Collectible_Key" }
+place_links = "underground"
 blank   = { height = 0.0 }
 
 [content.tilegen.kinds."Altar_Of_Heroes"]
@@ -242,18 +242,6 @@ group = "64x64"
 pos   = [-218.0, 0.0, -148.0]
 
 [[content.tilegen.add_slots]]
-group = "64x64"
-pos   = [-148.0, 0.0, -148.0]
-
-[[content.tilegen.add_slots]]
-group = "64x64"
-pos   = [-78.0, 0.0, -148.0]
-
-[[content.tilegen.add_slots]]
-group = "64x64"
-pos   = [-8.0, 0.0, -148.0]
-
-[[content.tilegen.add_slots]]
 group = "40x40"
 pos   = [-230.0, 0.0, -90.0]
 
@@ -368,10 +356,6 @@ pos   = [0.0, 0.0, 2.0]
 [[content.tilegen.add_slots]]
 group = "40x40"
 pos   = [46.0, 0.0, 2.0]
-
-[[content.tilegen.add_slots]]
-group = "40x40"
-pos   = [92.0, 0.0, 2.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"

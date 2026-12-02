@@ -17,7 +17,8 @@ kind    = "map"
 id      = "Test_All_Pois_DarkHills"
 base    = "Dark_Hills"
 chapter = 0
-place   = { "new0" = "Dark_Hills/64x64_Chest_Deep_Forest_Treants_Camp", "new1" = "Dark_Hills/64x64_Chest_Graveyard_WhiteLadies_Camp", "new2" = "Dark_Hills/64x64_Dark_Hills_Map_Boss_Update3", "new3" = "Dark_Hills/64x64_Dark_Hills_Menhir_Cultist_Camp", "new4" = "Dark_Hills/64x64_Full_Pontoons_Neutral_Camp", "new5" = "Dark_Hills/64x64_Hamlet_Undead_Hogs_Camp", "new6" = "Dark_Hills/64x64_HighFishermanPlatform_Ghouls_Camp", "new7" = "Dark_Hills/64x64_JackQuest_JackOldHouseCamp", "new8" = "Dark_Hills/64x64_JackQuest_OgreArena", "new9" = "Dark_Hills/64x64_Stone_House", "new10" = "Dark_Hills/64x64_Windmill_Hill_Neutral_Camp", "new11" = "Dark_Hills/Stone_Reserve_Underground_01", "new12" = "Dark_Hills/Stone_Reserve_Underground_02", "new13" = "Dark_Hills/40x40_Boss_Ghoul_Den_Entrance_LiveOps", "new14" = "Dark_Hills/40x40_Boss_Shrine_White_Lady_LiveOps", "new15" = "Dark_Hills/40x40_Cenotaph_Statues_Alley_WhiteLadies_Camp", "new16" = "Dark_Hills/40x40_Chest_SmallPool_Ghouls_Camp", "new17" = "Dark_Hills/40x40_Coach_Attack_Neutral_Camp", "new18" = "Dark_Hills/40x40_Damaged_Forest_Treant_Camp", "new19" = "Dark_Hills/40x40_DarkHills_Thieves_Stashes_Entrance_Combat_Room_01", "new20" = "Dark_Hills/40x40_DarkHills_Thieves_Stashes_Entrance_Cursed_Room_01", "new21" = "Dark_Hills/40x40_DarkHills_Thieves_Stashes_Entrance_Gold_Room_01", "new22" = "Dark_Hills/40x40_DarkHills_Thieves_Stashes_Entrance_Mirror_Room_01", "new23" = "Dark_Hills/40x40_Dark_Hills_Altar_Of_Heroes", "new24" = "Dark_Hills/40x40_Dark_Hills_Cauldron_T1", "new25" = "Dark_Hills/40x40_Dark_Hills_Cauldron_T2", "new26" = "Dark_Hills/40x40_Dark_Hills_Cauldron_T3", "new27" = "Dark_Hills/40x40_Dark_Hills_Grimoire_T1", "new28" = "Dark_Hills/40x40_Dark_Hills_Grimoire_T2", "new29" = "Dark_Hills/40x40_Dark_Hills_Grimoire_T3", "new30" = "Dark_Hills/40x40_Dark_Hills_Key_Keeper", "new31" = "Dark_Hills/40x40_Dark_Hills_Refugee_Camp_01", "new32" = "Dark_Hills/40x40_Dark_Hills_Start_Update3", "new33" = "Dark_Hills/40x40_Dark_Hills_Wishing_Well_T1", "new34" = "Dark_Hills/40x40_Dark_Hills_Wishing_Well_T2", "new35" = "Dark_Hills/40x40_Entrenched_Small_Fort_Neutral_Camp", "new36" = "Dark_Hills/40x40_JackQuest_BeanstalkGrowsPlace", "new37" = "Dark_Hills/40x40_Nightmare_Tumor_Field", "new38" = "Dark_Hills/40x40_Old_Shipyard_CrystalField", "new39" = "Dark_Hills/40x40_Stones_Sacrifice_Cultist_Camp", "new40" = "Dark_Hills/40x40_Straw_House", "new41" = "Dark_Hills/40x40_Straw_Reserve_01", "new42" = "Dark_Hills/40x40_Straw_Reserve_02", "new43" = "Dark_Hills/40x40_Treant_Hill_Camp", "new44" = "Dark_Hills/40x40_Windmill_Farm_Undead_Hogs_Camp", "new45" = "Dark_Hills/40x40_Wood_House", "new46" = "Dark_Hills/Ghoul_Underground_Boss_Den", "new47" = "Dark_Hills/6x6_3Pigs_Material_Crates", "new48" = "Dark_Hills/6x6_Bleeding_01", "new49" = "Dark_Hills/6x6_Blocker_01", "new50" = "Dark_Hills/6x6_Blocker_02", "new51" = "Dark_Hills/6x6_Blocker_03", "new52" = "Dark_Hills/6x6_Blocker_04", "new53" = "Dark_Hills/6x6_Cart_3Pigs_Material_01", "new54" = "Dark_Hills/6x6_Cart_3Pigs_Material_02", "new55" = "Dark_Hills/6x6_Collectible_Key", "new56" = "Dark_Hills/6x6_CorpseMasterTile_01", "new57" = "Dark_Hills/6x6_Crystal_01", "new58" = "Dark_Hills/6x6_Healing_01", "new59" = "Dark_Hills/6x6_Ruin_01", "new60" = "Dark_Hills/6x6_Stone_Reserve_Entrance_01", "new61" = "Dark_Hills/6x6_Stone_Reserve_Entrance_02", "new62" = "Dark_Hills/6x6_Teleporter_01", "new63" = "Dark_Hills/6x6_Wandering_Camp_01", "new64" = "Dark_Hills/3x3_Blocker_01", "new65" = "Dark_Hills/3x3_Blocker_Props_01", "new66" = "Dark_Hills/3x3_Blocker_Props_02", "new67" = "Dark_Hills/3x3_Cart_3Pigs_Material", "new68" = "Dark_Hills/3x3_Cart_3Pigs_Material_02", "new69" = "Dark_Hills/3x3_Collectible_Key", "new70" = "Dark_Hills/3x3_Crystal_01", "new71" = "Dark_Hills/3x3_Crystal_02" }
+place   = { "new0" = "Dark_Hills/64x64_Chest_Deep_Forest_Treants_Camp", "new1" = "Dark_Hills/64x64_Chest_Graveyard_WhiteLadies_Camp", "new2" = "Dark_Hills/64x64_Dark_Hills_Map_Boss_Update3", "new3" = "Dark_Hills/64x64_Dark_Hills_Menhir_Cultist_Camp", "new4" = "Dark_Hills/64x64_Full_Pontoons_Neutral_Camp", "new5" = "Dark_Hills/64x64_Hamlet_Undead_Hogs_Camp", "new6" = "Dark_Hills/64x64_HighFishermanPlatform_Ghouls_Camp", "new7" = "Dark_Hills/64x64_Stone_House", "new8" = "Dark_Hills/64x64_Windmill_Hill_Neutral_Camp", "new9" = "Dark_Hills/40x40_Boss_Shrine_White_Lady_LiveOps", "new10" = "Dark_Hills/40x40_Cenotaph_Statues_Alley_WhiteLadies_Camp", "new11" = "Dark_Hills/40x40_Chest_SmallPool_Ghouls_Camp", "new12" = "Dark_Hills/40x40_Coach_Attack_Neutral_Camp", "new13" = "Dark_Hills/40x40_Damaged_Forest_Treant_Camp", "new14" = "Dark_Hills/40x40_DarkHills_Thieves_Stashes_Entrance_Combat_Room_01", "new15" = "Dark_Hills/40x40_DarkHills_Thieves_Stashes_Entrance_Cursed_Room_01", "new16" = "Dark_Hills/40x40_DarkHills_Thieves_Stashes_Entrance_Gold_Room_01", "new17" = "Dark_Hills/40x40_DarkHills_Thieves_Stashes_Entrance_Mirror_Room_01", "new18" = "Dark_Hills/40x40_Dark_Hills_Altar_Of_Heroes", "new19" = "Dark_Hills/40x40_Dark_Hills_Cauldron_T1", "new20" = "Dark_Hills/40x40_Dark_Hills_Cauldron_T2", "new21" = "Dark_Hills/40x40_Dark_Hills_Cauldron_T3", "new22" = "Dark_Hills/40x40_Dark_Hills_Grimoire_T1", "new23" = "Dark_Hills/40x40_Dark_Hills_Grimoire_T2", "new24" = "Dark_Hills/40x40_Dark_Hills_Grimoire_T3", "new25" = "Dark_Hills/40x40_Dark_Hills_Key_Keeper", "new26" = "Dark_Hills/40x40_Dark_Hills_Refugee_Camp_01", "new27" = "Dark_Hills/40x40_Dark_Hills_Start_Update3", "new28" = "Dark_Hills/40x40_Dark_Hills_Wishing_Well_T1", "new29" = "Dark_Hills/40x40_Dark_Hills_Wishing_Well_T2", "new30" = "Dark_Hills/40x40_Entrenched_Small_Fort_Neutral_Camp", "new31" = "Dark_Hills/40x40_Nightmare_Tumor_Field", "new32" = "Dark_Hills/40x40_Old_Shipyard_CrystalField", "new33" = "Dark_Hills/40x40_Stones_Sacrifice_Cultist_Camp", "new34" = "Dark_Hills/40x40_Straw_House", "new35" = "Dark_Hills/40x40_Straw_Reserve_01", "new36" = "Dark_Hills/40x40_Straw_Reserve_02", "new37" = "Dark_Hills/40x40_Treant_Hill_Camp", "new38" = "Dark_Hills/40x40_Windmill_Farm_Undead_Hogs_Camp", "new39" = "Dark_Hills/40x40_Wood_House", "new40" = "Dark_Hills/6x6_3Pigs_Material_Crates", "new41" = "Dark_Hills/6x6_Bleeding_01", "new42" = "Dark_Hills/6x6_Blocker_01", "new43" = "Dark_Hills/6x6_Blocker_02", "new44" = "Dark_Hills/6x6_Blocker_03", "new45" = "Dark_Hills/6x6_Blocker_04", "new46" = "Dark_Hills/6x6_Cart_3Pigs_Material_01", "new47" = "Dark_Hills/6x6_Cart_3Pigs_Material_02", "new48" = "Dark_Hills/6x6_Collectible_Key", "new49" = "Dark_Hills/6x6_CorpseMasterTile_01", "new50" = "Dark_Hills/6x6_Crystal_01", "new51" = "Dark_Hills/6x6_Healing_01", "new52" = "Dark_Hills/6x6_Ruin_01", "new53" = "Dark_Hills/6x6_Stone_Reserve_Entrance_01", "new54" = "Dark_Hills/6x6_Teleporter_01", "new55" = "Dark_Hills/6x6_Wandering_Camp_01", "new56" = "Dark_Hills/3x3_Blocker_01", "new57" = "Dark_Hills/3x3_Blocker_Props_01", "new58" = "Dark_Hills/3x3_Blocker_Props_02", "new59" = "Dark_Hills/3x3_Cart_3Pigs_Material", "new60" = "Dark_Hills/3x3_Cart_3Pigs_Material_02", "new61" = "Dark_Hills/3x3_Collectible_Key", "new62" = "Dark_Hills/3x3_Crystal_01", "new63" = "Dark_Hills/3x3_Crystal_02" }
+place_links = "underground"
 blank   = { height = 0.0 }
 
 [content.tilegen.kinds."Altar_Of_Heroes"]
@@ -245,22 +246,6 @@ group = "64x64"
 pos   = [-148.0, 0.0, -148.0]
 
 [[content.tilegen.add_slots]]
-group = "64x64"
-pos   = [-78.0, 0.0, -148.0]
-
-[[content.tilegen.add_slots]]
-group = "64x64"
-pos   = [-8.0, 0.0, -148.0]
-
-[[content.tilegen.add_slots]]
-group = "64x64"
-pos   = [62.0, 0.0, -148.0]
-
-[[content.tilegen.add_slots]]
-group = "64x64"
-pos   = [132.0, 0.0, -148.0]
-
-[[content.tilegen.add_slots]]
 group = "40x40"
 pos   = [-230.0, 0.0, -90.0]
 
@@ -385,113 +370,97 @@ group = "40x40"
 pos   = [138.0, 0.0, 2.0]
 
 [[content.tilegen.add_slots]]
-group = "40x40"
-pos   = [184.0, 0.0, 2.0]
-
-[[content.tilegen.add_slots]]
-group = "40x40"
-pos   = [230.0, 0.0, 2.0]
-
-[[content.tilegen.add_slots]]
-group = "40x40"
-pos   = [-230.0, 0.0, 48.0]
+group = "6x6"
+pos   = [-247.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-247.0, 0.0, 77.0]
+pos   = [-235.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-235.0, 0.0, 77.0]
+pos   = [-223.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-223.0, 0.0, 77.0]
+pos   = [-211.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-211.0, 0.0, 77.0]
+pos   = [-199.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-199.0, 0.0, 77.0]
+pos   = [-187.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-187.0, 0.0, 77.0]
+pos   = [-175.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-175.0, 0.0, 77.0]
+pos   = [-163.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-163.0, 0.0, 77.0]
+pos   = [-151.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-151.0, 0.0, 77.0]
+pos   = [-139.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-139.0, 0.0, 77.0]
+pos   = [-127.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-127.0, 0.0, 77.0]
+pos   = [-115.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-115.0, 0.0, 77.0]
+pos   = [-103.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-103.0, 0.0, 77.0]
+pos   = [-91.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-91.0, 0.0, 77.0]
+pos   = [-79.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "6x6"
-pos   = [-79.0, 0.0, 77.0]
-
-[[content.tilegen.add_slots]]
-group = "6x6"
-pos   = [-67.0, 0.0, 77.0]
-
-[[content.tilegen.add_slots]]
-group = "6x6"
-pos   = [-55.0, 0.0, 77.0]
+pos   = [-67.0, 0.0, 31.0]
 
 [[content.tilegen.add_slots]]
 group = "3x3"
-pos   = [-248.5, 0.0, 87.5]
+pos   = [-248.5, 0.0, 41.5]
 
 [[content.tilegen.add_slots]]
 group = "3x3"
-pos   = [-239.5, 0.0, 87.5]
+pos   = [-239.5, 0.0, 41.5]
 
 [[content.tilegen.add_slots]]
 group = "3x3"
-pos   = [-230.5, 0.0, 87.5]
+pos   = [-230.5, 0.0, 41.5]
 
 [[content.tilegen.add_slots]]
 group = "3x3"
-pos   = [-221.5, 0.0, 87.5]
+pos   = [-221.5, 0.0, 41.5]
 
 [[content.tilegen.add_slots]]
 group = "3x3"
-pos   = [-212.5, 0.0, 87.5]
+pos   = [-212.5, 0.0, 41.5]
 
 [[content.tilegen.add_slots]]
 group = "3x3"
-pos   = [-203.5, 0.0, 87.5]
+pos   = [-203.5, 0.0, 41.5]
 
 [[content.tilegen.add_slots]]
 group = "3x3"
-pos   = [-194.5, 0.0, 87.5]
+pos   = [-194.5, 0.0, 41.5]
 
 [[content.tilegen.add_slots]]
 group = "3x3"
-pos   = [-185.5, 0.0, 87.5]
+pos   = [-185.5, 0.0, 41.5]
