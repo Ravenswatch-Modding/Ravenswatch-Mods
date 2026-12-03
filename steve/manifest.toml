@@ -1,0 +1,712 @@
+# Steve, a hero written from scratch (no base hero copied).
+#
+# Body: art/steve.glb is the Sketchfab "Steve Rigged" model re-bound onto
+# Aladdin's skeleton at Steve's own proportions (16 px = 1 m). Every clip he
+# plays is his own (art/anims), retargeted from Beowulf. Weapon: the
+# diamond pickaxe in Aladdin's right hand. Rebuild the art with the scripts
+# in ~/.cache/rsmm/steve-kit/ (build_steve.py, build_pickaxe.py,
+# build_extras.py); the two source .glb files are not part of the mod.
+#
+# What to check in game (v0.2, untested):
+#   * the select screen plays his book clips (pickaxe on the shoulder);
+#   * idle / walk / run / dash / stun / death / revive are his own clips and
+#     the pickaxe stays in his right hand;
+#   * every button plays Beowulf's sound and hits on the swing;
+#   * TNT holds 3 charges; Iron Golem (ultimate 2) appears, fights, and
+#     leaves after 15 s;
+#   * talent actions fire: Fire Aspect, Aftershock, Falling Gravel,
+#     Endermite, Cluster TNT, Frost Walker.
+
+[mod]
+id           = "steve"
+name         = "Steve"
+version      = "0.2.0"
+author       = "Ovilli"
+description  = "Steve joins the Ravenswatch with his diamond pickaxe and a pocket full of TNT."
+enabled      = true
+load_order   = 97
+sdk_version  = ">=3.0,<4"
+license      = "MIT"
+tags         = ["heroes"]
+multiplayer_scope = "deterministic-shared"
+experimental = true
+
+[[content]]
+kind        = "hero"
+id          = "Steve"
+name        = "Steve"
+description = "A miner from a world made of blocks. He punched a tree, built a pickaxe, and dug until he broke through into the Nightmare. He has not stopped digging since."
+
+[content.frame]
+rig      = "Hero_Aladdin"
+mesh     = "Characters\\Heroes\\Aladdin\\Aladdin_GEO.fbx"
+material = "Characters\\Heroes\\Aladdin\\Textures\\M_Aladdin.mat.ot"
+model    = "art/steve.glb"
+albedo   = "art/steve_alb.png"
+portrait = "art/ui/portrait.png"
+level_up = "fx:LevelUp"
+
+# --- His pickaxe ---------------------------------------------------------------
+# Handle along +Y, grip at the origin; Aladdin lends only the right-hand
+# weapon layout (DEF.Weapon.R).
+[content.frame.weapon]
+from   = "Aladdin"
+model  = "art/pickaxe.glb"
+albedo = "art/pickaxe_alb.png"
+
+# --- His TNT -------------------------------------------------------------------
+[content.frame.projectiles.TNT]
+model    = "art/tnt.glb"
+albedo   = "art/tnt_alb.png"
+scale    = 1.6
+lifetime = 0.9
+trail    = "fx:Fuse"
+impact   = "fx:Explosion"
+pierce   = false
+
+# --- Effects ---------------------------------------------------------------------
+[content.frame.effects.LevelUp]
+layers = [
+  { texture = "art/fx/block.png", burst = 24, lifetime = [0.9, 1.4], size = [0.15, 0.25], speed = 3, up = 6, radius = 0.6, rotation = 180, gravity = 6, drag = 1, spin = 90, colors = [[0.5, 1, 0.3, 1], [0.9, 1, 0.3, 0]] },
+  { light = 10, burst = 1, lifetime = 0.6, size = 5, colors = [[0.6, 1, 0.3, 1], [0.6, 1, 0.3, 0]] },
+]
+
+[content.frame.effects.Swing]
+layers = [
+  { texture = "art/fx/slash.png", mesh = "Fan_Flat_Large_180", angle = 90, burst = 1, lifetime = 0.2, size = 1.4, colors = [[0.85, 1, 0.97, 1], [0.4, 0.9, 0.85, 0]], grow = [0.85, 1.0] },
+  { texture = "art/fx/block.png", burst = 8, lifetime = [0.4, 0.6], size = [0.1, 0.18], speed = 5, up = 3, rotation = 180, gravity = 14, drag = 1, spin = 300, colors = [[0.5, 0.42, 0.35, 1], [0.4, 0.33, 0.27, 0]] },
+  { light = 5, burst = 1, lifetime = 0.15, size = 3, colors = [[0.7, 1, 0.95, 1], [0.7, 1, 0.95, 0]] },
+]
+
+[content.frame.effects.BlockBurst]
+layers = [
+  { texture = "art/fx/block.png", burst = 24, lifetime = [0.6, 1.0], size = [0.15, 0.3], speed = 9, up = 5, radius = 0.8, rotation = 180, gravity = 14, drag = 1, spin = 360, colors = [[0.55, 0.45, 0.35, 1], [0.42, 0.34, 0.26, 0]] },
+  { texture = "art/fx/block.png", burst = 10, lifetime = [0.6, 1.0], size = [0.15, 0.3], speed = 8, up = 5, radius = 0.8, rotation = 180, gravity = 14, drag = 1, spin = 360, colors = [[0.5, 0.5, 0.5, 1], [0.4, 0.4, 0.4, 0]] },
+  { texture = "art/fx/puff.png", soft = true, burst = 8, lifetime = [0.5, 0.8], size = [1.2, 2.0], speed = 6, drag = 3, colors = [[0.7, 0.65, 0.58, 0.7], [0.7, 0.65, 0.58, 0]], grow = [0.6, 1.4] },
+  { texture = "art/fx/ring.png", burst = 1, lifetime = 0.35, size = 6, colors = [[0.9, 0.85, 0.75, 0.9], [0.9, 0.85, 0.75, 0]], grow = [0.2, 1.0] },
+]
+
+[content.frame.effects.Ender]
+layers = [
+  { texture = "art/fx/block.png", burst = 30, lifetime = [0.5, 0.9], size = [0.08, 0.15], speed = 4, up = 2, radius = 1.0, rotation = 180, gravity = -1, drag = 2, colors = [[0.75, 0.3, 1, 1], [0.4, 0.1, 0.6, 0]] },
+  { light = 8, burst = 1, lifetime = 0.4, size = 5, colors = [[0.7, 0.3, 1, 1], [0.7, 0.3, 1, 0]] },
+]
+
+[content.frame.effects.Fuse]
+layers = [
+  { texture = "art/fx/spark.png", rate = 30, burst = 0, duration = 1.0, lifetime = [0.2, 0.35], size = [0.2, 0.35], gravity = -1, drag = 2, colors = [[1, 0.95, 0.7, 1], [1, 0.6, 0.2, 0]] },
+  { texture = "art/fx/puff.png", soft = true, rate = 15, burst = 0, duration = 1.0, lifetime = [0.3, 0.5], size = [0.3, 0.5], drag = 3, colors = [[0.8, 0.8, 0.8, 0.5], [0.8, 0.8, 0.8, 0]] },
+]
+
+[content.frame.effects.Explosion]
+layers = [
+  { texture = "art/fx/puff.png", soft = true, burst = 18, lifetime = [0.8, 1.3], size = [1.5, 2.8], speed = 9, radius = 1, drag = 2.5, colors = [[1, 1, 1, 0.95], [0.6, 0.6, 0.6, 0]], grow = [0.5, 1.5] },
+  { texture = "art/fx/block.png", burst = 20, lifetime = [0.6, 1.0], size = [0.15, 0.3], speed = 11, up = 6, rotation = 180, gravity = 14, drag = 1, spin = 360, colors = [[0.55, 0.45, 0.35, 1], [0.4, 0.33, 0.26, 0]] },
+  { texture = "art/fx/spark.png", burst = 16, lifetime = [0.3, 0.5], size = [0.4, 0.7], speed = 10, up = 2, drag = 3, colors = [[1, 0.95, 0.7, 1], [1, 0.6, 0.2, 0]] },
+  { texture = "art/fx/ring.png", burst = 1, lifetime = 0.4, size = 9, colors = [[1, 0.95, 0.85, 1], [1, 0.95, 0.85, 0]], grow = [0.15, 1.0] },
+  { light = 16, burst = 1, lifetime = 0.35, size = 8, colors = [[1, 0.85, 0.55, 1], [1, 0.7, 0.4, 0]] },
+]
+
+# --- His own clips -------------------------------------------------------------------
+# Beowulf's clips (base game) retargeted onto Steve's body with RW Mod Studio
+# and mirrored so the pickaxe swings in his right hand:
+# ~/.cache/rsmm/steve-kit/retarget_clips.py. Hit, link and exit times below are
+# Beowulf's own animatic events for the same clips.
+[content.frame.animations.Chop1]
+source   = "art/anims/steve_Chop1.glb"
+clip     = "Steve_Chop1"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.Chop2]
+source   = "art/anims/steve_Chop2.glb"
+clip     = "Steve_Chop2"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.Chop3]
+source   = "art/anims/steve_Chop3.glb"
+clip     = "Steve_Chop3"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.Slam]
+source   = "art/anims/steve_Slam.glb"
+clip     = "Steve_Slam"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.CaveIn]
+source   = "art/anims/steve_CaveIn.glb"
+clip     = "Steve_CaveIn"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.Pearl]
+source   = "art/anims/steve_Pearl.glb"
+clip     = "Steve_Pearl"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.Throw]
+source   = "art/anims/steve_Throw.glb"
+clip     = "Steve_Throw"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.Creeper]
+source   = "art/anims/steve_Creeper.glb"
+clip     = "Steve_Creeper"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.Build]
+source   = "art/anims/steve_Build.glb"
+clip     = "Steve_Build"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.Dash]
+source   = "art/anims/steve_Dash.glb"
+clip     = "Steve_Dash"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.Idle]
+source   = "art/anims/steve_Idle.glb"
+clip     = "Steve_Idle"
+template = "Aladdin_Idle_Loop"
+
+[content.frame.animations.Walk]
+source   = "art/anims/steve_Walk.glb"
+clip     = "Steve_Walk"
+template = "Aladdin_Idle_Loop"
+
+[content.frame.animations.Run]
+source   = "art/anims/steve_Run.glb"
+clip     = "Steve_Run"
+template = "Aladdin_Idle_Loop"
+
+[content.frame.animations.DeathdoorIn]
+source   = "art/anims/steve_DeathdoorIn.glb"
+clip     = "Steve_DeathdoorIn"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.DeathdoorLoop]
+source   = "art/anims/steve_DeathdoorLoop.glb"
+clip     = "Steve_DeathdoorLoop"
+template = "Aladdin_Idle_Loop"
+
+[content.frame.animations.ReviveLoop]
+source   = "art/anims/steve_ReviveLoop.glb"
+clip     = "Steve_ReviveLoop"
+template = "Aladdin_Idle_Loop"
+
+[content.frame.animations.ReviveOut]
+source   = "art/anims/steve_ReviveOut.glb"
+clip     = "Steve_ReviveOut"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.DivineIn]
+source   = "art/anims/steve_DivineIn.glb"
+clip     = "Steve_DivineIn"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.DivineLoop]
+source   = "art/anims/steve_DivineLoop.glb"
+clip     = "Steve_DivineLoop"
+template = "Aladdin_Idle_Loop"
+
+[content.frame.animations.DivineOut]
+source   = "art/anims/steve_DivineOut.glb"
+clip     = "Steve_DivineOut"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.SpecialRevive]
+source   = "art/anims/steve_SpecialRevive.glb"
+clip     = "Steve_SpecialRevive"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.DeathIn]
+source   = "art/anims/steve_DeathIn.glb"
+clip     = "Steve_DeathIn"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.DeathLoop]
+source   = "art/anims/steve_DeathLoop.glb"
+clip     = "Steve_DeathLoop"
+template = "Aladdin_Idle_Loop"
+
+[content.frame.animations.HitIn]
+source   = "art/anims/steve_HitIn.glb"
+clip     = "Steve_HitIn"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.HitLoop]
+source   = "art/anims/steve_HitLoop.glb"
+clip     = "Steve_HitLoop"
+template = "Aladdin_Idle_Loop"
+
+[content.frame.animations.Interact]
+source   = "art/anims/steve_Interact.glb"
+clip     = "Steve_Interact"
+template = "Aladdin_Idle_Loop"
+
+[content.frame.animations.TeleportIn]
+source   = "art/anims/steve_TeleportIn.glb"
+clip     = "Steve_TeleportIn"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.TeleportOut]
+source   = "art/anims/steve_TeleportOut.glb"
+clip     = "Steve_TeleportOut"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.Spawn]
+source   = "art/anims/steve_Spawn.glb"
+clip     = "Steve_Spawn"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.DangerIn]
+source   = "art/anims/steve_DangerIn.glb"
+clip     = "Steve_DangerIn"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.DangerLoop]
+source   = "art/anims/steve_DangerLoop.glb"
+clip     = "Steve_DangerLoop"
+template = "Aladdin_Idle_Loop"
+
+[content.frame.animations.BookReadyIn]
+source   = "art/anims/steve_BookReadyIn.glb"
+clip     = "Steve_BookReadyIn"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.BookReady]
+source   = "art/anims/steve_BookReady.glb"
+clip     = "Steve_BookReady"
+template = "Aladdin_Idle_Loop"
+
+[content.frame.animations.BookSelectIn]
+source   = "art/anims/steve_BookSelectIn.glb"
+clip     = "Steve_BookSelectIn"
+template = "Aladdin_Attack_Step_1"
+
+[content.frame.animations.BookSelect]
+source   = "art/anims/steve_BookSelect.glb"
+clip     = "Steve_BookSelect"
+template = "Aladdin_Idle_Loop"
+
+[content.frame.animations.BookDefeat]
+source   = "art/anims/steve_BookDefeat.glb"
+clip     = "Steve_BookDefeat"
+template = "Aladdin_Idle_Loop"
+
+# --- Slots the engine plays outside the buttons ------------------------------------
+[content.frame.slots."Default Idle Anim"]
+clip = "anim:Idle"
+
+[content.frame.slots."Default Move Anim"]
+clip = ["anim:Walk", "anim:Run"]
+
+[content.frame.slots."Dash Ability Anim"]
+clip = "anim:Dash"
+
+[content.frame.slots."Deathdoor Anim In"]
+clip = "anim:DeathdoorIn"
+
+[content.frame.slots."Deathdoor Anim Idle"]
+clip = "anim:DeathdoorLoop"
+
+[content.frame.slots."Deathdoor Anim Ally Revive Loop"]
+clip = "anim:ReviveLoop"
+
+[content.frame.slots."Deathdoor Anim Ally Revive Out"]
+clip = "anim:ReviveOut"
+
+[content.frame.slots."Deathdoor Anim Divine Revive In"]
+clip = "anim:DivineIn"
+
+[content.frame.slots."Deathdoor Anim Divine Revive Loop"]
+clip = "anim:DivineLoop"
+
+[content.frame.slots."Deathdoor Anim Divine Revive Out"]
+clip = "anim:DivineOut"
+
+[content.frame.slots."Deathdoor Anim Special Revive Out"]
+clip = "anim:SpecialRevive"
+
+[content.frame.slots."Dying Death Anim Default In"]
+clip = "anim:DeathIn"
+
+[content.frame.slots."Dying Death Anim Default"]
+clip = "anim:DeathLoop"
+
+[content.frame.slots."Hit Stunned Anim In"]
+clip = "anim:HitIn"
+
+[content.frame.slots."Hit Stunned Anim Loop"]
+clip = "anim:HitLoop"
+
+[content.frame.slots."Interacting Anim In"]
+clip = "anim:Interact"
+
+[content.frame.slots."Interacting Anim Loop"]
+clip = "anim:Interact"
+
+[content.frame.slots."Teleporting In Anim"]
+clip = "anim:TeleportIn"
+
+[content.frame.slots."Teleporting Out Anim"]
+clip = "anim:TeleportOut"
+
+[content.frame.slots."Teleporting Out End Cine Anim"]
+clip = "anim:TeleportOut"
+
+[content.frame.slots."Spawning Default Appearance Anim"]
+clip = "anim:Spawn"
+
+[content.frame.slots."Cinematic Mood Anim Face Danger In"]
+clip = "anim:DangerIn"
+
+[content.frame.slots."Cinematic Mood Anim Face Danger Loop"]
+clip = "anim:DangerLoop"
+
+[content.frame.slots."Preview Default In Animatic"]
+clip = "anim:BookReadyIn"
+
+[content.frame.slots."Preview Default Idle Animatic"]
+clip = "anim:BookReady"
+
+[content.frame.slots."Preview Select Hero In Animatic"]
+clip = "anim:BookSelectIn"
+
+[content.frame.slots."Preview Select Hero Idle Animatic"]
+clip = "anim:BookSelect"
+
+[content.frame.slots."Preview Victory Animatic"]
+clip = "anim:BookReady"
+
+[content.frame.slots."Preview Defeat Animatic"]
+clip = "anim:BookDefeat"
+
+# --- Buttons -----------------------------------------------------------------------
+[content.frame.abilities.attack]
+icon        = "Heroes\\Aladdin\\Ability_Aladdin_Attack.png"
+name        = "Pickaxe Swing"
+description = "• Three swings of the pickaxe. The third smashes the ground in a wide arc and knocks enemies back"
+cooldown    = 0.1
+
+[[content.frame.abilities.attack.combo]]
+clip     = "anim:Chop1"
+hit_at   = 0.42
+link_at  = 0.45
+exit_at  = 0.7
+sound    = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Basic Attack Anim FMod Event Step 1"
+swing    = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Basic Attack Sword FMod Event Step 1"
+swing_at = 0.3
+hits     = [ { radius = 2.6, arc = 140, damage = 140, stagger = 6, fx = "Settings\\Heroes\\Hero_Beowulf_FX\\Beowulf_Sword_Impact_01.vfx.ot", sound = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Basic Attack Character Impact FMod Event" } ]
+
+[[content.frame.abilities.attack.combo]]
+clip     = "anim:Chop2"
+hit_at   = 0.41
+link_at  = 0.45
+exit_at  = 0.7
+sound    = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Basic Attack Anim FMod Event Step 2"
+swing    = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Basic Attack Sword FMod Event Step 2"
+swing_at = 0.29
+hits     = [ { radius = 2.6, arc = 140, damage = 160, stagger = 8, fx = "Settings\\Heroes\\Hero_Beowulf_FX\\Beowulf_Sword_Impact_02.vfx.ot", sound = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Basic Attack Character Impact FMod Event" } ]
+
+[[content.frame.abilities.attack.combo]]
+clip     = "anim:Chop3"
+hit_at   = 0.55
+link_at  = 0.9
+exit_at  = 1.0
+sound    = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Basic Attack Anim FMod Event Finisher"
+swing    = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Basic Attack Sword FMod Event Finisher"
+swing_at = 0.4
+hits     = [ { radius = 3.2, arc = 200, damage = 260, stagger = 20, knockback = 35, fx = "fx:BlockBurst", shake = "medium", sound = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Basic Attack Character Impact FMod Event Finisher" } ]
+
+[content.frame.abilities.power]
+icon        = "Heroes\\Aladdin\\Ability_Aladdin_Power.png"
+name        = "Mining Strike"
+description = "• Drag the pickaxe through the ground and heave it up, #stunning@ and throwing back what it hits"
+clip        = "anim:Slam"
+duration    = 1.0
+cooldown    = 6
+sound       = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Primary Ability FMod Event Anim Default"
+hits        = [ { at = 0.4, radius = 3.5, arc = 120, damage = 350, stun = 1.0, knockback = 50, stagger = 20, fx = "Settings\\Heroes\\Hero_Beowulf_FX\\Power_Shockwave.vfx.ot", shake = "medium" }, { at = 0.42, radius = 3.5, arc = 120, damage = 0, fx = "fx:BlockBurst" } ]
+indicator   = { radius = 3.5, forward = 3 }
+
+[content.frame.abilities.special]
+icon        = "Heroes\\Aladdin\\Ability_Aladdin_Special.png"
+name        = "Cave-In"
+description = "• Leap forward and bring the pickaxe down. The ground caves in around you and #Roots@ enemies"
+clip        = "anim:CaveIn"
+duration    = 0.8
+cooldown    = 8
+sound       = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Secondary Ability FMod Event Anim Finisher Default"
+hits        = [ { at = 0.4, radius = 3.6, damage = 320, status = "Rooted", knockback = 20, stagger = 15, fx = "Settings\\Heroes\\Hero_Beowulf_FX\\Beowulf_Special_Finisher_Default.vfx.ot", shake = "medium", sound = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Secondary Ability FMod Event Character Impact Finisher Default" }, { at = 0.42, radius = 3.6, damage = 0, fx = "fx:BlockBurst" } ]
+indicator   = { radius = 3.6, forward = 4 }
+
+[content.frame.abilities.defense]
+icon        = "Heroes\\Aladdin\\Ability_Aladdin_Defensive.png"
+name        = "Ender Pearl"
+description = "• Throw yourself clear, untouchable while you fly, and land with a burst that #Weakens@ enemies around you"
+clip        = "anim:Pearl"
+duration    = 0.7
+cooldown    = 10
+intangible  = 0.7
+sound       = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Skill Defense Dash FMod Event Anim Out"
+hits        = [ { at = 0.5, radius = 3, damage = 100, stun = 0.8, status = "Weak", knockback = 30, fx = "fx:Ender", sound = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Skill Defense Dash FMod Event Active" } ]
+
+[content.frame.abilities.trait]
+icon        = "Heroes\\Aladdin\\Ability_Aladdin_Trait.png"
+name        = "TNT"
+description = "• Throw a block of TNT (you carry #3@). It explodes at the first enemy it meets and throws back everything near it"
+clip        = "anim:Throw"
+duration    = 0.7
+cooldown    = 12
+charges     = 3
+sound       = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Ability Trait FMod Event Anim"
+steps       = [ { wait = 0.3 }, { fire = "own:TNT", speed = 11, lifetime = 0.9, damage = 400, size = 1.6, explode = 4, knockback = 40, stagger = 20, forward = 0.5 } ]
+indicator   = { radius = 4, forward = 6 }
+
+[content.frame.abilities.ultimate]
+icon        = "Heroes\\Aladdin\\Ability_Aladdin_Ultimate_1.png"
+name        = "Creeper Surprise"
+description = "• Ssss... A huge blast around you that #stuns@ everything and leaves it #Vulnerable@"
+clip        = "anim:Creeper"
+duration    = 1.0
+cooldown    = 60
+sound       = "Heroes\\Hero_Beowulf\\Hero_Beowulf.entity.ot | Skill Trait Battlecry FMod Event Anim"
+hits        = [ { at = 0.5, radius = 8, damage = 2000, stun = 2.0, knockback = 80, status = "Vulnerable", fx = "fx:Explosion", shake = "heavy" }, { at = 0.5, radius = 8, damage = 0, fx = "Settings\\Heroes\\Hero_Beowulf_FX\\Beowulf_Battlecry_Shockwave_01.vfx.ot" } ]
+indicator   = { radius = 8 }
+
+[content.frame.abilities.ultimate2]
+icon        = "Heroes\\Aladdin\\Ability_Aladdin_Ultimate_2.png"
+name        = "Iron Golem"
+description = "• Stack iron blocks and a pumpkin: an Iron Golem rises beside you and stomps your enemies for #15@ seconds"
+clip        = "anim:Build"
+duration    = 0.9
+cooldown    = 60
+sound       = "Heroes\\Hero_Geppetto\\Hero_Geppetto.entity.ot | Trait Ability FMod Event Anim"
+hits        = [ { at = 0.37, radius = 3, damage = 300, knockback = 30, fx = "fx:BlockBurst", shake = "medium" } ]
+
+# --- Ultimate cards ------------------------------------------------------------------
+[content.frame.ultimates."Ultimate Power 1"]
+title       = "Creeper Surprise"
+description = "• Ssss... A huge blast around you that #stuns@ everything and leaves it #VULNERABLE@"
+icon        = "Heroes\\Aladdin\\Ability_Aladdin_Ultimate_1.png"
+
+[content.frame.ultimates."Ultimate 1 Upgrade 1"]
+title       = "Charged Creeper"
+description = "• #ULTIMATE@ deals #+30%@ damage"
+add_stats   = [ { stat = "Attack power ultimate", values = [0.3, 0.3, 0.3, 0.3] } ]
+
+[content.frame.ultimates."Ultimate 1 Upgrade 2"]
+title       = "Short Fuse"
+description = "• #ULTIMATE@ cooldown is reduced by #25%@"
+add_stats   = [ { stat = "CD reduce ultimate", values = [0.25, 0.25, 0.25, 0.25] } ]
+
+[content.frame.ultimates."Ultimate Power 2"]
+title       = "Iron Golem"
+description = "• Stack iron blocks and a pumpkin: an Iron Golem rises beside you and stomps your enemies for #15@ seconds"
+icon        = "Heroes\\Aladdin\\Ability_Aladdin_Ultimate_2.png"
+
+[content.frame.ultimates."Ultimate 2 Upgrade 1"]
+title       = "Village Hero"
+description = "• #ULTIMATE@ gains #+25%@ Crit Chance"
+add_stats   = [ { stat = "Crit chance ultimate", values = [0.25, 0.25, 0.25, 0.25] } ]
+
+[content.frame.ultimates."Ultimate 2 Upgrade 2"]
+title       = "Spare Iron"
+description = "• #ULTIMATE@ cooldown is reduced by #25%@"
+add_stats   = [ { stat = "CD reduce ultimate", values = [0.25, 0.25, 0.25, 0.25] } ]
+
+# --- Iron Golem (Ultimate 2) -----------------------------------------------------------
+# A wood ogre with an iron coat (art/golem_alb.png, generated noise, no game
+# texture), summoned by the button and gone after 15 s. Base "ally" (a free summon):
+# the follow-the-hero pet base does not build for ogres.
+[content.frame.pets]
+entity       = "Enemies/Ogres/Ogre_Wood"
+name         = "IronGolem"
+count        = 1
+button       = "ultimate2"
+spawn        = "button"
+keep_ability = true
+counter      = "none"
+aggro        = true
+base         = "ally"
+lifetime     = 15
+look         = { albedo = "art/golem_alb.png" }
+attack       = "Stomp"
+
+# --- Talents (the first word is the book column) ----------------------------------------
+# Enchantments and gear. `actions` add hits or throws each time the named
+# button is used while the talent is held; Ability_Charge_* add charges.
+
+# Attack
+[[content.frame.talents]]
+name        = "Attack Sharpness"
+title       = "Sharpness"
+description = "• #ATTACK@ deals &+{0}%~ damage"
+add_stats   = [ { stat = "Attack power basic", values = [0.1, 0.15, 0.2, 0.25] } ]
+starter     = true
+
+[[content.frame.talents]]
+name        = "Attack Fire Aspect"
+title       = "Fire Aspect"
+description = "• Pickaxe swings set enemies around you on fire, #Igniting@ them"
+actions     = [ { on = "attack", hits = [ { at = 0.4, radius = 2.6, damage = 30, status = "Ignite" } ] } ]
+starter     = true
+
+[[content.frame.talents]]
+name        = "Attack Bane"
+title       = "Bane of Arthropods"
+description = "• #ATTACK@ leaves enemies #Weakened@"
+add_stats   = [ { stat = "Basic apply weakened", values = [1, 1, 1, 1], percent = false } ]
+
+[[content.frame.talents]]
+name        = "Attack Critical"
+title       = "Critical Hit"
+description = "• #ATTACK@ gains &+{0}%~ #Crit Chance@, and critical hits make enemies #Bleed@"
+add_stats   = [ { stat = "Crit chance basic", values = [0.08, 0.12, 0.16, 0.2] }, { stat = "Apply bleed on critical", values = [1, 1, 1, 1], percent = false } ]
+
+# Power: Mining Strike
+[[content.frame.talents]]
+name        = "Power Aftershock"
+title       = "Aftershock"
+description = "• The ground under #POWER@ collapses a moment later for #200%@ area damage"
+actions     = [ { on = "power", hits = [ { at = 1.0, radius = 4, damage = 200, stagger = 10, fx = "fx:BlockBurst", shake = "light" } ] } ]
+starter     = true
+
+[[content.frame.talents]]
+name        = "Power Heavy Swing"
+title       = "Heavy Swing"
+description = "• #POWER@ deals &+{0}%~ damage and leaves enemies #Weakened@"
+add_stats   = [ { stat = "Attack power primary", values = [0.15, 0.2, 0.3, 0.4] }, { stat = "Primary apply weakened", values = [1, 1, 1, 1], percent = false } ]
+
+[[content.frame.talents]]
+name        = "Power Double Strike"
+title       = "Haste II"
+description = "• #POWER@ holds #1@ more charge"
+add_stats   = [ { stat = "Ability_Charge_Primary", values = [1, 1, 1, 1], percent = false } ]
+
+# Special: Cave-In
+[[content.frame.talents]]
+name        = "Special Gravel"
+title       = "Falling Gravel"
+description = "• After #SPECIAL@, gravel keeps falling around you, #2@ more times for #120%@ area damage"
+actions     = [ { on = "special", hits = [ { at = 0.9, radius = 3.6, damage = 120, fx = "fx:BlockBurst" }, { at = 1.4, radius = 3.6, damage = 120, fx = "fx:BlockBurst" } ] } ]
+starter     = true
+
+[[content.frame.talents]]
+name        = "Special Sweeping Edge"
+title       = "Sweeping Edge"
+description = "• #SPECIAL@ deals &+{0}%~ damage for each status on the enemy"
+add_stats   = [ { stat = "Increase secondary damage for each debuff", values = [0.1, 0.15, 0.2, 0.25] } ]
+
+# Defense: Ender Pearl
+[[content.frame.talents]]
+name        = "Defense Chorus Fruit"
+title       = "Chorus Fruit"
+description = "• #DEFENSE@ holds #1@ more charge"
+add_stats   = [ { stat = "Ability_Charge_Defensive", values = [1, 1, 1, 1], percent = false } ]
+starter     = true
+
+[[content.frame.talents]]
+name        = "Defense Endermite"
+title       = "Endermite"
+description = "• Where you land, endermites bite for #150%@ damage and leave enemies #Vulnerable@"
+actions     = [ { on = "defense", hits = [ { at = 0.6, radius = 3, damage = 150, status = "Vulnerable", fx = "fx:Ender" } ] } ]
+
+[[content.frame.talents]]
+name        = "Defense Feather Falling"
+title       = "Feather Falling"
+description = "• #DEFENSE@ cooldown is reduced by &{0}%~"
+add_stats   = [ { stat = "CD reduce defensive", values = [0.1, 0.15, 0.2, 0.25] } ]
+
+# Trait: TNT
+[[content.frame.talents]]
+name        = "Trait Stack Of TNT"
+title       = "Stack of TNT"
+description = "• Carry #1@ more block of #TNT@"
+add_stats   = [ { stat = "Ability_Charge_Trait", values = [1, 1, 1, 1], percent = false } ]
+starter     = true
+
+[[content.frame.talents]]
+name        = "Trait Cluster TNT"
+title       = "Cluster TNT"
+description = "• #TRAIT@ throws two more blocks of TNT to the sides"
+actions     = [ { on = "trait", steps = [ { wait = 0.3 }, { fire = "own:TNT", angles = [-25, 25], speed = 10, lifetime = 0.9, damage = 250, size = 1.4, explode = 3, knockback = 30, forward = 0.5 } ] } ]
+
+[[content.frame.talents]]
+name        = "Trait Blast Mining"
+title       = "Blast Mining"
+description = "• #TRAIT@ cooldown is reduced by &{0}%~"
+add_stats   = [ { stat = "CD reduce trait", values = [0.1, 0.15, 0.2, 0.25] } ]
+
+# Dash
+[[content.frame.talents]]
+name        = "Dash Frost Walker"
+title       = "Frost Walker"
+description = "• #DASH@ freezes the ground behind you, #Chilling@ enemies"
+actions     = [ { on = "dash", hits = [ { at = 0.1, radius = 2.5, damage = 40, status = "Chilled" } ] } ]
+
+[[content.frame.talents]]
+name        = "Dash Soul Speed"
+title       = "Soul Speed"
+description = "• #DASH@ holds #1@ more charge"
+add_stats   = [ { stat = "Ability_Charge_Dash", values = [1, 1, 1, 1], percent = false } ]
+
+# Passive
+[[content.frame.talents]]
+name        = "Passive Protection"
+title       = "Protection IV"
+description = "• Gain &+{0}~ #Armour@"
+add_stats   = [ { stat = "Armour", values = [5, 8, 11, 15], percent = false } ]
+
+[[content.frame.talents]]
+name        = "Passive Golden Apple"
+title       = "Golden Apple"
+description = "• Gain &+{0}~ #Max Health@"
+add_stats   = [ { stat = "Max health", values = [15, 25, 35, 50], percent = false } ]
+
+[[content.frame.talents]]
+name        = "Passive Looting"
+title       = "Looting III"
+description = "• Collect &+{0}%~ more #Dream Shards@"
+add_stats   = [ { stat = "Dream shard collect ratio", values = [0.1, 0.15, 0.2, 0.25] } ]
+
+[[content.frame.talents]]
+name        = "Passive Diamond Armor"
+title       = "Diamond Armor"
+description = "• Gain #Armour@ the more health you are missing"
+add_stats   = [ { stat = "Armour per missing health", values = [0.1, 0.15, 0.2, 0.25] } ]
+
+# Ultimate
+[[content.frame.talents]]
+name        = "Ultimate Beacon"
+title       = "Beacon"
+description = "• #ULTIMATE@ deals &+{0}%~ damage"
+add_stats   = [ { stat = "Attack power ultimate", values = [0.15, 0.2, 0.3, 0.4] } ]
+
+# --- Story pages ---------------------------------------------------------------------------
+[[content.memoirs]]
+title = "First Night"
+text  = "Steve woke in a world of square hills and square trees. Before the sun went down he had punched a tree, built a crafting table and dug himself a hole to hide in."
+
+[[content.memoirs]]
+title = "Stone Age"
+text  = "Wood became stone, and stone became iron. Every tool he made let him dig a little deeper, and every hole he dug held something worth the digging."
+
+[[content.memoirs]]
+title = "Diamonds"
+text  = "Deep down, by the lava, he found them: a pale blue glint in the rock. He made a pickaxe from them and swore he would never let it break."
+
+[[content.memoirs]]
+title = "Bedrock"
+text  = "At the bottom of the world was a stone no pickaxe could break. Steve kept swinging anyway. One night, it cracked."
+
+[[content.memoirs]]
+title = "The Nightmare"
+text  = "On the other side was a land of round hills and crooked shadows, where the monsters did not burn at dawn. Steve looked at them and took out a block of TNT."
+
+[[content.memoirs]]
+title = "Ravens"
+text  = "The ravens found him building a shelter in the middle of a battlefield. They asked him to fight with them. He asked them if they had any iron."
+
+[[content.memoirs]]
+title = "Respawn"
+text  = "Steve has died more times than he can count, and every time he has come back. The Nightmare has not yet learned what that means."
