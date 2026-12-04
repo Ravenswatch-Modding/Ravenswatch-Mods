@@ -26,7 +26,7 @@
 [mod]
 id           = "steve"
 name         = "Steve"
-version      = "0.4.0"
+version      = "0.4.1"
 author       = "Ovilli"
 description  = "Play Steve, a blocky miner who fights with a diamond pickaxe, TNT, and an Iron Golem."
 enabled      = true
@@ -542,10 +542,6 @@ base         = "ally"
 lifetime     = 18
 look         = { albedo = "art/golem_alb.png" }
 attack       = "Stomp"
-attack_area  = 1.2
-attack_speed = 1.2
-attack_reach = 1.2
-attack_cooldown = 1.5
 
 # --- Talents (the first word is the book column) ----------------------------------------
 # Enchantments and gear. `actions` add hits or throws each time the named
