@@ -3,6 +3,7 @@
 # gauge filled by hits). Hero "Gauge (test)" on Kintaro's rig. What to check:
 #   ATTACK  : each enemy hit adds 2 Energy (gauge on the hero's life bar).
 #   POWER   : enemies get "Hunted" (cursed icon) for 5 s; +3 Energy per enemy.
+#             Hunted enemies burn (fire look) and take 25% more damage.
 #   SPECIAL : each enemy hit adds 5 Energy; the gauge stops at 30.
 #   DEFENSE : enemies get shipped Marked for 4 s.
 
@@ -146,3 +147,5 @@ icon       = "HUD\\Debuff_Cursed_Icon.png"
 value      = "float"
 combine    = "max"
 reapply    = "refresh"
+effects    = ["Increase damage taken"]
+fx         = "Settings\\FX\\Common_FX\\Character_Fire_Ignite.vfx.ot"
