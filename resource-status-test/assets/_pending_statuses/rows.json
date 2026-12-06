@@ -1,0 +1,10 @@
+[
+  {
+    "id": 3533501907,
+    "name": "Hunted",
+    "look": "debuff",
+    "hidden": false,
+    "combine": 3,
+    "icon": "HUD\\Debuff_Cursed_Icon.png"
+  }
+]

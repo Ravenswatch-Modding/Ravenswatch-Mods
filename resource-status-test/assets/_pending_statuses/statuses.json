@@ -1,0 +1,11 @@
+[
+  {
+    "key": "resource-status-test:Hunted",
+    "name": "Hunted",
+    "id": 3533501907,
+    "value": "float",
+    "combine": 3,
+    "reapply": 2,
+    "max_stacks": 0
+  }
+]
