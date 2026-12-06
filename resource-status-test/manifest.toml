@@ -1,0 +1,148 @@
+#:schema https://docs.rsmm.me/manifest.schema.json
+# TESTING ONLY: #541 (custom status from a frame hit) and #542 (resource
+# gauge filled by hits). Hero "Gauge (test)" on Kintaro's rig. What to check:
+#   ATTACK  : each enemy hit adds 2 Energy (gauge on the hero's life bar).
+#   POWER   : enemies get "Hunted" (cursed icon) for 5 s; +3 Energy per enemy.
+#   SPECIAL : each enemy hit adds 5 Energy; the gauge stops at 30.
+#   DEFENSE : enemies get shipped Marked for 4 s.
+
+[mod]
+enabled = true
+id          = "resource-status-test"
+name        = "Resource and status test"
+version     = "0.1.0"
+author      = ""
+description = "TESTING ONLY. A frame hero whose hits fill an Energy gauge and apply a custom Hunted status (#541, #542)."
+tags        = []
+license     = ""
+experimental = true
+
+[[content]]
+kind        = "hero"
+id          = "Gauge"
+name        = "Gauge (test)"
+description = "Test hero for a custom status and a resource gauge."
+
+[[content.memoirs]]
+title = "Chapter One"
+text = "Write your hero's story here."
+
+[content.frame]
+rig = "Hero_Kintaro"
+mesh = "Characters\\Heroes\\Kintaro\\Kintaro_GEO.fbx"
+material = "Characters\\Heroes\\Kintaro\\Textures\\M_Kintaro.mat.ot"
+portrait = "art/ui/portrait.png"
+
+[content.frame.effects.Slash]
+layers = [
+  { texture = "art/fx/slash.png", mesh = "Fan_Flat_Large_180", angle = 90, burst = 1, lifetime = 0.2, size = 1.4, colors = [[1, 0.95, 0.8, 1], [1, 0.8, 0.5, 0]], grow = [0.85, 1.0] },
+  { light = 5, burst = 1, lifetime = 0.15, size = 3, colors = [[1, 0.9, 0.7, 1], [1, 0.9, 0.7, 0]] },
+]
+
+[content.frame.effects.Burst]
+layers = [
+  { texture = "art/fx/puff.png", soft = true, burst = 8, lifetime = [0.5, 0.8], size = [1.2, 2.0], speed = 6, drag = 3, colors = [[1, 0.85, 0.6, 0.8], [1, 0.6, 0.3, 0]], grow = [0.6, 1.4] },
+  { texture = "art/fx/spark.png", burst = 14, lifetime = [0.3, 0.6], size = [0.3, 0.5], speed = 8, up = 3, gravity = 6, drag = 2, colors = [[1, 0.95, 0.7, 1], [1, 0.7, 0.3, 0]] },
+  { texture = "art/fx/ring.png", burst = 1, lifetime = 0.35, size = 6, colors = [[1, 0.9, 0.7, 0.9], [1, 0.9, 0.7, 0]], grow = [0.2, 1.0] },
+  { light = 8, burst = 1, lifetime = 0.3, size = 6, colors = [[1, 0.8, 0.5, 1], [1, 0.8, 0.5, 0]] },
+]
+
+[content.frame.abilities.attack]
+name = "Strike"
+description = "• Two-hit combo. TEST: each enemy hit adds 2 Energy"
+cooldown = 0.1
+
+[[content.frame.abilities.attack.combo]]
+clip = "Characters\\Heroes\\Kintaro\\Animations\\Kintaro_BasicAttack01.fbx"
+hit_at = 0.25
+link_at = 0.35
+exit_at = 0.5
+hits = [{ radius = 2.5, damage = 140, fx = "fx:Slash", shake = "light", gain = { Energy = 2 } }]
+
+[[content.frame.abilities.attack.combo]]
+clip = "Characters\\Heroes\\Kintaro\\Animations\\Kintaro_BasicAttack02.fbx"
+hit_at = 0.25
+link_at = 0.35
+exit_at = 0.5
+hits = [{ radius = 2.8, damage = 180, fx = "fx:Slash", shake = "light", gain = { Energy = 2 } }]
+
+[content.frame.abilities.power]
+name = "Shockwave"
+description = "• Burst. TEST: custom Hunted status (cursed icon) for 5 s, +3 Energy per enemy"
+clip = "Characters\\Heroes\\Kintaro\\Animations\\Kintaro_Power_In.fbx"
+cooldown = 6
+hits = [{ at = 0.19, radius = 3.5, damage = 300, knockback = 50, fx = "fx:Burst", shake = "medium", status = "resource-status-test:Hunted", status_duration = 5, status_amount = 0.25, gain = { Energy = 3 } }]
+indicator = { radius = 3.5 }
+
+[content.frame.abilities.special]
+name = "Whirl"
+description = "• Two spins. TEST: each enemy hit adds 5 Energy (fills 30 fast)"
+clip = "Characters\\Heroes\\Kintaro\\Animations\\Kintaro_AttackBlock.fbx"
+cooldown = 8
+hits = [
+  { at = 0.25, radius = 3, damage = 150, fx = "fx:Slash", gain = { Energy = 5 } },
+  { at = 0.45, radius = 3, damage = 150, fx = "fx:Slash", gain = { Energy = 5 } },
+]
+
+[content.frame.abilities.defense]
+name = "Stand Firm"
+description = "• TEST: stuns and puts shipped Marked on enemies for 4 s"
+clip = "Characters\\Heroes\\Kintaro\\Animations\\Kintaro_Defense.fbx"
+cooldown = 10
+hits = [{ at = 0.2, radius = 3, damage = 100, stun = 1.0, status = "Marked", fx = "fx:Burst", status_duration = 4 }]
+
+[content.frame.abilities.trait]
+name = "Snare"
+description = "• #Root@ enemies around you"
+clip = "Characters\\Heroes\\Kintaro\\Animations\\Kintaro_BasicAttack03.fbx"
+cooldown = 12
+hits = [{ at = 0.3, radius = 4, damage = 120, status = "Rooted", fx = "fx:Burst" }]
+
+[content.frame.abilities.ultimate]
+name = "Finale"
+description = "• A huge blast that leaves enemies #Vulnerable@"
+clip = "Characters\\Heroes\\Kintaro\\Animations\\Kintaro_FishProjectile_Ultimate1.fbx"
+cooldown = 60
+hits = [{ at = 0.3, radius = 7, damage = 1500, stun = 1.5, status = "Vulnerable", fx = "fx:Burst", shake = "heavy" }]
+
+[[content.frame.talents]]
+name = "Attack Keen Edge"
+title = "Keen Edge"
+description = "• #ATTACK@ gains &+{0}%~ #Crit Chance@"
+starter = true
+add_stats = [{ stat = "Crit chance basic", values = [0.08, 0.12, 0.16, 0.2] }]
+
+[[content.frame.talents]]
+name = "Power Quick Wave"
+title = "Quick Wave"
+description = "• #POWER@ cooldown is reduced by &{0}%~"
+add_stats = [{ stat = "CD reduce primary", values = [0.1, 0.15, 0.2, 0.25] }]
+
+[[content.frame.talents]]
+name = "Special Third Spin"
+title = "Third Spin"
+description = "• #SPECIAL@ spins once more for #200%@ damage"
+actions = [{ on = "special", hits = [{ at = 0.7, radius = 3, damage = 200, fx = "fx:Slash" }] }]
+
+[[content.frame.talents]]
+name = "Passive Tough Skin"
+title = "Tough Skin"
+description = "• Gain &+{0}~ #ARMOR@"
+starter = true
+add_stats = [{ stat = "Armour", values = [5, 8, 11, 15], percent = false }]
+
+[content.frame.ultimates."Ultimate Power 1"]
+title = "Finale"
+description = "• A huge blast that leaves enemies #Vulnerable@"
+
+[content.frame.resources.Energy]
+max = 30
+
+[[content]]
+kind       = "status"
+name       = "Hunted"
+look       = "debuff"
+icon       = "HUD\\Debuff_Cursed_Icon.png"
+value      = "float"
+combine    = "max"
+reapply    = "refresh"
