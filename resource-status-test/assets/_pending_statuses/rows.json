@@ -5,6 +5,10 @@
     "look": "debuff",
     "hidden": false,
     "combine": 3,
-    "icon": "HUD\\Debuff_Cursed_Icon.png"
+    "icon": "HUD\\Debuff_Cursed_Icon.png",
+    "effects": [
+      368028421
+    ],
+    "fx": "Settings\\FX\\Common_FX\\Character_Fire_Ignite.vfx.ot"
   }
 ]
