@@ -1,14 +1,14 @@
 #:schema https://docs.rsmm.me/manifest.schema.json
-# TESTING ONLY: #523, a duration longer than the button's clip.
-# Hero "Jumper (test)" on Kintaro's rig. All three buttons play Carmilla's
-# 0.2 s jump clip and land five hits from 0.30 s to 0.78 s.
-#   POWER   : duration = 1.3. You should NOT be able to walk off before ~1 s.
-#             Hits 2-5 put Bleed, Ignite, Vulnerable, Chilled on enemies.
-#             Watch what the body does between 0.2 s and 1.3 s.
-#   SPECIAL : same hits, NO duration (control): the button ends at 0.2 s,
-#             so expect hits 2-5 to land without their status, as before.
-#   DEFENSE : duration = 1.3, statuses on every hit incl. the first, so the
-#             first one (0.30 s, after the clip) shows the cut-off directly.
+# TESTING ONLY: #523, a button whose duration outlasts its clip.
+# Hero "Jumper (test)" on Kintaro's rig. Every test button plays Carmilla's
+# 0.2 s jump clip IN PLACE (root_motion = 0) and hits all round (radius 6).
+# Vulnerable makes later hits on the same enemy do 25% more, so the damage
+# numbers show whether a status put on AFTER the clip ended took effect.
+#   POWER   duration 1.3: Vulnerable at 0.30 s, then hits at 0.60/0.90/1.20 = x1.25
+#   SPECIAL control, no duration: same first hit, the 0.60 s hit stays x1.0
+#   DEFENSE duration 1.3: Vulnerable at 1.00 s, hit at 1.25 s = x1.25, 0.30 s x1.0
+# Press each next to 2+ enemies, at least 5 s apart (Vulnerable lasts 4 s).
+# The recorder (init.lua) writes verdicts: ./rsmm exp duration-status-test
 
 [mod]
 enabled      = true
@@ -57,42 +57,41 @@ exit_at = 0.5
 hits    = [{ radius = 2.8, damage = 180 }]
 
 [content.frame.abilities.power]
-name        = "Long Jump"
-description = "• TEST: duration 1.3 s on a 0.2 s clip. Hits 2-5 apply statuses."
-clip        = 'Characters\Heroes\Carmilla\Animation\Carmilla_Special_JumpToTarget.fbx'
-root_motion = 1.0
-duration    = 1.3
-intangible  = 0.5
-cooldown    = 3
-hits = [
-  { at = 0.30, radius = 4, arc = 90, damage = 100, stagger = 3 },
-  { at = 0.42, radius = 4, arc = 90, damage = 100, stagger = 3, status = "Bleed" },
-  { at = 0.54, radius = 4, arc = 90, damage = 100, stagger = 3, status = "Ignite" },
-  { at = 0.66, radius = 4, arc = 90, damage = 100, stagger = 3, status = "Vulnerable" },
-  { at = 0.78, radius = 4, arc = 90, damage = 100, stagger = 3, status = "Chilled" },
-]
-
-[content.frame.abilities.special]
-name        = "Short Jump"
-description = "• CONTROL: no duration, ends with the 0.2 s clip."
-clip        = 'Characters\Heroes\Carmilla\Animation\Carmilla_Special_JumpToTarget.fbx'
-root_motion = 1.0
-cooldown    = 3
-hits = [
-  { at = 0.30, radius = 4, damage = 100, status = "Bleed" },
-  { at = 0.54, radius = 4, damage = 100, status = "Ignite" },
-]
-
-[content.frame.abilities.defense]
-name        = "Stamp"
-description = "• TEST: duration 1.3 s, a status on every hit."
+name        = "Long Stamp"
+description = "• TEST: duration 1.3 s on a 0.2 s clip. Hit 1 (0.30 s) applies Vulnerable; hits 2-4 should do 25% more."
 clip        = 'Characters\Heroes\Carmilla\Animation\Carmilla_Special_JumpToTarget.fbx'
 root_motion = 0
 duration    = 1.3
-cooldown    = 3
+cooldown    = 6
 hits = [
-  { at = 0.30, radius = 4, damage = 100, status = "Vulnerable" },
-  { at = 0.78, radius = 4, damage = 100, status = "Rooted" },
+  { at = 0.30, radius = 6, damage = 100, status = "Vulnerable" },
+  { at = 0.60, radius = 6, damage = 100 },
+  { at = 0.90, radius = 6, damage = 100 },
+  { at = 1.20, radius = 6, damage = 100 },
+]
+
+[content.frame.abilities.special]
+name        = "Short Stamp"
+description = "• CONTROL: no duration, the button ends with the 0.2 s clip, so hit 1's Vulnerable never applies."
+clip        = 'Characters\Heroes\Carmilla\Animation\Carmilla_Special_JumpToTarget.fbx'
+root_motion = 0
+cooldown    = 6
+hits = [
+  { at = 0.30, radius = 6, damage = 100, status = "Vulnerable" },
+  { at = 0.60, radius = 6, damage = 100 },
+]
+
+[content.frame.abilities.defense]
+name        = "Late Stamp"
+description = "• TEST: duration 1.3 s. Vulnerable on the hit at 1.0 s; only the hit at 1.25 s should do 25% more."
+clip        = 'Characters\Heroes\Carmilla\Animation\Carmilla_Special_JumpToTarget.fbx'
+root_motion = 0
+duration    = 1.3
+cooldown    = 6
+hits = [
+  { at = 0.30, radius = 6, damage = 100 },
+  { at = 1.00, radius = 6, damage = 100, status = "Vulnerable" },
+  { at = 1.25, radius = 6, damage = 100 },
 ]
 
 [content.frame.abilities.trait]
