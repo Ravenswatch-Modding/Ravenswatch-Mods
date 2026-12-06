@@ -29,7 +29,7 @@ name         = "Steve"
 version      = "0.4.1"
 author       = "Ovilli"
 description  = "Play Steve, a blocky miner who fights with a diamond pickaxe, TNT, and an Iron Golem."
-enabled      = true
+enabled      = false
 load_order   = 97
 sdk_version  = ">=3.0,<4"
 license      = "MIT"
