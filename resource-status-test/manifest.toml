@@ -8,7 +8,7 @@
 #   DEFENSE : enemies get shipped Marked for 4 s.
 
 [mod]
-enabled = true
+enabled = false
 id          = "resource-status-test"
 name        = "Resource and status test"
 version     = "0.1.0"
