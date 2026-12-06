@@ -1,0 +1,110 @@
+#:schema https://docs.rsmm.me/manifest.schema.json
+# TESTING ONLY: #523, a duration longer than the button's clip.
+# Hero "Jumper (test)" on Kintaro's rig. All three buttons play Carmilla's
+# 0.2 s jump clip and land five hits from 0.30 s to 0.78 s.
+#   POWER   : duration = 1.3. You should NOT be able to walk off before ~1 s.
+#             Hits 2-5 put Bleed, Ignite, Vulnerable, Chilled on enemies.
+#             Watch what the body does between 0.2 s and 1.3 s.
+#   SPECIAL : same hits, NO duration (control): the button ends at 0.2 s,
+#             so expect hits 2-5 to land without their status, as before.
+#   DEFENSE : duration = 1.3, statuses on every hit incl. the first, so the
+#             first one (0.30 s, after the clip) shows the cut-off directly.
+
+[mod]
+enabled      = true
+id           = "duration-status-test"
+name         = "Duration past clip test"
+version      = "0.1.0"
+author       = ""
+description  = "TESTING ONLY. A frame hero whose buttons last longer than their clip (#523)."
+tags         = []
+license      = ""
+experimental = true
+
+[[content]]
+kind        = "hero"
+id          = "Jumper"
+name        = "Jumper (test)"
+description = "Test hero for a button that outlasts its clip."
+
+[[content.memoirs]]
+title = "Chapter One"
+text  = "Test hero."
+
+[content.frame]
+rig      = "Hero_Kintaro"
+mesh     = "Characters\\Heroes\\Kintaro\\Kintaro_GEO.fbx"
+material = "Characters\\Heroes\\Kintaro\\Textures\\M_Kintaro.mat.ot"
+portrait = "art/ui/portrait.png"
+
+[content.frame.abilities.attack]
+name        = "Strike"
+description = "• Plain attack."
+cooldown    = 0.1
+
+[[content.frame.abilities.attack.combo]]
+clip    = "Characters\\Heroes\\Kintaro\\Animations\\Kintaro_BasicAttack01.fbx"
+hit_at  = 0.25
+link_at = 0.35
+exit_at = 0.5
+hits    = [{ radius = 2.5, damage = 140 }]
+
+[[content.frame.abilities.attack.combo]]
+clip    = "Characters\\Heroes\\Kintaro\\Animations\\Kintaro_BasicAttack02.fbx"
+hit_at  = 0.25
+link_at = 0.35
+exit_at = 0.5
+hits    = [{ radius = 2.8, damage = 180 }]
+
+[content.frame.abilities.power]
+name        = "Long Jump"
+description = "• TEST: duration 1.3 s on a 0.2 s clip. Hits 2-5 apply statuses."
+clip        = 'Characters\Heroes\Carmilla\Animation\Carmilla_Special_JumpToTarget.fbx'
+root_motion = 1.0
+duration    = 1.3
+intangible  = 0.5
+cooldown    = 3
+hits = [
+  { at = 0.30, radius = 4, arc = 90, damage = 100, stagger = 3 },
+  { at = 0.42, radius = 4, arc = 90, damage = 100, stagger = 3, status = "Bleed" },
+  { at = 0.54, radius = 4, arc = 90, damage = 100, stagger = 3, status = "Ignite" },
+  { at = 0.66, radius = 4, arc = 90, damage = 100, stagger = 3, status = "Vulnerable" },
+  { at = 0.78, radius = 4, arc = 90, damage = 100, stagger = 3, status = "Chilled" },
+]
+
+[content.frame.abilities.special]
+name        = "Short Jump"
+description = "• CONTROL: no duration, ends with the 0.2 s clip."
+clip        = 'Characters\Heroes\Carmilla\Animation\Carmilla_Special_JumpToTarget.fbx'
+root_motion = 1.0
+cooldown    = 3
+hits = [
+  { at = 0.30, radius = 4, damage = 100, status = "Bleed" },
+  { at = 0.54, radius = 4, damage = 100, status = "Ignite" },
+]
+
+[content.frame.abilities.defense]
+name        = "Stamp"
+description = "• TEST: duration 1.3 s, a status on every hit."
+clip        = 'Characters\Heroes\Carmilla\Animation\Carmilla_Special_JumpToTarget.fbx'
+root_motion = 0
+duration    = 1.3
+cooldown    = 3
+hits = [
+  { at = 0.30, radius = 4, damage = 100, status = "Vulnerable" },
+  { at = 0.78, radius = 4, damage = 100, status = "Rooted" },
+]
+
+[content.frame.abilities.trait]
+name        = "Snare"
+description = "• Roots around you."
+clip        = "Characters\\Heroes\\Kintaro\\Animations\\Kintaro_BasicAttack03.fbx"
+cooldown    = 12
+hits        = [{ at = 0.3, radius = 4, damage = 120, status = "Rooted" }]
+
+[[content.frame.talents]]
+name        = "Passive Tough Skin"
+title       = "Tough Skin"
+description = "• Gain &+{0}~ #ARMOR@"
+starter     = true
+add_stats   = [{ stat = "Armour", values = [5, 8, 11, 15], percent = false }]
