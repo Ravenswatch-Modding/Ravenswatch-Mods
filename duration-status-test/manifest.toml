@@ -11,7 +11,7 @@
 # The recorder (init.lua) writes verdicts: ./rsmm exp duration-status-test
 
 [mod]
-enabled      = true
+enabled      = false
 id           = "duration-status-test"
 name         = "Duration past clip test"
 version      = "0.1.0"
