@@ -1,0 +1,115 @@
+[mod]
+id = "phase1-frame-test"
+name = "Phase 1 Frame Test"
+version = "0.1.0"
+author = "Skigim"
+description = "In-game test hero for #577 and #523 Phase 1 fixes."
+enabled = true
+sdk_version = ">=3.0,<4"
+license = "MIT"
+experimental = true
+multiplayer_scope = "deterministic-shared"
+
+[[content]]
+kind = "hero"
+id = "Phase1Test"
+name = "Frame Hero Test"
+description = "In-game test hero for frame hero fixes."
+
+[content.frame]
+rig = "Hero_Beowulf"
+mesh = "Characters\\Heroes\\Beowulf\\Beowulf_GEO.fbx"
+material = "Characters\\Heroes\\Beowulf\\Textures\\M_Beowulf.mat.ot"
+skins = [{ from = "Yggdrasil" }]
+
+[content.frame.weapon]
+from = "Beowulf"
+# Test (#577 weapon parts): Beowulf's shield on the back, beside the axe.
+parts = ["Weapon Shield Back Mesh"]
+
+# Test (#567 / PR #579): a gauge filled by `gain` on hits. Power gives a
+# decimal amount; Special alone fills it in one hit.
+[content.frame.resources.Energy]
+max        = 30
+color      = "#3399ff"
+show_value = true
+
+[content.frame.abilities.attack]
+template = "Beowulf: Basic Attack"
+
+[content.frame.abilities.defense]
+template = "Beowulf: Defensive"
+
+# Test (#577 lent operands): Beowulf's Primary (the Shockwave) on the trait
+# button. Its damage multiplier lost two talent operands when lent; they used
+# to become 0 and zero the damage.
+[content.frame.abilities.trait]
+template = "Beowulf: Primary"
+
+[content.frame.abilities.power]
+clip = "Characters\\Heroes\\Beowulf\\Animations\\Beowulf_ Skill_FieryThrust.fbx"
+root_motion = 0
+duration = 0.8
+cooldown = 2
+hits = [{ at = 0.2, radius = 4, damage = 100, gain = { Energy = 2.5 } }]
+steps = [
+  { wait = 0.2 },
+  { fire = "Heroes/Hero_Juliet/Hero_Juliet_Projectile", speed = 25, lifetime = 0.5, damage = 300 },
+]
+
+[content.frame.abilities.special]
+clip = "Characters\\Heroes\\Beowulf\\Animations\\Beowulf_ Skill_Retaliation.fbx"
+root_motion = 0
+duration = 0.8
+cooldown = 2
+hits = [{ at = 0.2, radius = 4, damage = 100, gain = { Energy = 30 } }]
+steps = [
+  { wait = 0.2 },
+  { fire = "Heroes/Hero_Red/Hero_Red_Projectile_Spike", speed = 20, root = 2.0, damage = 10 },
+]
+
+[[content.frame.talents]]
+name = "Defense Shield Test"
+description = "• #DEFENSE@ deals #+{0}%@ damage"
+starter = true
+add_stats = [{ stat = "Attack power defensive", values = [0.2, 0.3, 0.4, 0.5] }]
+
+[[content.frame.talents]]
+name = "Defense Guard Test"
+description = "• #DEFENSE@ cooldown reduced by #{0}%@"
+starter = true
+add_stats = [{ stat = "CD reduce defensive", values = [0.1, 0.15, 0.2, 0.25] }]
+
+[[content.frame.talents]]
+name = "Power Test"
+description = "• #POWER@ deals #+{0}%@ damage"
+starter = true
+add_stats = [{ stat = "Attack power primary", values = [0.2, 0.3, 0.4, 0.5] }]
+
+[[content.frame.talents]]
+name = "Int Slot Test"
+description = "• Quest counter test: #{0}@ hits (int slot)"
+starter = true
+
+# Test (#577 card text slots): {0} is the hero's name, {1} a percent, as on
+# Beowulf's Shield Charge card.
+[[content.frame.talents]]
+name = "Defense Charge Test"
+description = "#{0}@ charges, dealing #+{1}%@ damage"
+starter = true
+
+[[content.frame.edits]]
+talent_text = "Hero_Name"
+talent = "Defense Charge Test"
+
+[[content.frame.edits]]
+talent_number = "Charge Test Damage"
+talent = "Defense Charge Test"
+values = [0.1, 0.2, 0.3, 0.4]
+percent = true
+
+[[content.frame.edits]]
+talent_number = "Int Slot Count"
+talent = "Int Slot Test"
+values = [10, 15, 20, 25]
+int = true
