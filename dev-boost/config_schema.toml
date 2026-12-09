@@ -1,0 +1,38 @@
+[fields.move_speed]
+label   = "Bonus move speed ratio (0 = unchanged, 2.0 = fast)"
+type    = "float"
+min     = 0.0
+max     = 5.0
+default = 2.0
+
+[fields.attack_power]
+label   = "Bonus attack power in store units (0 = normal damage, 1000 = one-hit kills)"
+type    = "float"
+min     = 0.0
+max     = 1000.0
+default = 0.0
+
+[fields.start_level]
+label   = "Starting hero level per run (1 = unchanged, 5 = ultimate unlocked)"
+type    = "int"
+min     = 1
+max     = 10
+default = 5
+
+[fields.no_cooldowns]
+label   = "Reset ability cooldowns continuously"
+type    = "bool"
+default = false
+
+[fields.starting_shards]
+label   = "Dream Shards granted at run start (0 = none)"
+type    = "int"
+min     = 0
+max     = 10000
+default = 0
+
+[fields.starting_items]
+label   = "Magical Objects granted once per run"
+type    = "multiselect"
+source  = "item-catalog"
+default = []
