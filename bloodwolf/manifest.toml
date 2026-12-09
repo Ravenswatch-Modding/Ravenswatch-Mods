@@ -295,7 +295,7 @@ edits=[
 {clone={"Skill Primary Wolf Quest Proc Counter"="Power Spread Counter","State Skill Primary Wolf Quest Complete"="State Power Spread Complete","Skill Primary Wolf Quest DMG Operation"="Power Spread DMG Operation","Skill Primary Wolf Quest DMG Per Proc"="Power Spread DMG Per Proc","Skill Primary Wolf Quest Gain AP On Kill Modifier"="Power Spread Gain AP Modifier"},from="Red"},
 {remove_link="State Power Spread Complete.activates[0]"},
 {clone={"Rabid Quest Max Value"="Power Spread Max Value"}},
-{set="Power Spread Max Value.value",value=20},
+{set="Power Spread Max Value.value",value=1},
 {set="Power Spread DMG Per Proc.value",value=0.5},
 {set="Power Spread Counter.bytes_6",value="23 00 00 00 50 4f 57 45 52 5f 53 50 52 45 41 44 5f 51 55 45 53 54 5f 50 52 4f 43 5f 43 4f 55 4e 54 45 52 5f 49 4e 43 23 00 00 00 50 4f 57 45 52 5f 53 50 52 45 41 44 5f 51 55 45 53 54 5f 50 52 4f 43 5f 43 4f 55 4e 54 45 52 5f 44 45 43"},
 {link="Power Spread Counter.ref_4",to=""},
