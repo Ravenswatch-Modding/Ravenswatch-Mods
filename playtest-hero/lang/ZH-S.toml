@@ -1,0 +1,9 @@
+# Optional Simplified Chinese translations.
+# Uncomment entries after translating; omitted text falls back to English.
+# An agent can draft translations. Mark drafts and preserve author corrections.
+# Guide: https://docs.rsmm.me/guides/translating-mods/
+[manifest]
+# name = 'playtest-hero'
+
+[strings]
+# name = 'playtest-hero'

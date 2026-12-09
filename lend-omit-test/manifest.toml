@@ -11,7 +11,7 @@
 #             to see in game.
 
 [mod]
-enabled = true
+enabled = false
 id          = "lend-omit-test"
 name        = "Lend omit test"
 version     = "0.1.0"

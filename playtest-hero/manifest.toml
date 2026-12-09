@@ -1,0 +1,11 @@
+#:schema https://docs.rsmm.me/manifest.schema.json
+
+[mod]
+id          = "playtest-hero"
+name        = 'playtest-hero'
+version     = "0.1.0"
+author      = 'Ovilli'
+
+# Content lives in heroes/ — one folder per hero, discovered
+# automatically. Edit heroes/playtest_hero_hero_1/hero.toml, or add another
+# folder beside it. Nothing to declare here.

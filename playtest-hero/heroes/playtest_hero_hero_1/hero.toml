@@ -1,0 +1,4 @@
+# hero — confidence: confirmed
+# Reskinning an existing hero works today; a brand-new roster slot is
+# blocked on the hero-library singleton + roster detour.
+base = 'Kintaro'

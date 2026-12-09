@@ -1,0 +1,6 @@
+# English metadata mirrors manifest.toml; keep them in sync.
+[manifest]
+name = 'playtest-hero'
+
+[strings]
+name = 'playtest-hero'
