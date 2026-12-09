@@ -2,8 +2,9 @@
 # TESTING ONLY: lend `omit` (PR #610) and `lend` inside frame.entities (PR #611).
 # Hero "Lend test" on Kintaro's rig. What to check:
 #   POWER   : Piper: Secondary with omit = ["vfx", "sfx"] and Kintaro's power
-#             clip. It should still slow/zone like Piper's, but with NO ground
-#             circle, NO Piper sounds, and Kintaro's own animation.
+#             clip. Expect Kintaro's animation and none of the cast's own
+#             effects or sounds. The ground circle STAYS: it belongs to the
+#             zone entity the button spawns, which omit does not reach.
 #   DEFENSE : Piper: Defensive lent whole (control: Piper's effects + sounds).
 #   Pet     : frame.entities.Pet (an Ally_Model that lends Piper's blast) only
 #             has to build and apply. Nothing spawns it, so there is nothing
