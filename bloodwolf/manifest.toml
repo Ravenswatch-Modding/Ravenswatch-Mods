@@ -2,7 +2,7 @@
 [mod]
 id="bloodwolf"
 name="Blood Wolf"
-version="0.9.4"
+version="0.9.8"
 author="Pam"
 description="Make them bleed."
 license="MIT"
@@ -12,7 +12,7 @@ multiplayer_scope="deterministic-shared"
 tags=["hero","red"]
 
 [requires]
-cli=51
+cli=58
 loader=68
 
 [[content]]
@@ -40,9 +40,10 @@ skins=[
 ]
 
 edits=[
-{clone={"Skill Defense Power Shield Explosion Spawner"="Wolf Blood Bomb Spawner"},from="Merlin"},
-{remove_link="Wolf Blood Bomb Spawner.spawner_values[0]"},
-{swap_ref="Wolf Blood Bomb Spawner",from="Merlin",node="Defense Primary Ability Target Computer",to="Wolf Primary Ability Attack Target Computer"},
+{clone={"Seek Target Position Selector"="Wolf Blood Bomb Target Pos Selector"},from="Enemies/Stingy_Jack/Stingy_Jack_Model",as_new=true},
+{swap_ref="Wolf Blood Bomb Target Pos Selector",from="Enemies/Stingy_Jack/Stingy_Jack_Model",node="Flee Point Target Computer",to="Wolf Primary Ability Attack Target Computer"},
+{clone={"Skill Power Core Entity Spawner"="Wolf Blood Bomb Spawner"},from="Melusine"},
+{swap_ref="Wolf Blood Bomb Spawner",from="Melusine",node="Skill Power Core Spawn Position Selector",to="Wolf Blood Bomb Target Pos Selector"},
 {set="Wolf Blood Bomb Spawner.template[1]",value="own:Bomb"},
 {clone={"Wolf Blood Bomb Spawner"="Wolf Spread Bomb Spawner"}},
 {set="Wolf Spread Bomb Spawner.template[1]",value="own:SpreadBomb"},
@@ -125,68 +126,70 @@ edits=[
 {set="Collision Radius.value",value=0.7},
 {override="Raw Max Health",from="Character_Common/Character_Common"},
 {set="Raw Max Health.value",value=110.0},
+{clone={"Portrait Picture"="BloodWolf Minimap Portrait"},as_new=true},
 {override="Minimap Big Marker",from="Hero_Common"},
-{link="Minimap Big Marker.value_3",to="Portrait Picture"},
+{link="Minimap Big Marker.value_3",to="BloodWolf Minimap Portrait"},
 {override="Minimap Marker Color Value",from="Hero_Common"},
 {set="Minimap Marker Color Value.value",value=[0.866667,0.215686,0.215686,1.0]},
 {set="Defensive Ability Controller.value_8",value=true},
 {clone={"Fx Howl Hands Trails"="Wolf Innate Claw Trails"},from="Heroes/Hero_Red/Hero_Red_FX"},
 {retarget="Wolf Innate Claw Trails",node="Character_Common/Character_Common|Character Mesh"},
 {add_link="State Trait Ability Passive.while_active",to="Wolf Innate Claw Trails"},
-{animatic_speed="Ultimate Ability Anim",value=1.35},
-{set="Ultimate Ability Anim.value_7",value=9.0},
-{set="Ultimate Ability Anim.cinebloc[1].start",value=0.50},
-{set="Ultimate Ability End Timer.duration",value=0.55},
+{animatic_speed="Ultimate2 Ability Anim",value=1.35},
+{set="Ultimate2 Ability Anim.value_7",value=9.0},
+{set="Ultimate2 Ability Anim.cinebloc[1].start",value=0.50},
+{set="Ultimate2 Ability End Timer.duration",value=0.55},
 {clone={"Skill Dash Blood Attack"="Hyper Dash Attack","Skill Attack Special Rush Traverser"="Hyper Dash Traverser","Skill Attack Special Rush Dash Fx"="Hyper Dash Dash Fx"},from="Carmilla"},
 {clone={"Wolf Agressive Defense FMod Event Anim"="Hyper Dash Agressive Defense Anim FMod Event","Wolf Agressive Defense FMod Event Active"="Hyper Dash Agressive Defense Active FMod Event"},from="Red"},
-{replace_subobject="Hyper Dash Attack.attacks[0]",from="Carmilla",donor="Skill Dash Blood Attack.attacks[0]",replace_ref={"Skill Dash Blood Damage"="Ultimate Ability Hit 1 Damage","Skill Dash Blood Traverser"="Hyper Dash Traverser"}},
-{remove_link="Event Ultimate Ability Hit 1.activates",to="Ultimate Ability Hit 1 Attack"},
-{remove_link="Event Ultimate Ability Hit 2.activates",to="Ultimate Ability Hit 2 Attack"},
-{remove_link="Event Ultimate Ability Hit 3.activates",to="Ultimate Ability Hit 3 Attack"},
-{add_link="State Ultimate Ability.while_active",to="Hyper Dash Traverser"},
-{add_link="State Ultimate Ability.while_active",to="Hyper Dash Attack"},
+{replace_subobject="Hyper Dash Attack.attacks[0]",from="Carmilla",donor="Skill Dash Blood Attack.attacks[0]",replace_ref={"Skill Dash Blood Damage"="Ultimate2 Ability Hit 1 Damage","Skill Dash Blood Traverser"="Hyper Dash Traverser"}},
+{remove_link="Event Ultimate2 Ability Hit 1.activates",to="Ultimate2 Ability Hit 1 Attack"},
+{remove_link="Event Ultimate2 Ability Hit 2.activates",to="Ultimate2 Ability Hit 2 Attack"},
+{remove_link="Event Ultimate2 Ability Hit 3.activates",to="Ultimate2 Ability Hit 3 Attack"},
+{add_link="State Ultimate2 Ability.while_active",to="Hyper Dash Traverser"},
+{add_link="State Ultimate2 Ability.while_active",to="Hyper Dash Attack"},
 {clone={"Wolf Primary Ability Prop Attack"="Hyper Dash Prop Attack","Wolf Primary Ability Prop Attack Traverser"="Hyper Dash Prop Traverser","Wolf Primary Ability Prop Damage"="Hyper Dash Prop Damage"},from="Red"},
 {set="Hyper Dash Prop Damage.value_28",value=1.0},
-{add_link="State Ultimate Ability.while_active",to="Hyper Dash Prop Traverser"},
-{add_link="State Ultimate Ability.while_active",to="Hyper Dash Prop Attack"},
-{add_cinebloc="Ultimate Ability Anim",to="Hyper Dash Agressive Defense Anim FMod Event",value=0.01},
-{add_cinebloc="Ultimate Ability Anim",to="Hyper Dash Agressive Defense Active FMod Event",value=0.15},
-{add_cinebloc="Ultimate Ability Anim",to="Hyper Dash Dash Fx",value=0.01},
+{add_link="State Ultimate2 Ability.while_active",to="Hyper Dash Prop Traverser"},
+{add_link="State Ultimate2 Ability.while_active",to="Hyper Dash Prop Attack"},
+{add_cinebloc="Ultimate2 Ability Anim",to="Hyper Dash Agressive Defense Anim FMod Event",value=0.01},
+{add_cinebloc="Ultimate2 Ability Anim",to="Hyper Dash Agressive Defense Active FMod Event",value=0.15},
+{add_cinebloc="Ultimate2 Ability Anim",to="Hyper Dash Dash Fx",value=0.01},
 {clone={"Fx Wolf Primary Ability Impact"="Hyper Dash Character Impact Fx"}},
-{replace_subobject="Hyper Dash Character Impact Fx.bytes_1[0]",donor="Fx Wolf Primary Ability Impact.bytes_1[0]",replace_ref={"Wolf Primary Ability Damage"="Ultimate Ability Hit 1 Damage"}},
+{replace_subobject="Hyper Dash Character Impact Fx.bytes_1[0]",donor="Fx Wolf Primary Ability Impact.bytes_1[0]",replace_ref={"Wolf Primary Ability Damage"="Ultimate2 Ability Hit 1 Damage"}},
 {event="Event Hyper Dash Hit"},
 {add_link="Event Hyper Dash Hit.activates",to="Hyper Dash Character Impact Fx"},
-{link="Ultimate Ability Hit 1 Damage.ref_32",to="Event Hyper Dash Hit"},
+{link="Ultimate2 Ability Hit 1 Damage.ref_32",to="Event Hyper Dash Hit"},
 {clone={"Skill Passive Combo Use Bonus Human Resource Gain"="Hyper Dash Kill Heal Resource Gain"},from="Red"},
 {level_linear="Hyper Dash Kill Heal Resource Gain",value=5.0,base=-15.0},
 {event="Event Hyper Dash Kill"},
 {add_link="Event Hyper Dash Kill.activates",to="Hyper Dash Kill Heal Resource Gain"},
-{link="Ultimate Ability Hit 1 Damage.ref_33",to="Event Hyper Dash Kill"},
-{clone={"Skill Ultimate 2 Explosif Eat Fx Explosion"="Hyper Dash Kill Explosion Fx","Skill Ultimate 2 Explosif Eat FMod Event Active"="Hyper Dash Kill Explosion FMod Event","Skill Ultimate 2 Explosif Fx Scale Operation"="Hyper Dash Kill Explosion Fx Scale Op","Skill Ultimate 2 Explosif Eat Attack Radius Operation"="Hyper Dash Kill Explosion Radius Op","Skill Ultimate 2 Explosif Explosion Radius Min"="Hyper Dash Kill Explosion Radius Min","Skill Ultimate 2 Explosif Explosion Radius Max"="Hyper Dash Kill Explosion Radius Max"},from="Red"},
-{set="Hyper Dash Kill Explosion Radius Min.value",value=2.0},
-{set="Hyper Dash Kill Explosion Radius Max.value",value=2.0},
+{link="Ultimate2 Ability Hit 1 Damage.ref_33",to="Event Hyper Dash Kill"},
+{clone={"Skill Ultimate 2 Explosif Eat Fx Explosion"="Hyper Dash Kill Explosion Fx","Skill Ultimate 2 Explosif Eat FMod Event Active"="Hyper Dash Kill Explosion FMod Event","Skill Ultimate 2 Explosif Fx Scale Operation"="Hyper Dash Kill Explosion Fx Scale Op","Skill Ultimate 2 Explosif Explosion Radius Min"="Hyper Dash Kill Explosion Radius"},from="Red"},
+{set="Hyper Dash Kill Explosion Radius.value",value=2.0},
+{swap_ref="Hyper Dash Kill Explosion Fx Scale Op",from="Red",node="Skill Ultimate 2 Explosif Eat Attack Radius Operation",to="Hyper Dash Kill Explosion Radius"},
 {replace_subobject="Hyper Dash Kill Explosion Fx.bytes_1[0]",from="Red",donor="Skill Ultimate 2 Explosif Eat Fx Explosion.bytes_1[0]",replace_ref={"Skill Ultimate 2 Explosif Fx Scale Operation"="Hyper Dash Kill Explosion Fx Scale Op"}},
 {add_link="Event Hyper Dash Kill.activates",to="Hyper Dash Kill Explosion Fx"},
 {add_link="Event Hyper Dash Kill.activates",to="Hyper Dash Kill Explosion FMod Event"},
 {clone={"Attack Howl Active FMod Event"="Bloody Howl Active FMod Event","Attack Howl Active Tic FMod Event"="Bloody Howl Tic FMod Event","Attack Howl Character Impact FMod Event"="Bloody Howl Impact FMod Event","Attack Howl Attack Radius"="Bloody Howl Attack Radius","Attack Howl Warning Scale Operation"="Bloody Howl Warning Scale Operation","Attack Howl Active Fx Scale Operation"="Bloody Howl Fx Scale Operation","Attack Howl Active Mesh"="Bloody Howl Active Mesh"},from="Enemies/Wolves/Wolves_Model"},
-{add_link="State Ultimate2 Ability.while_active",to="Bloody Howl Active FMod Event"},
-{add_link="State Ultimate2 Ability.while_active",to="Bloody Howl Active Mesh"},
-{set="Ultimate Power 2 Controller.value_8",value=true},
-{each=[1,9],remove_link="State Ultimate2 Ability.activates",to="Ultimate2 Ability Hit {n} Timer"},
-{remove_link="State Ultimate2 Ability.activates",to="Ultimate2 Ability End Timer"},
-{each=[1,9],add_link="State Ultimate2 Ability.while_active",to="Ultimate2 Ability Hit {n} Timer"},
-{add_link="State Ultimate2 Ability.while_active",to="Ultimate2 Ability End Timer"},
-{each=[1,9],replace_subobject="Ultimate2 Ability Hit {n} Traverser.bytes_3[0]",from="Enemies/Wolves/Wolves_Model",donor="Attack Howl Attack Traverser.bytes_3[0]",replace_ref={"Attack Howl Attack Radius"="Bloody Howl Attack Radius"}},
-{each=[1,9],replace_subobject="Ultimate2 Ability Hit {n} Fx.bytes_1[0]",from="Enemies/Wolves/Wolves_Model",donor="Attack Howl Active Fx.bytes_1[0]",replace_ref={"Attack Howl Active Fx Scale Operation"="Bloody Howl Fx Scale Operation"}},
-{each=[1,9],add_link="Event Ultimate2 Ability Hit {n}.activates",to="Bloody Howl Tic FMod Event"},
-{add_link="Event Ultimate2 Ability Hit 9.deactivates?",to="Bloody Howl Active Mesh"},
+{add_link="State Ultimate Ability.while_active",to="Bloody Howl Active FMod Event"},
+{add_link="State Ultimate Ability.while_active",to="Bloody Howl Active Mesh"},
+{set="Ultimate Power 1 Controller.value_8",value=true},
+{each=[1,9],remove_link="State Ultimate Ability.activates",to="Ultimate Ability Hit {n} Timer"},
+{remove_link="State Ultimate Ability.activates",to="Ultimate Ability End Timer"},
+{each=[1,9],add_link="State Ultimate Ability.while_active",to="Ultimate Ability Hit {n} Timer"},
+{add_link="State Ultimate Ability.while_active",to="Ultimate Ability End Timer"},
+{each=[1,9],replace_subobject="Ultimate Ability Hit {n} Traverser.bytes_3[0]",from="Enemies/Wolves/Wolves_Model",donor="Attack Howl Attack Traverser.bytes_3[0]",replace_ref={"Attack Howl Attack Radius"="Bloody Howl Attack Radius"}},
+{each=[1,9],replace_subobject="Ultimate Ability Hit {n} Fx.bytes_1[0]",from="Enemies/Wolves/Wolves_Model",donor="Attack Howl Active Fx.bytes_1[0]",replace_ref={"Attack Howl Active Fx Scale Operation"="Bloody Howl Fx Scale Operation"}},
+{each=[1,9],add_link="Event Ultimate Ability Hit {n}.activates",to="Bloody Howl Tic FMod Event"},
+{add_link="Event Ultimate Ability Hit 9.deactivates?",to="Bloody Howl Active Mesh"},
 {event="Bloody Howl Impact Sound Event"},
 {add_link="Bloody Howl Impact Sound Event.activates",to="Bloody Howl Impact FMod Event"},
-{each=[1,9],link="Ultimate2 Ability Hit {n} Damage.ref_32",to="Bloody Howl Impact Sound Event"},
-{each=[1,9],clone={"Ultimate 1 Supposed Damage Operation"="Bloody Howl Bleed {n} Operation","Ability Ultimate 1 Final Damage Multiplier Operation"="Bloody Howl Bleed {n} Mult Op","Ultimate Power 1 Damage Multiplier Default"="Bloody Howl Bleed {n} Multiplier"},from="Red"},
-{each=[1,9],set="Bloody Howl Bleed {n} Multiplier.value",values=[2.732,3.415,4.098,4.781,5.464,6.147,6.830,7.513,8.196]},
-{each=[1,9],link="Skill Ultimate2 Ability Bleed On Ultimate2 Ability Hit {n} Damage Shatter Bleed Value.value",to="Bloody Howl Bleed {n} Operation"},
-{each=[1,9],set="Skill Ultimate2 Ability Bleed On Ultimate2 Ability Hit {n} Damage.duration",value=5.0},
+{each=[1,9],link="Ultimate Ability Hit {n} Damage.ref_32",to="Bloody Howl Impact Sound Event"},
+{each=[1,9],clone={"Ultimate 1 Supposed Damage Operation"="Bloody Howl Bleed {n} Operation","Ultimate Power 1 Damage Multiplier Default"="Bloody Howl Bleed {n} Multiplier"},from="Red"},
+{each=[1,9],swap_ref="Bloody Howl Bleed {n} Operation",from="Red",node="Ability Ultimate 1 Final Damage Multiplier Operation",to="Bloody Howl Bleed {n} Multiplier"},
+{each=[1,9],set="Bloody Howl Bleed {n} Multiplier.value",values=[4.098,4.781,5.464,6.147,7.513,8.196,8.879,9.562,10.245]},
+{each=[1,9],link="Skill Ultimate Ability Bleed On Ultimate Ability Hit {n} Damage Shatter Bleed Value.value",to="Bloody Howl Bleed {n} Operation"},
+{each=[1,9],set="Skill Ultimate Ability Bleed On Ultimate Ability Hit {n} Damage.duration",value=5.0},
 {clone={"Skill Primary Wolf Quest Proc Counter"="Rabid Quest Counter","State Skill Primary Wolf Quest Complete"="State Rabid Quest Above Zero","PRIMARY_WOLF_QUEST_PROC_COUNTER_INC Event Sender"="Rabid Quest Counter Inc Sender","Default Max Combo Points"="Rabid Quest Max Value"},from="Red"},
 {remove_link="State Rabid Quest Above Zero.activates[0]"},
 {remove_link="State Rabid Quest Above Zero.on_exit?[0]"},
@@ -199,13 +202,32 @@ edits=[
 {clone={"Lose HP When Not In Combat Timer"="Rabid Quest Timer"},from="Hero_Common"},
 {talent_number="Skill Special Rabid Duration",talent="Special Rabid",values=[12,11,10,9]},
 {set="Rabid Quest Timer.count",value=0},
-{link="Rabid Quest Timer.duration",to="Skill Special Rabid Duration"},
+{clone={"Wolf Secondary Attack Radius"="Rabid Wolf Talent Cooldown Delta"},from="Red"},
+{set="Rabid Wolf Talent Cooldown Delta.value",value=-1.0},
+{clone={"Skill Ultimate 1 Fire Range operand"="Rabid CD Delta Worlftex"},from="Red"},
+{swap_ref="Rabid CD Delta Worlftex",from="Red",node="Skill Ultimate 1 Fire",to="Skill Special Wolfy Harvest"},
+{swap_ref="Rabid CD Delta Worlftex",from="Red",node="Skill Ultimate 1 Fire Range Value",to="Rabid Wolf Talent Cooldown Delta"},
+{clone={"Rabid CD Delta Worlftex"="Rabid CD Delta Big Wolf"}},
+{swap_ref="Rabid CD Delta Big Wolf",node="Skill Special Wolfy Harvest",to="Skill Passive Alpha"},
+{clone={"Rabid CD Delta Worlftex"="Rabid CD Delta Wolfs Mark"}},
+{swap_ref="Rabid CD Delta Wolfs Mark",node="Skill Special Wolfy Harvest",to="Skill Special Wolfs Mark"},
+{clone={"Rabid CD Delta Worlftex"="Rabid CD Delta Awoooo"}},
+{swap_ref="Rabid CD Delta Awoooo",node="Skill Special Wolfy Harvest",to="Skill Ultimate 1 Upgrade 2"},
+{clone={"Bleed Duration Operation"="Rabid Effective Duration Op"}},
+{swap_ref="Rabid Effective Duration Op",node="Skill Passive Hemorrhage Added Bleed Duration Bonus",to="Skill Special Rabid Duration"},
+{append_operand="Rabid Effective Duration Op",to="Rabid CD Delta Worlftex"},
+{append_operand="Rabid Effective Duration Op",to="Rabid CD Delta Big Wolf"},
+{append_operand="Rabid Effective Duration Op",to="Rabid CD Delta Wolfs Mark"},
+{append_operand="Rabid Effective Duration Op",to="Rabid CD Delta Awoooo"},
+{clone={"Rabid Wolf Talent Cooldown Delta"="Rabid Effective Duration"}},
+{read="Rabid Effective Duration.value",to="Rabid Effective Duration Op",accessor=0x17ae7811},
+{link="Rabid Quest Timer.duration",to="Rabid Effective Duration"},
 {link="Rabid Quest Timer.on_end",to=""},
 {event="Event Rabid Quest Tick"},
 {add_link="Event Rabid Quest Tick.activates",to="Rabid Quest Counter Inc Sender"},
 {add_link="Skill Special Rabid.while_active",to="Rabid Quest Counter"},
 {add_link="Skill Special Rabid.while_active",to="Rabid Quest Timer"},
-{clone={"Skill Passive Repeatable Quest Gain DS Counter Reset Method"="Rabid Quest Counter Reset Method"},from="Merlin"},
+{clone={"Skill Power Hold Empty Counter Method"="Rabid Quest Counter Reset Method"},from="Kintaro"},
 {link="Rabid Quest Counter Reset Method.obj_2[0]",to="Rabid Quest Counter"},
 {event="Event Rabid Quest Reset"},
 {add_link="Event Rabid Quest Reset.activates",to="Rabid Quest Counter Reset Method"},
@@ -277,7 +299,7 @@ edits=[
 {remove_link="State Power Spread Complete.activates[0]"},
 {clone={"Rabid Quest Max Value"="Power Spread Max Value"}},
 {set="Power Spread Max Value.value",value=1},
-{set="Power Spread DMG Per Proc.value",value=1.0},
+{set="Power Spread DMG Per Proc.value",value=0.5},
 {set="Power Spread Counter.bytes_6",value="23 00 00 00 50 4f 57 45 52 5f 53 50 52 45 41 44 5f 51 55 45 53 54 5f 50 52 4f 43 5f 43 4f 55 4e 54 45 52 5f 49 4e 43 23 00 00 00 50 4f 57 45 52 5f 53 50 52 45 41 44 5f 51 55 45 53 54 5f 50 52 4f 43 5f 43 4f 55 4e 54 45 52 5f 44 45 43"},
 {link="Power Spread Counter.ref_4",to=""},
 {link="Power Spread Counter.value_5",to="Power Spread Max Value"},
@@ -371,49 +393,80 @@ edits=[
 {entity="Summon2_Model",owner_read="Wolf Mark Owned Reader",node="Skill Special Wolfs Mark Owned"},
 {entity="Summon2_Model",owner_read="Wolf Mark Duration Reader",node="Skill Special Wolfs Mark Duration"},
 {entity="Summon2_Model",add_status=["Attack Bite Damage","Attack Double Slash L Damage","Attack Double Slash R Damage"],status="Marked",switch="Wolf Mark Owned Reader",duration="Wolf Mark Duration Reader",talent="Special Wolfs Mark"},
-{talent_number="Skill Wolfy Harvest Cooldown",talent="Special Wolfy Harvest",values=[24,22,20,18]},
-{clone={"Skill Attack Block Cooldown Timer"="Wolfy Harvest Cooldown Timer"},from="Romeo"},
-{link="Wolfy Harvest Cooldown Timer.duration",to="Skill Wolfy Harvest Cooldown"},
-{link="Skill Controller Special Wolfy Harvest.value_12",to="Skill Wolfy Harvest Cooldown"},
-{link="Skill Controller Special Wolfy Harvest.value_13",to="Wolfy Harvest Cooldown Timer"},
-{clone={"State Rabid Quest Above Zero"="State Wolfy Harvest Ready"}},
-{add_link="Skill Special Wolfy Harvest.activates",to="State Wolfy Harvest Ready"},
-{event="Event Wolfy Harvest Cooldown End"},
-{add_link="Event Wolfy Harvest Cooldown End.activates",to="State Wolfy Harvest Ready"},
-{link="Wolfy Harvest Cooldown Timer.on_end",to="Event Wolfy Harvest Cooldown End"},
-{clone={"Skill Special Wolfs Mark Owned"="Wolfy Harvest Ready Flag"}},
-{swap_ref="Wolfy Harvest Ready Flag",node="Skill Special Wolfs Mark",to="State Wolfy Harvest Ready"},
-{event="Event Wolfy Harvest Start Cooldown"},
-{add_link="Event Wolfy Harvest Start Cooldown.deactivates?",to="State Wolfy Harvest Ready"},
-{add_link="Event Wolfy Harvest Start Cooldown.activates",to="Wolfy Harvest Cooldown Timer"},
-{clone={"Rabid Quest Reset Tester"="Wolfy Harvest Ready Tester"}},
-{link="Wolfy Harvest Ready Tester.test",to="State Wolfy Harvest Ready"},
-{link="Wolfy Harvest Ready Tester.on_true",to="Event Wolfy Harvest Start Cooldown"},
-{link="Wolfy Harvest Ready Tester.on_false",to=""},
-{clone={"Rabid Quest Reset Tester"="Wolfy Harvest Owned Tester"}},
-{link="Wolfy Harvest Owned Tester.test",to="Skill Special Wolfy Harvest"},
-{link="Wolfy Harvest Owned Tester.on_true",to="Wolfy Harvest Ready Tester"},
-{clone={"DUMMY_DESTROYED Event Listener"="Wolfy Harvest Pet Died Listener"},from="Geppetto"},
-{set="Wolfy Harvest Pet Died Listener.event",value="BLOOD_WOLF_PET_DIED"},
-{link="Wolfy Harvest Pet Died Listener.on_event",to="Wolfy Harvest Owned Tester"},
-{entity="Summon1_Model",owner_read="Wolfy Harvest Ready Reader",node="Wolfy Harvest Ready Flag"},
-{entity="Summon1_Model",clone={"Health Globe Spawner"="Wolfy Harvest Orb Spawner"},from="Enemies/NPC_Common/NPC_Common"},
-{entity="Summon1_Model",event="Event Wolfy Harvest Trigger"},
-{entity="Summon1_Model",add_link="Event Wolfy Harvest Trigger.activates",to="Wolfy Harvest Orb Spawner"},
-{entity="Summon1_Model",notify_owner="BLOOD_WOLF_PET_DIED",to="Event Wolfy Harvest Trigger"},
-{entity="Summon1_Model",clone={"Skill Reduce Armour Extra Fx Tester"="Wolfy Harvest Ready Tester"},from="Heroes/Hero_Red/Hero_Red_Bomb"},
-{entity="Summon1_Model",swap_ref="Wolfy Harvest Ready Tester",from="Heroes/Hero_Red/Hero_Red_Bomb",node="Skill Reduce Armour Entity Get Value",to="Wolfy Harvest Ready Reader"},
-{entity="Summon1_Model",link="Wolfy Harvest Ready Tester.on_true",to="Event Wolfy Harvest Trigger"},
-{entity="Summon1_Model",add_link="Child Behaviour Dying.activates",to="Wolfy Harvest Ready Tester"},
-{entity="Summon2_Model",owner_read="Wolfy Harvest Ready Reader",node="Wolfy Harvest Ready Flag"},
-{entity="Summon2_Model",clone={"Health Globe Spawner"="Wolfy Harvest Orb Spawner"},from="Enemies/NPC_Common/NPC_Common"},
-{entity="Summon2_Model",event="Event Wolfy Harvest Trigger"},
-{entity="Summon2_Model",add_link="Event Wolfy Harvest Trigger.activates",to="Wolfy Harvest Orb Spawner"},
-{entity="Summon2_Model",notify_owner="BLOOD_WOLF_PET_DIED",to="Event Wolfy Harvest Trigger"},
-{entity="Summon2_Model",clone={"Skill Reduce Armour Extra Fx Tester"="Wolfy Harvest Ready Tester"},from="Heroes/Hero_Red/Hero_Red_Bomb"},
-{entity="Summon2_Model",swap_ref="Wolfy Harvest Ready Tester",from="Heroes/Hero_Red/Hero_Red_Bomb",node="Skill Reduce Armour Entity Get Value",to="Wolfy Harvest Ready Reader"},
-{entity="Summon2_Model",link="Wolfy Harvest Ready Tester.on_true",to="Event Wolfy Harvest Trigger"},
-{entity="Summon2_Model",add_link="Child Behaviour Dying.activates",to="Wolfy Harvest Ready Tester"},
+{clone={"Skill Special Wolfs Mark Owned"="Leap Vortex Owned Flag"}},
+{swap_ref="Leap Vortex Owned Flag",node="Skill Special Wolfs Mark",to="Skill Special Wolfy Harvest"},
+{entity="Summon1_Model",owner_read="Leap Vortex Owned Reader",node="Leap Vortex Owned Flag"},
+{entity="Summon1_Model",clone={"Attack Giant Leap Radius Value"="Leap Vortex Radius"}},
+{entity="Summon1_Model",set="Leap Vortex Radius.value",value=5.0},
+{entity="Summon1_Model",clone={"Defensive Ability Attack Traverser Enemies"="Leap Vortex Traverser"},from="Piper"},
+{entity="Summon1_Model",replace_subobject="Leap Vortex Traverser.bytes_3[0]",donor="Attack Giant Leap Traverser.bytes_3[0]",replace_ref={"Attack Giant Leap Radius Value"="Leap Vortex Radius"}},
+{entity="Summon1_Model",clone={"Defensive Ability Attack Damage Enemies"="Leap Vortex Damage"},from="Piper"},
+{entity="Summon1_Model",link="Leap Vortex Damage.value_4",to=""},
+{entity="Summon1_Model",set="Leap Vortex Damage.value_4",value=-25.0},
+{entity="Summon1_Model",link="Leap Vortex Damage.value_28",to=""},
+{entity="Summon1_Model",set="Leap Vortex Damage.value_28",value=0.0},
+{entity="Summon1_Model",link="Leap Vortex Damage.value_31",to=""},
+{entity="Summon1_Model",set="Leap Vortex Damage.value_31",value=10.0},
+{entity="Summon1_Model",link="Leap Vortex Damage.ref_32",to=""},
+{entity="Summon1_Model",set="Leap Vortex Damage.value_35",value=2},
+{entity="Summon1_Model",clone={"Attack Giant Leap Zone Attack"="Leap Vortex Zone Attack"}},
+{entity="Summon1_Model",replace_subobject="Leap Vortex Zone Attack.attacks[0]",donor="Attack Giant Leap Zone Attack.attacks[0]",replace_ref={"Attack Giant Leap Damage"="Leap Vortex Damage","Attack Giant Leap Traverser"="Leap Vortex Traverser"}},
+{entity="Summon1_Model",clone={"Defensive Ability Fx Scale Operation"="Leap Vortex Fx Scale Operation"},from="Heroes/Hero_Piper/Hero_Piper_FX"},
+{entity="Summon1_Model",link="Leap Vortex Fx Scale Operation.a",to="Leap Vortex Radius"},
+{entity="Summon1_Model",clone={"Attack Giant Leap Active Fx"="Leap Vortex Fx"}},
+{entity="Summon1_Model",replace_subobject="Leap Vortex Fx.bytes_1[0]",from="Heroes/Hero_Piper/Hero_Piper_FX",donor="Fx Defensive Ability Blast.bytes_1[2]",replace_ref={"Ability Defensive Fx Imploding Tester"="","Defensive Ability Fx Scale Operation"="Leap Vortex Fx Scale Operation"}},
+{entity="Summon1_Model",replace_subobject="Leap Vortex Fx.bytes_1[1]",from="Heroes/Hero_Piper/Hero_Piper_FX",donor="Fx Defensive Ability Blast.bytes_1[0]",replace_ref={"Defensive Ability Fx Scale Operation"="Leap Vortex Fx Scale Operation"}},
+{entity="Summon1_Model",clone={"Skill Special Implosive Active FMod Event"="Leap Vortex FMod Event"},from="Piper"},
+{entity="Summon1_Model",unlink_reads="Leap Vortex FMod Event"},
+{entity="Summon1_Model",event="Event Leap Vortex Trigger"},
+{entity="Summon1_Model",add_link="Event Leap Vortex Trigger.activates",to="Leap Vortex Zone Attack"},
+{entity="Summon1_Model",add_link="Event Leap Vortex Trigger.activates",to="Leap Vortex Fx"},
+{entity="Summon1_Model",add_link="Event Leap Vortex Trigger.activates",to="Leap Vortex FMod Event"},
+{entity="Summon1_Model",clone={"Skill Reduce Armour Extra Fx Tester"="Leap Vortex Owned Tester"},from="Heroes/Hero_Red/Hero_Red_Bomb"},
+{entity="Summon1_Model",swap_ref="Leap Vortex Owned Tester",from="Heroes/Hero_Red/Hero_Red_Bomb",node="Skill Reduce Armour Entity Get Value",to="Leap Vortex Owned Reader"},
+{entity="Summon1_Model",link="Leap Vortex Owned Tester.on_true",to="Event Leap Vortex Trigger"},
+{entity="Summon1_Model",link="Leap Vortex Owned Tester.on_false",to=""},
+{entity="Summon1_Model",add_link="Event Attack Giant Leap Active.activates",to="Leap Vortex Owned Tester"},
+{entity="Summon2_Model",owner_read="Leap Vortex Owned Reader",node="Leap Vortex Owned Flag"},
+{entity="Summon2_Model",clone={"Attack Giant Leap Radius Value"="Leap Vortex Radius"}},
+{entity="Summon2_Model",set="Leap Vortex Radius.value",value=5.0},
+{entity="Summon2_Model",clone={"Defensive Ability Attack Traverser Enemies"="Leap Vortex Traverser"},from="Piper"},
+{entity="Summon2_Model",replace_subobject="Leap Vortex Traverser.bytes_3[0]",donor="Attack Giant Leap Traverser.bytes_3[0]",replace_ref={"Attack Giant Leap Radius Value"="Leap Vortex Radius"}},
+{entity="Summon2_Model",clone={"Defensive Ability Attack Damage Enemies"="Leap Vortex Damage"},from="Piper"},
+{entity="Summon2_Model",link="Leap Vortex Damage.value_4",to=""},
+{entity="Summon2_Model",set="Leap Vortex Damage.value_4",value=-25.0},
+{entity="Summon2_Model",link="Leap Vortex Damage.value_28",to=""},
+{entity="Summon2_Model",set="Leap Vortex Damage.value_28",value=0.0},
+{entity="Summon2_Model",link="Leap Vortex Damage.value_31",to=""},
+{entity="Summon2_Model",set="Leap Vortex Damage.value_31",value=10.0},
+{entity="Summon2_Model",link="Leap Vortex Damage.ref_32",to=""},
+{entity="Summon2_Model",set="Leap Vortex Damage.value_35",value=2},
+{entity="Summon2_Model",clone={"Attack Giant Leap Zone Attack"="Leap Vortex Zone Attack"}},
+{entity="Summon2_Model",replace_subobject="Leap Vortex Zone Attack.attacks[0]",donor="Attack Giant Leap Zone Attack.attacks[0]",replace_ref={"Attack Giant Leap Damage"="Leap Vortex Damage","Attack Giant Leap Traverser"="Leap Vortex Traverser"}},
+{entity="Summon2_Model",clone={"Defensive Ability Fx Scale Operation"="Leap Vortex Fx Scale Operation"},from="Heroes/Hero_Piper/Hero_Piper_FX"},
+{entity="Summon2_Model",link="Leap Vortex Fx Scale Operation.a",to="Leap Vortex Radius"},
+{entity="Summon2_Model",clone={"Attack Giant Leap Active Fx"="Leap Vortex Fx"}},
+{entity="Summon2_Model",replace_subobject="Leap Vortex Fx.bytes_1[0]",from="Heroes/Hero_Piper/Hero_Piper_FX",donor="Fx Defensive Ability Blast.bytes_1[2]",replace_ref={"Ability Defensive Fx Imploding Tester"="","Defensive Ability Fx Scale Operation"="Leap Vortex Fx Scale Operation"}},
+{entity="Summon2_Model",replace_subobject="Leap Vortex Fx.bytes_1[1]",from="Heroes/Hero_Piper/Hero_Piper_FX",donor="Fx Defensive Ability Blast.bytes_1[0]",replace_ref={"Defensive Ability Fx Scale Operation"="Leap Vortex Fx Scale Operation"}},
+{entity="Summon2_Model",clone={"Skill Special Implosive Active FMod Event"="Leap Vortex FMod Event"},from="Piper"},
+{entity="Summon2_Model",unlink_reads="Leap Vortex FMod Event"},
+{entity="Summon2_Model",event="Event Leap Vortex Trigger"},
+{entity="Summon2_Model",add_link="Event Leap Vortex Trigger.activates",to="Leap Vortex Zone Attack"},
+{entity="Summon2_Model",add_link="Event Leap Vortex Trigger.activates",to="Leap Vortex Fx"},
+{entity="Summon2_Model",add_link="Event Leap Vortex Trigger.activates",to="Leap Vortex FMod Event"},
+{entity="Summon2_Model",clone={"Skill Reduce Armour Extra Fx Tester"="Leap Vortex Owned Tester"},from="Heroes/Hero_Red/Hero_Red_Bomb"},
+{entity="Summon2_Model",swap_ref="Leap Vortex Owned Tester",from="Heroes/Hero_Red/Hero_Red_Bomb",node="Skill Reduce Armour Entity Get Value",to="Leap Vortex Owned Reader"},
+{entity="Summon2_Model",link="Leap Vortex Owned Tester.on_true",to="Event Leap Vortex Trigger"},
+{entity="Summon2_Model",link="Leap Vortex Owned Tester.on_false",to=""},
+{entity="Summon2_Model",add_link="Event Attack Giant Leap Active.activates",to="Leap Vortex Owned Tester"},
+{entity="Summon2_Model",clone={"Kit Burst Timer"="Leap Burst Delay Timer"}},
+{entity="Summon2_Model",set="Leap Burst Delay Timer.duration",value=0.20},
+{entity="Summon2_Model",add_link="Child Behaviour Dying.deactivates?",to="Leap Burst Delay Timer"},
+{entity="Summon2_Model",clone={"Leap Vortex Owned Tester"="Leap Burst Delay Tester"}},
+{entity="Summon2_Model",link="Leap Burst Delay Tester.on_true",to="Leap Burst Delay Timer"},
+{entity="Summon2_Model",link="Leap Burst Delay Tester.on_false",to="Kit Burst Timer"},
+{entity="Summon2_Model",remove_link="Event Attack Giant Leap Character Impact.activates",to="Kit Burst Timer"},
+{entity="Summon2_Model",add_link="Event Attack Giant Leap Character Impact.activates",to="Leap Burst Delay Tester"},
 {clone={"State Rabid Quest Above Zero"="State Blood Frenzy Active"}},
 {clone={"Skill Attack Block Cooldown Timer"="Blood Frenzy Timer"},from="Romeo"},
 {set="Blood Frenzy Timer.duration",value=8.0},
@@ -740,7 +793,7 @@ edits=[
 {add_link="State Defense Ability.while_active",from="Hero_Common",to="Dash Ability Attack Radius Operation"},
 {add_link="State Defense Ability.while_active",from="Hero_Common",to="Dash Ability Props Attack"},
 {sound_volume="Defense Ability Sound",value=1.2},
-{talent_number="Hyper Dash Speed Duration",talent="Ultimate 1 Upgrade 1",values=[4,5,6,7]},
+{talent_number="Hyper Dash Speed Duration",talent="Ultimate 2 Upgrade 1",values=[4,5,6,7]},
 {clone={"State Rabid Quest Above Zero"="State Hyper Dash Speed Active"}},
 {clone={"Skill Attack Block Cooldown Timer"="Hyper Dash Speed Timer"},from="Romeo"},
 {link="Hyper Dash Speed Timer.duration",to="Hyper Dash Speed Duration"},
@@ -755,11 +808,11 @@ edits=[
 {add_link="Event Hyper Dash Speed Restart.deactivates?",to="State Hyper Dash Speed Active"},
 {add_link="Event Hyper Dash Speed Restart.activates",to="State Hyper Dash Speed Active"},
 {clone={"Teleport Out From Deathdoor Or Regular Tester"="Hyper Dash Speed Talent Tester"},from="Hero_Common"},
-{link="Hyper Dash Speed Talent Tester.test",to="Skill Ultimate 1 Upgrade 1"},
+{link="Hyper Dash Speed Talent Tester.test",to="Skill Ultimate 2 Upgrade 1"},
 {link="Hyper Dash Speed Talent Tester.on_true",to="Event Hyper Dash Speed Restart"},
 {link="Hyper Dash Speed Talent Tester.on_false",to=""},
-{add_link="State Ultimate Ability.on_exit?",to="Hyper Dash Speed Talent Tester"},
-{talent_number="Hyper Dash Power Max Targets",talent="Ultimate 1 Upgrade 2",values=[1,2,2,3]},
+{add_link="State Ultimate2 Ability.on_exit?",to="Hyper Dash Speed Talent Tester"},
+{talent_number="Hyper Dash Power Max Targets",talent="Ultimate 2 Upgrade 2",values=[1,2,2,3]},
 {clone={"Melody Deal Damage Around Attack Zone Spawner"="Hyper Dash Power Bomb Spawner"},from="Heroes/Hero_Common/Hero_Common_Update5"},
 {remove_link="Hyper Dash Power Bomb Spawner.spawner_values[0]"},
 {set="Hyper Dash Power Bomb Spawner.template[1]",value="own:HyperDashBomb"},
@@ -772,10 +825,10 @@ edits=[
 {add_link="Event HD Power Reset.deactivates?",to="State HD Power Hit 1"},
 {add_link="Event HD Power Reset.deactivates?",to="State HD Power Hit 2"},
 {add_link="Event HD Power Reset.deactivates?",to="State HD Power Hit 3"},
-{add_link="State Ultimate Ability.deactivates?",to="State HD Power Hit 1"},
-{add_link="State Ultimate Ability.deactivates?",to="State HD Power Hit 2"},
-{add_link="State Ultimate Ability.deactivates?",to="State HD Power Hit 3"},
-{add_link="State Ultimate Ability.on_exit?",to="Event HD Power Reset"},
+{add_link="State Ultimate2 Ability.deactivates?",to="State HD Power Hit 1"},
+{add_link="State Ultimate2 Ability.deactivates?",to="State HD Power Hit 2"},
+{add_link="State Ultimate2 Ability.deactivates?",to="State HD Power Hit 3"},
+{add_link="State Ultimate2 Ability.on_exit?",to="Event HD Power Reset"},
 {event="Event HD Power Proc 1"},
 {add_link="Event HD Power Proc 1.activates",to="State HD Power Hit 1"},
 {add_link="Event HD Power Proc 1.activates",to="Hyper Dash Power Bomb Spawner"},
@@ -807,15 +860,19 @@ edits=[
 {link="HD Power Hit 1 Tester.on_true",to="HD Power Hit 2 Tester"},
 {link="HD Power Hit 1 Tester.on_false",to="Event HD Power Proc 1"},
 {clone={"HD Power Hit 3 Tester"="Hyper Dash Power Talent Tester"}},
-{link="Hyper Dash Power Talent Tester.test",to="Skill Ultimate 1 Upgrade 2"},
+{link="Hyper Dash Power Talent Tester.test",to="Skill Ultimate 2 Upgrade 2"},
 {link="Hyper Dash Power Talent Tester.on_true",to="HD Power Hit 1 Tester"},
 {link="Hyper Dash Power Talent Tester.on_false",to=""},
 {add_link="Event Hyper Dash Hit.activates",to="Hyper Dash Power Talent Tester"},
-{talent_number="Fierce Howl Bonus Intangible Display",talent="Ultimate 2 Upgrade 1",values=[1.4,1.6,1.8,2.0]},
+{talent_number="Fierce Howl Bonus Intangible Display",talent="Ultimate 1 Upgrade 1",values=[1.4,1.6,1.8,2.0]},
 {clone={"Blood Pounce Radius"="Bloody Howl Intangible Duration"}},
 {set="Bloody Howl Intangible Duration.value",value=2.0},
-{link="Ultimate2 Ability Intangible Timer.duration",to="Bloody Howl Intangible Duration"},
-{scale_by_talent="Bloody Howl Intangible Duration",talent="Ultimate 2 Upgrade 1",values=[0.7,0.8,0.9,1.0],tag="FierceHowl"},
+{link="Ultimate Ability Intangible Timer.duration",to="Bloody Howl Intangible Duration"},
+{scale_by_talent="Bloody Howl Intangible Duration",talent="Ultimate 1 Upgrade 1",values=[0.7,0.8,0.9,1.0],tag="FierceHowl"},
+{clone={"Blood Pounce Radius"="Bloody Howl Hit Damage Multiplier"}},
+{set="Bloody Howl Hit Damage Multiplier.value",value=1.0},
+{each=[1,9],link="Ultimate Ability Hit {n} Damage.value_28",to="Bloody Howl Hit Damage Multiplier"},
+{scale_by_talent=["Bloody Howl Hit Damage Multiplier","Bloody Howl Bleed 1 Multiplier","Bloody Howl Bleed 2 Multiplier","Bloody Howl Bleed 3 Multiplier","Bloody Howl Bleed 4 Multiplier","Bloody Howl Bleed 5 Multiplier","Bloody Howl Bleed 6 Multiplier","Bloody Howl Bleed 7 Multiplier","Bloody Howl Bleed 8 Multiplier","Bloody Howl Bleed 9 Multiplier"],talent="Ultimate 1 Upgrade 1",values=[0.20,0.30,0.40,0.50],tag="FierceHowlDmg"},
 {talent_number="Thickening Blood Max Bonus",talent="Power Thickening Blood",values=[0.12,0.1467,0.1733,0.20],percent=true},
 {clone={"Skill Ultimate 1 Fire Range operand"="Thickening Blood Active Bonus Selector"},from="Red"},
 {swap_ref="Thickening Blood Active Bonus Selector",from="Red",node="Skill Ultimate 1 Fire",to="Skill Power Thickening Blood"},
@@ -1218,9 +1275,34 @@ edits=[
 {entity="Summon1_Model",override="Fighting Max Leash Distance",from="Enemies/NPC_Common/NPC_Common"},
 {entity="Summon1_Model",set="Fighting Max Leash Distance.value",value=9999.0},
 {entity="Summon1_Model",remove_link="Child Event Initialize.activates",to="Kit Life Timer"},
+{entity="Summon1_Model",clone={"Piper Is In Combat Get Value"="Owner Is In Combat Get Value","Target Is Wandering Get Value"="Target Is Wandering Get Value"},from="Heroes/Hero_Piper/Hero_Piper_Rat_Pet_Update6"},
+{entity="Summon1_Model",set="Owner Is In Combat Get Value.template[1]",value="Heroes\\Hero_Common\\Hero_Common.entity.ot"},
+{entity="Summon1_Model",add_link="Child Event Initialize.activates",to="Owner Is In Combat Get Value"},
+{entity="Summon1_Model",override="Fighting Target Computer",from="Heroes/Hero_Piper/Hero_Piper_Rat_Pet_Update6"},
+{entity="Summon1_Model",override="Has Fighting Target Detected Condition",from="Heroes/Hero_Piper/Hero_Piper_Rat_Pet_Update6"},
+{entity="Summon1_Model",retarget="Target Is Wandering Get Value",node="Enemies/NPC_Common/NPC_Common|Fighting Target Computer"},
+{entity="Summon1_Model",retarget="Has Fighting Target Detected Condition",node="Enemies/NPC_Common/NPC_Common|Fighting Target Computer"},
+{entity="Summon1_Model",swap_ref="Has Fighting Target Detected Condition",from="Heroes/Hero_Piper/Hero_Piper_Rat_Pet_Update6",node="Piper Is In Combat Get Value",to="Owner Is In Combat Get Value"},
+{entity="Summon1_Model",swap_ref="Has Fighting Target Detected Condition",from="Heroes/Hero_Piper/Hero_Piper_Rat_Pet_Update6",node="Target Is Wandering Get Value",to="Target Is Wandering Get Value"},
+{entity="Summon1_Model",add_link="Child Behaviour Fighting.while_active",to="Target Is Wandering Get Value"},
+{entity="Summon1_Model",clone={"Skill Reduce Armour Extra Fx Tester"="Spawn Combat Tester"},from="Heroes/Hero_Red/Hero_Red_Bomb"},
+{entity="Summon1_Model",swap_ref="Spawn Combat Tester",from="Heroes/Hero_Red/Hero_Red_Bomb",node="Skill Reduce Armour Entity Get Value",to="Owner Is In Combat Get Value"},
+{entity="Summon1_Model",retarget="Spawn Combat Tester.on_true",node="Enemies/NPC_Common/NPC_Common|Event Behaviour Default Fighting"},
+{entity="Summon1_Model",retarget="Spawn Combat Tester.on_false",node="Enemies/NPC_Common/NPC_Common|Event Behaviour Default Following"},
+{entity="Summon1_Model",clone={"Is Ultimate Power 2 Perfect Tester"="Owner In Combat Wake Tester"},from="Heroes/Hero_Juliet/Hero_Juliet"},
+{entity="Summon1_Model",swap_ref="Owner In Combat Wake Tester",from="Heroes/Hero_Juliet/Hero_Juliet",node="Ultimate Power 2 Is Perfect Get Value",to="Owner Is In Combat Get Value"},
+{entity="Summon1_Model",retarget="Owner In Combat Wake Tester.on_true",node="Enemies/NPC_Common/NPC_Common|Event Behaviour Default Fighting"},
+{entity="Summon1_Model",override="Child Behaviour Following",from="Heroes/Hero_Pets/Hero_Pet_Model"},
+{entity="Summon1_Model",add_link="Child Behaviour Following.while_active",to="Owner In Combat Wake Tester"},
+{entity="Summon1_Model",clone={"Is In Secondary State"="Owner Left Combat Tester"},from="Heroes/Hero_Juliet/Hero_Romeo_Juliet_Secondary_Dash_Solo_Controller"},
+{entity="Summon1_Model",swap_ref="Owner Left Combat Tester",from="Heroes/Hero_Juliet/Hero_Romeo_Juliet_Secondary_Dash_Model_Controller",node="Is Hero 1 Secondary State Activated",to="Owner Is In Combat Get Value"},
+{entity="Summon1_Model",retarget="Owner Left Combat Tester.on_true",node="Enemies/NPC_Common/NPC_Common|Event Behaviour Default Following"},
+{entity="Summon1_Model",add_link="Child Behaviour Fighting.while_active",to="Owner Left Combat Tester"},
+{entity="Summon1_Model",override="Following Idle Anim",from="Heroes/Hero_Geppetto/Hero_Geppetto_Dummy"},
+{entity="Summon1_Model",animatic_clip="Following Idle Anim",value="Characters\\Enemies\\Wolves\\Animations\\Wolf_DireTimber_WanderingIdle_Loop.fbx"},
 {entity="Summon1_Model",override="Event On Default Spawning End",from="Character_Common/Character_Common"},
 {entity="Summon1_Model",remove_link="Event On Default Spawning End.activates",to="Spawning End Next Behaviour Tester"},
-{entity="Summon1_Model",add_link="Event On Default Spawning End.activates",from="Enemies/NPC_Common/NPC_Common",to="Event Behaviour Default Fighting"},
+{entity="Summon1_Model",add_link="Event On Default Spawning End.activates",to="Spawn Combat Tester"},
 {entity="Summon1_Model",add_link="Event On Default Spawning End.activates",to="Kit Life Timer"},
 {entity="Summon1_Model",set="Spawning Default Appearance Anim.value_9",value=60.0},
 {entity="Summon1_Model",set="Spawning Appearance Duration.value",value=0.5},
@@ -1230,8 +1312,8 @@ edits=[
 {entity="Summon1_Model",set="Claw Spawn Leap Delay Timer.duration",value=0.10},
 {entity="Summon1_Model",event="Event Claw Spawn Leap Start"},
 {entity="Summon1_Model",add_link="Event Claw Spawn Leap Start.activates",to="State Attack Giant Leap"},
-{entity="Summon1_Model",clone={"Teleport Out From Deathdoor Or Regular Tester"="Claw Spawn Leap Target Tester"},from="Hero_Common"},
-{entity="Summon1_Model",retarget="Claw Spawn Leap Target Tester",node="Enemies/NPC_Common/NPC_Common|State Fighting Target Detected",from_kind="State"},
+{entity="Summon1_Model",clone={"Drop Health Globe Tester"="Claw Spawn Leap Target Tester"},from="Enemies/NPC_Common/NPC_Common"},
+{entity="Summon1_Model",retarget="Claw Spawn Leap Target Tester",node="Enemies/NPC_Common/NPC_Common|Has Fighting Target Detected Condition"},
 {entity="Summon1_Model",link="Claw Spawn Leap Target Tester.on_true",to="Event Claw Spawn Leap Start"},
 {entity="Summon1_Model",link="Claw Spawn Leap Target Tester.on_false",to=""},
 {entity="Summon1_Model",clone={"Teleport Out From Deathdoor Or Regular Tester"="Claw Spawn Leap Resume Tester"},from="Hero_Common"},
@@ -1291,22 +1373,51 @@ edits=[
 {entity="Summon1_Model",set="Attack Double Slash L Damage.value_31",value=10.0},
 {entity="Summon1_Model",set="Attack Double Slash R Damage.value_31",value=10.0},
 {entity="Summon2_Model",set="Fighting Target Detection Radius.value",value=24.0},
+{entity="Summon2_Model",override="PET_MASTER_RECALL_ORDER Event Listener",from="Heroes/Hero_Pets/Hero_Pet_Model"},
+{entity="Summon2_Model",link="PET_MASTER_RECALL_ORDER Event Listener.on_event",to=""},
+{entity="Summon2_Model",override="PET_MASTER_ATTACK_MOVE_ORDER Event Listener",from="Heroes/Hero_Pets/Hero_Pet_Model"},
+{entity="Summon2_Model",link="PET_MASTER_ATTACK_MOVE_ORDER Event Listener.on_event",to=""},
+{entity="Summon2_Model",override="Child Behaviour Fighting",from="Heroes/Hero_Pets/Hero_Pet_Model"},
 {entity="Summon2_Model",remove_link="Child Event Initialize.activates",to="Kit Life Timer"},
+{entity="Summon2_Model",clone={"Piper Is In Combat Get Value"="Owner Is In Combat Get Value","Target Is Wandering Get Value"="Target Is Wandering Get Value"},from="Heroes/Hero_Piper/Hero_Piper_Rat_Pet_Update6"},
+{entity="Summon2_Model",set="Owner Is In Combat Get Value.template[1]",value="Heroes\\Hero_Common\\Hero_Common.entity.ot"},
+{entity="Summon2_Model",add_link="Child Event Initialize.activates",to="Owner Is In Combat Get Value"},
+{entity="Summon2_Model",override="Fighting Target Computer",from="Heroes/Hero_Piper/Hero_Piper_Rat_Pet_Update6"},
+{entity="Summon2_Model",override="Has Fighting Target Detected Condition",from="Heroes/Hero_Piper/Hero_Piper_Rat_Pet_Update6"},
+{entity="Summon2_Model",retarget="Target Is Wandering Get Value",node="Enemies/NPC_Common/NPC_Common|Fighting Target Computer"},
+{entity="Summon2_Model",retarget="Has Fighting Target Detected Condition",node="Enemies/NPC_Common/NPC_Common|Fighting Target Computer"},
+{entity="Summon2_Model",swap_ref="Has Fighting Target Detected Condition",from="Heroes/Hero_Piper/Hero_Piper_Rat_Pet_Update6",node="Piper Is In Combat Get Value",to="Owner Is In Combat Get Value"},
+{entity="Summon2_Model",swap_ref="Has Fighting Target Detected Condition",from="Heroes/Hero_Piper/Hero_Piper_Rat_Pet_Update6",node="Target Is Wandering Get Value",to="Target Is Wandering Get Value"},
+{entity="Summon2_Model",add_link="Child Behaviour Fighting.while_active",to="Target Is Wandering Get Value"},
+{entity="Summon2_Model",clone={"Skill Reduce Armour Extra Fx Tester"="Spawn Combat Tester"},from="Heroes/Hero_Red/Hero_Red_Bomb"},
+{entity="Summon2_Model",swap_ref="Spawn Combat Tester",from="Heroes/Hero_Red/Hero_Red_Bomb",node="Skill Reduce Armour Entity Get Value",to="Owner Is In Combat Get Value"},
+{entity="Summon2_Model",retarget="Spawn Combat Tester.on_true",node="Enemies/NPC_Common/NPC_Common|Event Behaviour Default Fighting"},
+{entity="Summon2_Model",retarget="Spawn Combat Tester.on_false",node="Enemies/NPC_Common/NPC_Common|Event Behaviour Default Following"},
+{entity="Summon2_Model",clone={"Is Ultimate Power 2 Perfect Tester"="Owner In Combat Wake Tester"},from="Heroes/Hero_Juliet/Hero_Juliet"},
+{entity="Summon2_Model",swap_ref="Owner In Combat Wake Tester",from="Heroes/Hero_Juliet/Hero_Juliet",node="Ultimate Power 2 Is Perfect Get Value",to="Owner Is In Combat Get Value"},
+{entity="Summon2_Model",retarget="Owner In Combat Wake Tester.on_true",node="Enemies/NPC_Common/NPC_Common|Event Behaviour Default Fighting"},
+{entity="Summon2_Model",override="Child Behaviour Following",from="Heroes/Hero_Pets/Hero_Pet_Model"},
+{entity="Summon2_Model",add_link="Child Behaviour Following.while_active",to="Owner In Combat Wake Tester"},
+{entity="Summon2_Model",clone={"Is In Secondary State"="Owner Left Combat Tester"},from="Heroes/Hero_Juliet/Hero_Romeo_Juliet_Secondary_Dash_Solo_Controller"},
+{entity="Summon2_Model",swap_ref="Owner Left Combat Tester",from="Heroes/Hero_Juliet/Hero_Romeo_Juliet_Secondary_Dash_Model_Controller",node="Is Hero 1 Secondary State Activated",to="Owner Is In Combat Get Value"},
+{entity="Summon2_Model",retarget="Owner Left Combat Tester.on_true",node="Enemies/NPC_Common/NPC_Common|Event Behaviour Default Following"},
+{entity="Summon2_Model",add_link="Child Behaviour Fighting.while_active",to="Owner Left Combat Tester"},
+{entity="Summon2_Model",override="Following Idle Anim",from="Heroes/Hero_Geppetto/Hero_Geppetto_Dummy"},
+{entity="Summon2_Model",animatic_clip="Following Idle Anim",value="Characters\\Enemies\\Wolves\\Animations\\Wolf_DireTimber_WanderingIdle_Loop.fbx"},
 {entity="Summon2_Model",override="Event On Default Spawning End",from="Character_Common/Character_Common"},
 {entity="Summon2_Model",remove_link="Event On Default Spawning End.activates",to="Spawning End Next Behaviour Tester"},
-{entity="Summon2_Model",add_link="Event On Default Spawning End.activates",from="Enemies/NPC_Common/NPC_Common",to="Event Behaviour Default Fighting"},
+{entity="Summon2_Model",add_link="Event On Default Spawning End.activates",to="Spawn Combat Tester"},
 {entity="Summon2_Model",add_link="Event On Default Spawning End.activates",to="Kit Life Timer"},
 {entity="Summon2_Model",set="Spawning Default Appearance Anim.value_9",value=60.0},
 {entity="Summon2_Model",set="Spawning Appearance Duration.value",value=0.5},
-{entity="Summon2_Model",override="Child Behaviour Fighting",from="Heroes/Hero_Pets/Hero_Pet_Model"},
 {entity="Summon2_Model",clone={"Attack Giant Leap Chara Hit Flag"="State Rabid Spawn Leap Done"}},
 {entity="Summon2_Model",clone={"Attack Giant Leap Chara Hit Flag"="State Rabid Spawn Leap Wait"}},
 {entity="Summon2_Model",clone={"Skill Attack Block Cooldown Timer"="Rabid Spawn Leap Delay Timer"},from="Romeo"},
 {entity="Summon2_Model",set="Rabid Spawn Leap Delay Timer.duration",value=0.10},
 {entity="Summon2_Model",event="Event Rabid Spawn Leap Start"},
 {entity="Summon2_Model",add_link="Event Rabid Spawn Leap Start.activates",to="State Attack Giant Leap"},
-{entity="Summon2_Model",clone={"Teleport Out From Deathdoor Or Regular Tester"="Rabid Spawn Leap Target Tester"},from="Hero_Common"},
-{entity="Summon2_Model",retarget="Rabid Spawn Leap Target Tester",node="Enemies/NPC_Common/NPC_Common|State Fighting Target Detected",from_kind="State"},
+{entity="Summon2_Model",clone={"Drop Health Globe Tester"="Rabid Spawn Leap Target Tester"},from="Enemies/NPC_Common/NPC_Common"},
+{entity="Summon2_Model",retarget="Rabid Spawn Leap Target Tester",node="Enemies/NPC_Common/NPC_Common|Has Fighting Target Detected Condition"},
 {entity="Summon2_Model",link="Rabid Spawn Leap Target Tester.on_true",to="Event Rabid Spawn Leap Start"},
 {entity="Summon2_Model",link="Rabid Spawn Leap Target Tester.on_false",to=""},
 {entity="Summon2_Model",clone={"Teleport Out From Deathdoor Or Regular Tester"="Rabid Spawn Leap Resume Tester"},from="Hero_Common"},
@@ -1405,7 +1516,7 @@ edits=[
 {add_link="Event Claw Spawn Double.activates",to="Kit Pet Spread Pos"},
 {add_link="Event Claw Spawn Double.activates",to="Kit Pet Spread Pos Left"},
 {clone={"Rabid Quest Reset Tester"="Claw Extra Wolf Tester"}},
-{link="Claw Extra Wolf Tester.test",to="Skill Ultimate 2 Upgrade 2"},
+{link="Claw Extra Wolf Tester.test",to="Skill Ultimate 1 Upgrade 2"},
 {link="Claw Extra Wolf Tester.on_true",to="Event Claw Spawn Double"},
 {link="Claw Extra Wolf Tester.on_false",to="Kit Pet Spread Pos"},
 {link="Kit Pet Upgrade Tester.on_false",to="Claw Extra Wolf Tester"},
@@ -1479,7 +1590,7 @@ edits=[
 {add_link="Event Rabid Spawn Bonus.activates",to="Rabid Bonus Stack 3 Tester"},
 {add_link="Event Rabid Spawn Bonus.activates",to="Rabid Bonus Stack 4 Tester"},
 {clone={"Rabid Quest Reset Tester"="Rabid Extra Wolf Tester"}},
-{link="Rabid Extra Wolf Tester.test",to="Skill Ultimate 2 Upgrade 2"},
+{link="Rabid Extra Wolf Tester.test",to="Skill Ultimate 1 Upgrade 2"},
 {link="Rabid Extra Wolf Tester.on_true",to="Event Rabid Spawn Bonus"},
 {link="Rabid Extra Wolf Tester.on_false",to="Event Rabid Spawn Base"},
 {link="Kit Pet Upgrade Tester.on_true",to="Rabid Extra Wolf Tester"},
@@ -1569,7 +1680,7 @@ edits=[
 {add_link="State Trait Ability.activates",to="State Corpse Explosion Armed"},
 {add_link="State Trait Ability.activates",to="Corpse Explosion Activate Growl Sound"},
 {link="Trait Ability Controller.ref_2",to="State Trait Ability"},
-{set="Trait Ability Controller.value_4",value=40.0},
+{set="Trait Ability Controller.value_4",value=33.0},
 {set="Trait Ability Controller.value_10",value=false},
 {read="Trait Ability Controller.value_11",to="Corpse Explosion Trait Active Condition",accessor=0x103b05af},
 {read="Trait Ability Controller.value_12",to="Corpse Explosion Trait Active Condition",accessor=0x103b05b0},
@@ -1584,7 +1695,7 @@ edits=[
 {add_subobject="Spin To Bleed Damage.bytes_36",from="Red",donor="Wolf Secondary Attack Damage.bytes_36[0]",replace_ref={"Skill Secondary Reduce Armour"="State Corpse Explosion Armed","Wolf Secondary Reduce Armour Modifier"="Corpse Explosion Mark Modifier"}},
 {add_subobject="Blood Pounce Damage.bytes_36",from="Red",donor="Wolf Secondary Attack Damage.bytes_36[0]",replace_ref={"Skill Secondary Reduce Armour"="State Corpse Explosion Armed","Wolf Secondary Reduce Armour Modifier"="Corpse Explosion Mark Modifier"}},
 {add_subobject="Dash Spike Damage.bytes_36",from="Red",donor="Wolf Secondary Attack Damage.bytes_36[0]",replace_ref={"Skill Secondary Reduce Armour"="State Corpse Explosion Armed","Wolf Secondary Reduce Armour Modifier"="Corpse Explosion Mark Modifier"}},
-{each=[1,9],add_subobject="Ultimate2 Ability Hit {n} Damage.bytes_36",from="Red",donor="Wolf Secondary Attack Damage.bytes_36[0]",replace_ref={"Skill Secondary Reduce Armour"="State Corpse Explosion Armed","Wolf Secondary Reduce Armour Modifier"="Corpse Explosion Mark Modifier"}},
+{each=[1,9],add_subobject="Ultimate Ability Hit {n} Damage.bytes_36",from="Red",donor="Wolf Secondary Attack Damage.bytes_36[0]",replace_ref={"Skill Secondary Reduce Armour"="State Corpse Explosion Armed","Wolf Secondary Reduce Armour Modifier"="Corpse Explosion Mark Modifier"}},
 {add_link="Wolf Basic Attack Step 3 Hit Sound Event.activates",to="Event Corpse Explosion Consume"},
 {add_link="Event Spin To Bleed Impact.activates",to="Event Corpse Explosion Consume"},
 {add_link="Event Blood Pounce Impact.activates",to="Event Corpse Explosion Consume"},
@@ -1644,7 +1755,7 @@ edits=[
 {entity="Summon1_Model",add_link="Child Event Initialize.activates",to="Big Wolf Appearing Dir Shader Param"},
 {entity="Summon1_Model",override="Character Mesh Selector",from="Character_Common/Character_Common"},
 {entity="Summon1_Model",add_selector="Character Mesh Selector",to="Big Wolf Character Mesh",condition="Owner Big Wolf Owned Reader"},
-{entity="Summon1_Model",scale_by_talent=["Attack Double Slash Traverser Base Radius Value","Attack Double Slash Traverser FX Scale Value","Attack Double Slash In Range Radius","Attack Giant Leap Radius Value","Attack Giant Leap Max Jump Distance Value"],factor="Owner Big Wolf Range Factor Reader"},
+{entity="Summon1_Model",scale_by_talent=["Attack Double Slash Traverser Base Radius Value","Attack Double Slash Traverser FX Scale Value","Attack Double Slash In Range Radius","Attack Giant Leap Radius Value","Attack Giant Leap Max Jump Distance Value","Leap Vortex Radius"],factor="Owner Big Wolf Range Factor Reader"},
 {entity="Summon2_Model",owner_read="Owner Big Wolf Owned Reader",node="Big Wolf Owned Flag"},
 {entity="Summon2_Model",owner_read="Owner Big Wolf Range Factor Reader",node="Big Wolf Range Factor Value"},
 {entity="Summon2_Model",clone={"Character Mesh"="Big Wolf Character Mesh"},as_new=true},
@@ -1657,7 +1768,7 @@ edits=[
 {entity="Summon2_Model",add_link="Child Event Initialize.activates",to="Big Wolf Appearing Dir Shader Param"},
 {entity="Summon2_Model",override="Character Mesh Selector",from="Character_Common/Character_Common"},
 {entity="Summon2_Model",add_selector="Character Mesh Selector",to="Big Wolf Character Mesh",condition="Owner Big Wolf Owned Reader"},
-{entity="Summon2_Model",scale_by_talent=["Attack Bite Attack Traverser Radius","Attack Giant Leap Radius Value","Attack Giant Leap Max Jump Distance Value"],factor="Owner Big Wolf Range Factor Reader"},
+{entity="Summon2_Model",scale_by_talent=["Attack Bite Attack Traverser Radius","Attack Giant Leap Radius Value","Attack Giant Leap Max Jump Distance Value","Leap Vortex Radius"],factor="Owner Big Wolf Range Factor Reader"},
 {entity="Hero_BloodWolf_ClawBomb",owner_read="Owner Big Wolf Range Factor Reader",node="Big Wolf Range Factor Value"},
 {entity="Hero_BloodWolf_ClawBomb",scale_by_talent="Explosion Radius",factor="Owner Big Wolf Range Factor Reader"},
 {entity="Hero_BloodWolf_RabidBomb",owner_read="Owner Big Wolf Range Factor Reader",node="Big Wolf Range Factor Value"},
@@ -1666,17 +1777,17 @@ edits=[
 {set="Bloody Howl Cooldown Min.value",value=15.0},
 {set="Bloody Howl Cooldown Max.value",value=80.0},
 {set="Bloody Howl Cooldown Timer.duration",value=6.0},
-{add_link="State Ultimate2 Ability.while_active",to="Bloody Howl Cooldown Timer"},
-{read="Ultimate Power 2 Controller.value_4",to="Bloody Howl Cooldown Operation",accessor=0x17AE7811},
-{set="Ultimate Power 2 Controller.bytes_24",value=1},
-{read="Ultimate Power 2 Controller.value_25",to="Bloody Howl Cooldown Max",accessor=0x0FD2C964},
+{add_link="State Ultimate Ability.while_active",to="Bloody Howl Cooldown Timer"},
+{read="Ultimate Power 1 Controller.value_4",to="Bloody Howl Cooldown Operation",accessor=0x17AE7811},
+{set="Ultimate Power 1 Controller.bytes_24",value=1},
+{read="Ultimate Power 1 Controller.value_25",to="Bloody Howl Cooldown Max",accessor=0x0FD2C964},
 {clone={"Ability Ultimate 2 Has Been Released Flag"="Bloody Howl Released Flag","Ability Ultimate 2 Has Been Released"="Bloody Howl Released Tester","Ability Ultimate 2 Has Been Pressed Again"="Bloody Howl Pressed Again Tester"},from="Melusine"},
 {event="Event Bloody Howl Cancel"},
-{add_link="Event Bloody Howl Cancel.deactivates?",to="State Ultimate2 Ability"},
+{add_link="Event Bloody Howl Cancel.deactivates?",to="State Ultimate Ability"},
 {link="Bloody Howl Pressed Again Tester.on_true",to="Event Bloody Howl Cancel"},
-{add_link="State Ultimate2 Ability.deactivates?",to="Bloody Howl Released Flag"},
-{add_link="State Ultimate2 Ability.while_active",to="Bloody Howl Released Tester"},
-{add_link="State Ultimate2 Ability.while_active",to="Bloody Howl Pressed Again Tester"},
+{add_link="State Ultimate Ability.deactivates?",to="Bloody Howl Released Flag"},
+{add_link="State Ultimate Ability.while_active",to="Bloody Howl Released Tester"},
+{add_link="State Ultimate Ability.while_active",to="Bloody Howl Pressed Again Tester"},
 ]
 
 [content.frame.slots."Preview Default In Animatic"]
@@ -1902,6 +2013,8 @@ edits=[
 {remove_link="Event Spread Multi Hit.activates",to="Owner Spread Quest Inc Sender"},
 {set="Explosion Damage Multiplier.value",value=1.0},
 {set="Explosion Damage.value_31",value=10.0},
+{set="Explosion Damage.value_27",value=0.0},
+{set="Explosion Damage.value_4",value=0.0},
 ]
 
 [content.frame.entities.HyperDashBomb]
@@ -1958,6 +2071,7 @@ edits=[
 {event="Event Orb Spread Bomb Spawn"},
 {event="Event Orb Normal Bomb Spawn"},
 {clone={"Teleport Out From Deathdoor Or Regular Tester"="Orb Power Spread Tester"},from="Hero_Common"},
+{link="Orb Power Spread Tester.test",to="State Alive"},
 {link="Orb Power Spread Tester.on_true",to="Event Orb Spread Bomb Spawn"},
 {link="Orb Power Spread Tester.on_false",to="Event Orb Normal Bomb Spawn"},
 {add_link="Event Explosion Active.activates",to="Orb Power Spread Tester"},
@@ -2022,7 +2136,7 @@ edits=[
 icon="Heroes\\Red\\Ability_Wolf_Attack.png"
 icon_disabled="Heroes\\Red\\Ability_WOLF_Attack_Disabled.png"
 name="Claw Combo"
-description="One Two Bleed"
+description="Chain together a series of attacks, the last hit applies #45@ #Bleed@"
 cooldown=0.3
 combo=[
 {clip="Characters\\Heroes\\RED\\Animations\\Skills\\RED_Wolf_BasicAttack_Claws_1.fbx",hit_at=0.37,sound="Heroes\\Hero_Red\\Hero_Red.entity.ot | Wolf Basic Attack Anim FMod Event",swing="Heroes\\Hero_Red\\Hero_Red.entity.ot | Wolf Basic Attack Active FMod Event",swing_at=0.37,link_at=0.42,exit_at=0.62,hits=[{radius=2.8,damage=150,stagger=4,fx="Settings\\Heroes\\Hero_Red_FX\\WOLF_Basic_Attack_Slash_01_L.vfx.ot"}]},
@@ -2034,15 +2148,15 @@ combo=[
 icon="Heroes\\Red\\Ability_Wolf_Power.png"
 icon_disabled="Heroes\\Red\\Ability_WOLF_Power_Disabled.png"
 name="Bloodsploding Bite"
-description="Bleed"
+description="#POWER@ detonates into the bitten enemy, dealing #70@ #Bleed@ damage"
 template="Red: Wolf Primary"
 cooldown=7
 values={"Wolf Primary Ability Damage Multiplier Default"=1.0}
 
 [content.frame.abilities.special]
-icon="Heroes\\Red\\Ability_WOLF_Defensive.png"
-name="Direwolf"
-description="awoo"
+icon="art/awoo-03.png"
+name="awoo"
+description="Summon a blood direwolf. After #6@ seconds, it explodes, dealing #90@ #Bleed@ damage"
 clip="Characters\\Heroes\\RED\\Animations\\Skills\\RED_Wolf_Defensive_Howl.fbx"
 sound="Heroes\\Hero_Red\\Hero_Red.entity.ot | Wolf Defensive Ability Anim Default FMod Event"
 duration=0.6
@@ -2089,7 +2203,7 @@ albedo="art/Big_Wolf_ALB.png"
 icon="Heroes\\Red\\Ability_Wolf_Special.png"
 icon_disabled="Heroes\\Red\\Ability_WOLF_Special_Disabled.png"
 name="Claw Drag"
-description="The Power of God And Anime At The Tips Of Your Claws"
+description="Insert your claws into the ground, granting you a burst of speed and #Intangible@ through the power of anime"
 clip="anim:DefenseSlam"
 sound="Enemies\\Hands_Nightmares\\Hands_Nightmares_Orb_Projectile.entity.ot | Explosion Warning FMod Event"
 cooldown=6
@@ -2099,25 +2213,11 @@ moving=true
 [content.frame.abilities.trait]
 icon="Heroes\\Red\\Ability_WOLF_Trait.png"
 name="Critical Conversion"
-description="• No Crits Allowed\n• Crit chance converts into Bleed Damage 1:1\n• Crit damage converts into DMG 1:0.7"
+description="• Bleed Damage is a multiplier\n• Crit chance converts into Bleed Damage 1:1\n• Crit damage converts into DMG 1:0.7"
 passive=true
 add_stats=[{stat="Convert crit into damage",values=0.75}]
 
 [content.frame.abilities.ultimate]
-icon="Heroes\\Red\\Ability_Wolf_Ultimate_1.png"
-icon_disabled="Heroes\\Red\\Ability_WOLF_Ultimate_1_Disabled.png"
-name="Hyper Dash"
-description="• Deal #100@ damage to enemies in your path\n• Gain #10@ HP on kill"
-clip="Characters\\Heroes\\RED\\Animations\\Skills\\RED_Wolf_Aggressive_Defense_Howl.fbx"
-root_motion=3.5
-cooldown=20
-hits=[
-{at=0.0,radius=1.5,damage=683,stagger=25,stun=2,fx="Settings\\Heroes\\Hero_Carmilla_FX\\Carmilla_Attack_Dash_Trail_01.vfx.ot",shake="light"},
-{at=0.05,radius=1.5,damage=0,fx="Settings\\Heroes\\Hero_Carmilla_FX\\Carmilla_Attack_Dash_Trail_Claws_01.vfx.ot",shake="none"},
-{at=0.15,radius=1.5,damage=0,fx="Settings\\Heroes\\Hero_Carmilla_FX\\Carmilla_Attack_Special_Rush_Slash_01_L.vfx.ot",shake="none"},
-]
-
-[content.frame.abilities.ultimate2]
 icon="Heroes\\Red\\Ability_WOLF_Ultimate_2.png"
 name="Bloody Howl"
 description="• Howl for #6@ seconds, sending out #9@ #Bleeding@ waves increasing in value after each wave\n• You are #Intangible@ for the first #2@ seconds"
@@ -2140,40 +2240,54 @@ hits=[
 {at=5.07,radius=9.0,damage=100,status="Bleed",fx="Settings\\Enemies\\Wolves\\Elite_Wolf_Howl_01.vfx.ot",shake="light"},
 ]
 
-[content.frame.ultimates."Ultimate Power 1"]
-title="Hyper Dash"
-description="• Deal #100@ damage to enemies in your path\n• Gain #10@ HP on kill"
+[content.frame.abilities.ultimate2]
 icon="Heroes\\Red\\Ability_Wolf_Ultimate_1.png"
+icon_disabled="Heroes\\Red\\Ability_WOLF_Ultimate_1_Disabled.png"
+name="Hyper Dash"
+description="• Deal #135@ damage to enemies in your path\n• Gain #10@ HP on kill"
+clip="Characters\\Heroes\\RED\\Animations\\Skills\\RED_Wolf_Aggressive_Defense_Howl.fbx"
+root_motion=3.5
+cooldown=20
+hits=[
+{at=0.0,radius=1.5,damage=922.1,stagger=25,stun=2,fx="Settings\\Heroes\\Hero_Carmilla_FX\\Carmilla_Attack_Dash_Trail_01.vfx.ot",shake="light"},
+{at=0.05,radius=1.5,damage=0,fx="Settings\\Heroes\\Hero_Carmilla_FX\\Carmilla_Attack_Dash_Trail_Claws_01.vfx.ot",shake="none"},
+{at=0.15,radius=1.5,damage=0,fx="Settings\\Heroes\\Hero_Carmilla_FX\\Carmilla_Attack_Special_Rush_Slash_01_L.vfx.ot",shake="none"},
+]
 
-[content.frame.ultimates."Ultimate 1 Upgrade 1"]
-title="Spasm"
-description="• After using #ULTIMATE@, gain #+20%@ #Move Speed@ for &{0}~s"
-icon="art/bloodwolf_sprint.png"
-
-[content.frame.ultimates."Ultimate 1 Upgrade 2"]
-title="Bloodsploding Dash"
-description="• #ULTIMATE@ triggers #POWER@ on up to &{0}~ enemies hit"
-
-[content.frame.ultimates."Ultimate Power 2"]
+[content.frame.ultimates."Ultimate Power 1"]
 title="Bloody Howl"
 description="• Howl for #6@ seconds, sending out #9@ #Bleeding@ waves increasing in value after each wave\n• You are #Intangible@ for the first #2@ seconds"
 icon="Heroes\\Red\\Ability_WOLF_Ultimate_2.png"
 
-[content.frame.ultimates."Ultimate 2 Upgrade 1"]
+[content.frame.ultimates."Ultimate 1 Upgrade 1"]
 title="Fierce Howl"
-description="• #ULTIMATE@ grants #Intangible@ for an additional &{0}~s"
+description="• #ULTIMATE@ grants #Intangible@ for an additional &{0}~s\n• #ULTIMATE@ deals &+{2}%~ more damage"
 icon="art/ult2upgrade1.png"
 
-[content.frame.ultimates."Ultimate 2 Upgrade 2"]
+[content.frame.ultimates."Ultimate 1 Upgrade 2"]
 title="Awoooo"
 description="• Gain &+{0}%~ #SPECIAL@ damage\n• #SPECIAL@ summons #+1@ additional #Direwolf@"
 add_stats=[{stat="Attack power secondary",values=[0.08,0.12,0.16,0.20]}]
+
+[content.frame.ultimates."Ultimate Power 2"]
+title="Hyper Dash"
+description="• Deal #135@ damage to enemies in your path\n• Gain #10@ HP on kill"
+icon="Heroes\\Red\\Ability_Wolf_Ultimate_1.png"
+
+[content.frame.ultimates."Ultimate 2 Upgrade 1"]
+title="Spasm"
+description="• After using #ULTIMATE@, gain #+20%@ #Move Speed@ for &{0}~s"
+icon="art/bloodwolf_sprint.png"
+
+[content.frame.ultimates."Ultimate 2 Upgrade 2"]
+title="Bloodsploding Dash"
+description="• #ULTIMATE@ triggers #POWER@ on up to &{0}~ enemies hit"
 
 [[content.frame.talents]]
 name="Attack More Bleeding"
 title="Corpse Explosion"
 icon="Heroes\\Red\\Skill Ultimate 2 Explosif.png"
-description="• #TRAIT@ becomes active (#40@s cooldown): your next #Bleed@ deals &+{0}%~ damage and marks the enemy to explode on death for &{1}~ area damage if #Bleeding@"
+description="• #TRAIT@ becomes active (#33@s cooldown): your next #Bleed@ deals &+{0}%~ damage and marks the enemy to explode on death for &{1}~ area damage if #Bleeding@"
 add_stats=[
 {stat="more bleed damage",values=[0.70,0.80,0.90,1.00]},
 ]
@@ -2198,7 +2312,7 @@ show_counter=true
 name="Power Spread"
 title="Spread"
 icon="Heroes\\Red\\Skill Power Wolf Quest.png"
-description="• Quest: Hit at least #2@ enemies with #Blood Seed@'s burst #10@ times\n• Gain #+1@ Damage each time (up to #+10@)\n• Reward: When #POWER@'s blood seed bursts, it spreads once to #3@ nearby enemies (&{0}%~ #Bleed@)"
+description="• Quest: Hit at least #2@ enemies with #Blood Seed@'s burst #20@ times\n• Gain #+0.5@ Damage each time (up to #+10@)\n• Reward: When #POWER@'s blood seed bursts, it spreads once to #3@ nearby enemies (&{0}%~ #Bleed@)"
 starter=true
 show_counter=true
 
@@ -2218,7 +2332,7 @@ description="• #POWER@ can be held to store up to #3@ levels of charge before 
 name="Special Rabid"
 title="Volatile Direwolf"
 icon="art/direwolfsummon.png"
-description="• Every &{0}~ seconds, gain a blood stack (up to #4@)\n• Summon one additional wolf per blood stack above #1@"
+description="• Every &{0}~ seconds, gain a blood stack (up to #4@)\n• Summon one additional direwolf per blood stack above #1@\n• Each wolf talent decreases the blood stack cooldown by #1@ second"
 starter=true
 show_counter=true
 
@@ -2238,9 +2352,10 @@ icon="Heroes\\Red\\Skill Attack Cleave.png"
 
 [[content.frame.talents]]
 name="Special Wolfy Harvest"
-title="Wolfy Harvest"
-description="• When a #Summoned Wolf@ dies, spawn a #Healing Orb@ (every &{0}~ seconds max)"
-icon="Heroes\\Romeo\\Skill Power Heal.png"
+title="Worlftex"
+description="• #SPECIAL@ wolves pull nearby enemies inward when landing from a leap\n• #SPECIAL@ deals &+{0}%~ more damage"
+icon="Heroes\\Aladdin\\Skill Special Vacuum.png"
+add_stats=[{stat="Attack power secondary",values=[0.28,0.32,0.36,0.40]}]
 
 [[content.frame.talents]]
 name="Passive Blood Scent"
@@ -2300,7 +2415,7 @@ add_stats=[
 [[content.frame.talents]]
 name="Special Wolfs Mark"
 title="Wolf's Mark"
-description="• #SPECIAL@ wolves' attacks leave enemies #MARKED@ for &{0}~ seconds\n• #MARKED@ targets take #+10%@ damage and spread this status to another nearby enemy when they die"
+description="• #SPECIAL@ wolves' attacks leave enemies #MARKED@ for &{0}~ seconds\n• #MARKED@ targets take #+25%@ damage and spread this status to another nearby enemy when they die"
 icon="Heroes\\Red\\Skill Defensive Mark.png"
 
 [[content.frame.talents]]
