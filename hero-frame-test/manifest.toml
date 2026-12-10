@@ -1,6 +1,6 @@
 [mod]
-id = "phase1-frame-test"
-name = "Phase 1 Frame Test"
+id = "hero-frame-test"
+name = "Hero Frame Test"
 version = "0.1.0"
 author = "Skigim"
 description = "In-game test hero for #577 and #523 Phase 1 fixes."
@@ -9,6 +9,8 @@ sdk_version = ">=3.0,<4"
 license = "MIT"
 experimental = true
 multiplayer_scope = "deterministic-shared"
+# init.lua logs the Wyrm empowered state (#616) and the gauge (#622) with R.debug.
+tags = ["test"]
 
 [[content]]
 kind = "hero"
@@ -52,6 +54,8 @@ root_motion = 0
 duration = 0.8
 cooldown = 2
 hits = [{ at = 0.2, radius = 4, damage = 100, gain = { Energy = 2.5 } }]
+# Test (#622 / PR #624): Power costs 10 Energy. Special fills the gauge to 30.
+cost = { Energy = 10 }
 steps = [
   { wait = 0.2 },
   { fire = "Heroes/Hero_Juliet/Hero_Juliet_Projectile", speed = 25, lifetime = 0.5, damage = 300 },
