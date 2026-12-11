@@ -3,32 +3,24 @@ id           = "rsmm-test-arena"
 name         = "RSMM test arena"
 version      = "0.1.0"
 author       = "RSMM"
-description  = "A training dummy for scripted playtests: an undead hog that stands still and attacks no one. Camps never pick it; a script spawns it."
+description  = "A training dummy for playtests: a scarecrow that stands still and never attacks, with its health set by `rsmm agent arena`. Camps never pick it; a script or a key spawns it."
 license      = "MIT"
 sdk_version  = ">=3.0,<4"
 enabled      = true
 tags         = ["tools"]
 experimental = true
+# Spawning beside the hero needs the hero's position.
+loader_flags = ["RSMM_ENABLE_HERO_CAPTURE"]
 
-# A Reaper copy. Power 1000 is more than any camp can pay, so camps never pick it;
-# `spawn.named` places it. Its def loads on maps that list the Undead Hogs tribe.
+# A Day Scarecrow copy: scarecrows already stand still and never attack
+# (Skigim, #653). Power 1000 is more than any camp can pay, so camps never pick
+# it. Its def loads on maps that list the Scarecrows tribe (Dark Hills).
 [[content]]
 kind  = "enemy"
 id    = "RSMM_Dummy"
-base  = "Standard_Undead_Hog_Reaper"
-tribe = "Undead_Hogs"
+base  = "Day_Scarecrow"
+tribe = "Scarecrows"
 power = 1000
 
-# No detection, no chase and no roaming, so it never picks a target and never
-# moves. The selector needs one attack; without a target it never fires.
-[content.ai]
-attacks               = ["Attack Cleaver"]
-detect_radius         = 0
-alerted_detect_radius = 0
-alert_radius          = 0
-roam_distance         = 0
-chase_radius          = 0
-
 [content.ai.values]
-"Raw Max Health"            = 1000
-"Move Locomotion Max Speed" = 0
+"Raw Max Health" = 1000
