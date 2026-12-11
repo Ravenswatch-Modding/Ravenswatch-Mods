@@ -1030,7 +1030,7 @@ edits = [
   { add_link = "State Basic Spin.while_active", to = "Tornado Timer" },
   { add_link = "State Basic Spin.on_enter?", to = "Tornado Timer" },
   { talent_number = "Trait Quest Card Slot 0", talent = "Trait Quest", values = [20.0, 24.0, 28.0, 32.0], percent = false },
-  { talent_number = "Trait Quest Card Slot 1", talent = "Trait Quest", values = [2.0, 2.0, 2.0, 2.0], percent = false },
+  { talent_number = "Trait Quest Card Slot 1", talent = "Trait Quest", values = [10.0, 10.0, 10.0, 10.0], percent = false },
   { talent_number = "Trait Quest Card Slot 2", talent = "Trait Quest", values = [1.0, 1.0, 1.0, 1.0], percent = false },
   { swap_ref = "Skill String Desc Trait Quest", node = "Trait Quest Card Slot 2 Selector", to = "Skill Trait Quest DMG Increase" },
   { talent_number = "Trait Quest Card Slot 3", talent = "Trait Quest", values = [1.0, 1.0, 1.0, 1.0], percent = true },
@@ -1310,6 +1310,20 @@ edits = [
   { link = "Skill Attack Special Crit Impact Position Selector.entries[7][1]", to = "Basic Spin Damage" },
   { link = "Skill Attack Special Crit Impact Position Selector.entries[8][0]", to = "State Basic Spin Active Loop" },
   { link = "Skill Attack Special Crit Impact Position Selector.entries[8][1]", to = "Basic Spin Damage" },
+  { set = "Skill Trait Quest Character Impacts Required.value", value = 10 },
+  { as = "Skill Trait Quest", from = "Hero_Common", clone = { "Teleport Out From Deathdoor Or Regular Tester" = "Draconic Binds Spin Hit Tester" } },
+  { link = "Draconic Binds Spin Hit Tester.test", to = "Skill Trait Quest" },
+  { link = "Draconic Binds Spin Hit Tester.on_true", to = "TRAIT_QUEST_EMPOWERED_CHARACTER_IMPACT_COUNTER_INC Event Sender" },
+  { link = "Draconic Binds Spin Hit Tester.on_false", to = "" },
+  { add_link = "Event On Basic Spin Character Impact.activates", to = "Draconic Binds Spin Hit Tester" },
+  { as = "Skill Defense Quest", from = "Beowulf", clone = { "Event Defensive Ability Wyrm Heal" = "Event Rampart Heal", "Defensive Ability Wyrm Health Resource Gain" = "Rampart Health Resource Gain", "Defensive Ability Wyrm Heal Operation" = "Rampart Heal Operation", "Defensive Ability Wyrm Heal Fx" = "Rampart Heal Fx", "Defensive Ability Wyrm Heal FMod Event" = "Rampart Heal FMod Event" } },
+  { as = "Skill Defense Quest", from = "Hero_Common", clone = { "Teleport Out From Deathdoor Or Regular Tester" = "Rampart Heal Tester" } },
+  { link = "Rampart Heal Tester.test", to = "Skill Defensive Quest Complete" },
+  { swap_ref = "Rampart Heal Operation", from = "Beowulf", node = "Defensive Ability Wyrm Heal Ratio", to = "Defensive Ability Wyrm Heal Ratio" },
+  { swap_ref = "Rampart Heal Operation", from = "Beowulf", node = "Skill Defensive Quest Healing Multiplier Operand", to = "Skill Defensive Quest Healing Multiplier Operand" },
+  { link = "Rampart Heal Tester.on_true", to = "Event Rampart Heal" },
+  { link = "Rampart Heal Tester.on_false", to = "" },
+  { add_link = "Event Defensive Ability Block.activates", to = "Rampart Heal Tester" },
 ]
 
 [content.frame.weapon]
@@ -1476,7 +1490,7 @@ starter = true
 [[content.frame.talents]]
 name = "Defense Quest"
 title = "Rampart"
-description = "• #Quest (x{0}):@ Blocking at least one attack during #DEFENSE@ grants #+{1} ARMOR@\n• #Complete@: #Wyrm DEFENSE@ heals &{2}%~ more in a larger radius"
+description = "• #Quest (x{0}):@ Blocking at least one attack during #DEFENSE@ grants #+{1} ARMOR@\n• #Complete@: Each attack blocked during #DEFENSE@ heals you"
 icon = "Heroes\\Beowulf\\Skill Defense Quest.png"
 starter = true
 show_counter = true
@@ -1515,7 +1529,7 @@ icon = "Heroes\\Aladdin\\Skill Defense Tornado.png"
 [[content.frame.talents]]
 name = "Trait Quest"
 title = "Draconic Binds"
-description = "• #Quest (x{0}):@ Hitting #{1}@ enemies with a single #Wyrm ability@ grants #+{2} DMG@\n• #Complete@: #TRAIT@ cooldown #-{3}%@, #Wyrm abilities@ deal &+{4}%~ damage"
+description = "• #Quest (x{0}):@ Every #{1}@ #ATTACK@ hits grant #+{2} DMG@\n• #Complete@: #TRAIT@ cooldown #-{3}%@"
 icon = "Heroes\\Beowulf\\Skill Trait_Quest.png"
 starter = true
 show_counter = true
