@@ -1,0 +1,34 @@
+[mod]
+id           = "rsmm-test-arena"
+name         = "RSMM test arena"
+version      = "0.1.0"
+author       = "RSMM"
+description  = "A training dummy for scripted playtests: an undead hog that stands still and attacks no one. Camps never pick it; a script spawns it."
+license      = "MIT"
+sdk_version  = ">=3.0,<4"
+enabled      = true
+tags         = ["tools"]
+experimental = true
+
+# A Reaper copy. Power 1000 is more than any camp can pay, so camps never pick it;
+# `spawn.named` places it. Its def loads on maps that list the Undead Hogs tribe.
+[[content]]
+kind  = "enemy"
+id    = "RSMM_Dummy"
+base  = "Standard_Undead_Hog_Reaper"
+tribe = "Undead_Hogs"
+power = 1000
+
+# No detection, no chase and no roaming, so it never picks a target and never
+# moves. The selector needs one attack; without a target it never fires.
+[content.ai]
+attacks               = ["Attack Cleaver"]
+detect_radius         = 0
+alerted_detect_radius = 0
+alert_radius          = 0
+roam_distance         = 0
+chase_radius          = 0
+
+[content.ai.values]
+"Raw Max Health"            = 1000
+"Move Locomotion Max Speed" = 0
