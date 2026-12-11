@@ -32,10 +32,20 @@ name = "the run has loaded"
 [[step]]
 wait = 2
 
+# Two screens follow the load and neither shows in `state` yet, so each gets
+# one press: the intro video, then the loading screen's "press any key".
 [[step]]
-press = "Validate"        # the loading screen waits for any key
+press = "Validate"
 device = "pad"
-name = "dismiss the loading screen"
+name = "skip the intro video"
+
+[[step]]
+wait = 2
+
+[[step]]
+press = "Validate"
+device = "pad"
+name = "press any key"
 
 [[step]]
 clear = true              # then press through whatever else is in the way
