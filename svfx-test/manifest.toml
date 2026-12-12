@@ -1,0 +1,92 @@
+#:schema https://docs.rsmm.me/manifest.schema.json
+# Issue #680 (Effects library 2h, S/VFX) step 3: one frame hero that carries
+# every S/VFX manifest key with no play report yet. Each button names what to
+# look and listen for. Not for publishing.
+
+[mod]
+id           = "svfx-test"
+name         = "S/VFX test hero (#680)"
+version      = "0.1.0"
+author       = "Ovilli"
+description  = "Test hero for the Effects library S/VFX layer: hit looks, shakes, sounds, ring, icons, extra animation, summon look, own effects."
+enabled      = true
+load_order   = 97
+sdk_version  = ">=3.0,<4"
+license      = "MIT"
+tags         = ["heroes", "test"]
+multiplayer_scope = "deterministic-shared"
+experimental = true
+loader_flags = ["RSMM_ENABLE_SKILL_HOOK", "RSMM_ENABLE_HERO_CAPTURE"]
+
+[[content]]
+kind        = "hero"
+id          = "SvfxTest"
+name        = "S/VFX Test"
+description = "Test hero for issue 680."
+
+[content.frame]
+rig      = "Hero_Romeo"
+mesh     = "Characters\\Heroes\\Romeo\\Romeo_GEO.fbx"
+material = "Characters\\Heroes\\Romeo\\Textures\\M_Romeo.mat.ot"
+level_up = "fx:Scorch"   # own effect on level up
+
+# ATTACK: hit fx (shipped), impact on each enemy, light shake, hit sound.
+[content.frame.abilities.attack]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Attack_Default_Step_1.fbx"
+hits = [
+  { at = 0.2, radius = 3, arc = 120, damage = 100, fx = "Settings\\FX\\Common_FX\\Basic_Impact_01.vfx.ot", impact = "Settings\\FX\\Common_FX\\Basic_Impact_01.vfx.ot", shake = "light", sound = "Heroes\\Hero_Romeo\\Hero_Romeo.entity.ot | Basic Attack FMod Event Character Impact Default" },
+]
+
+# POWER: range ring while it runs, button sound at 0 s, own icons, in place,
+# heavy shake, own effect with a ground decal and a light.
+[content.frame.abilities.power]
+clip          = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration      = 1.2
+cooldown      = 3
+root_motion   = 0
+indicator     = { radius = 4, forward = 0, color = [1, 0.2, 0.2, 1] }
+sound         = "Heroes\\Hero_Romeo\\Hero_Romeo.entity.ot | Primary Ability FMod Event Anim Out"
+icon          = "Heroes\\Red\\Ability_Wolf_Special.png"
+icon_disabled = "Heroes\\Red\\Ability_WOLF_Special_Disabled.png"
+hits = [ { at = 0.5, radius = 4, damage = 150, fx = "fx:Scorch", shake = "heavy" } ]
+
+# SPECIAL: usable while walking, an extra animation step, a summon wearing
+# its own albedo.
+[content.frame.abilities.special]
+clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_In.fbx"
+duration = 1.0
+cooldown = 6
+moving   = true
+steps    = [ { wait = 0.3 },
+             { summon = "Enemies/Wolves/Standard_Wolf_Timber", lifetime = 10, look = { albedo = "art/summon_alb.png" } } ]
+
+# DEFENSE: own projectile with own trail and impact effects.
+[content.frame.abilities.defense]
+clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Defense_Attack.fbx"
+cooldown = 2
+steps    = [ { wait = 0.2 }, { fire = "own:Bean", speed = 25, damage = 100 } ]
+
+[content.frame.abilities.trait]
+passive = true
+
+[content.frame.projectiles.Bean]
+model    = "art/projectiles/jack_bean.glb"
+albedo   = "art/projectiles/jack_projectiles_alb.png"
+scale    = 2.2
+lifetime = 0.8
+trail    = "fx:Sparks"
+impact   = "fx:Scorch"
+pierce   = false
+
+# Own effects: Scorch = ground decal + light + ring burst; Sparks = trail.
+[content.frame.effects.Scorch]
+layers = [
+  { texture = "art/fx/cracks.png", mesh = "decal", burst = 1, lifetime = 1.5, size = 4, colors = [[1, 0.5, 0.2, 1], [1, 0.3, 0.1, 0]] },
+  { light = 20, burst = 1, lifetime = 0.8, size = 6, colors = [[1, 0.5, 0.2, 1], [1, 0.4, 0.1, 0]] },
+  { texture = "art/fx/ring.png", burst = 1, lifetime = 0.5, size = [1, 1], grow = [1, 4], colors = [[1, 0.8, 0.4, 1], [1, 0.6, 0.2, 0]] },
+]
+
+[content.frame.effects.Sparks]
+layers = [
+  { texture = "art/fx/spark.png", rate = 40, lifetime = 0.3, size = [0.2, 0.35], speed = 1, colors = [[1, 0.9, 0.5, 1], [1, 0.7, 0.3, 0]] },
+]

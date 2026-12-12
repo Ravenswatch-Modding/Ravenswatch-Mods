@@ -6,7 +6,7 @@ author = "Pam"
 description = "Additive frame hero (separate from Beowulf) whose Basic Attack is a free-moving, Attack Speed-scaled channeled whirlwind using his Special intro and Bladestorm loop, resolving cleanly to regular stance with no final hit."
 license = "MIT"
 sdk_version = ">=3.0,<4"
-enabled = true
+enabled = false
 experimental = true
 multiplayer_scope = "deterministic-shared"
 tags = ["hero", "beowulf"]
