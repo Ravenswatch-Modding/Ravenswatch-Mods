@@ -1,0 +1,55 @@
+#:schema https://docs.rsmm.me/manifest.schema.json
+# Issue #678 (Effects library 2f, Conditions) step 4: while_status for Haste,
+# which no shared state tracks. The item gives Haste for 4 s after each dash;
+# the talent's bonus should follow it. Not for publishing.
+
+[mod]
+id           = "status-test"
+name         = "Status listener test (#678)"
+version      = "0.1.0"
+author       = "Ovilli"
+description  = "Test hero and item for while_status Haste."
+enabled      = true
+load_order   = 99
+sdk_version  = ">=3.0,<4"
+license      = "MIT"
+tags         = ["heroes", "test"]
+multiplayer_scope = "deterministic-shared"
+experimental = true
+loader_flags = ["RSMM_ENABLE_SKILL_HOOK", "RSMM_ENABLE_HERO_CAPTURE"]
+
+[[content]]
+kind        = "item"
+id          = "Haste_Test_Boots"
+base        = "Common/Armor_Per_Object"
+name        = "Haste Test Boots"
+description = "After dashing, gain Haste for 4 seconds."
+rarity      = "Common"
+effects     = [ { stat = "Haste", amount = 1, seconds = 4, on = "dash" } ]
+
+[[content]]
+kind        = "hero"
+id          = "StatusTest"
+name        = "Status Test"
+description = "Test hero for issue 678 while_status Haste."
+
+[content.frame]
+rig      = "Hero_Romeo"
+mesh     = "Characters\\Heroes\\Romeo\\Romeo_GEO.fbx"
+material = "Characters\\Heroes\\Romeo\\Textures\\M_Romeo.mat.ot"
+
+[content.frame.abilities.attack]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Attack_Default_Step_1.fbx"
+hits = [ { at = 0.2, radius = 3, arc = 120, damage = 100 } ]
+
+[content.frame.abilities.power]
+clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 1.2
+cooldown = 3
+hits     = [ { at = 0.4, radius = 3, damage = 100 } ]
+
+[[content.frame.talents]]
+name        = "Cond Haste"
+description = "While #HASTE@, basic attack power &+{0}%~"
+starter     = true
+add_stats   = [ { stat = "Attack power basic", values = [0.5, 0.5, 0.5, 0.5], while_status = "Haste" } ]

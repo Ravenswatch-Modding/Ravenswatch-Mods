@@ -1,0 +1,70 @@
+#:schema https://docs.rsmm.me/manifest.schema.json
+# Issue #678 (Effects library 2f, Conditions) step 4: stances. TRAIT moves on
+# to the next stance; each talent's bonus applies in one stance only, so the
+# observe log shows which stance is on. Not for publishing.
+
+[mod]
+id           = "stances-test"
+name         = "Stances test hero (#678)"
+version      = "0.1.0"
+author       = "Ovilli"
+description  = "Test hero for frame stances: one of Fire, Ice, Storm at a time."
+enabled      = false
+load_order   = 99
+sdk_version  = ">=3.0,<4"
+license      = "MIT"
+tags         = ["heroes", "test"]
+multiplayer_scope = "deterministic-shared"
+experimental = true
+loader_flags = ["RSMM_ENABLE_SKILL_HOOK", "RSMM_ENABLE_HERO_CAPTURE"]
+
+[[content]]
+kind        = "hero"
+id          = "StancesTest"
+name        = "Stances Test"
+description = "Test hero for issue 678 stances."
+
+[content.frame]
+rig      = "Hero_Romeo"
+mesh     = "Characters\\Heroes\\Romeo\\Romeo_GEO.fbx"
+material = "Characters\\Heroes\\Romeo\\Textures\\M_Romeo.mat.ot"
+
+[content.frame.stances]
+names = ["Fire", "Ice", "Storm"]
+
+[content.frame.abilities.attack]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Attack_Default_Step_1.fbx"
+hits = [ { at = 0.2, radius = 3, arc = 120, damage = 100 } ]
+
+[content.frame.abilities.power]
+clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 1.2
+cooldown = 3
+hits     = [ { at = 0.4, radius = 3, damage = 100 } ]
+
+# SPECIAL jumps straight to Ice.
+[content.frame.abilities.special]
+clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 0.8
+cooldown = 2
+hits     = [ { at = 0.3, radius = 3, damage = 60 } ]
+steps    = [ { stance = "Ice" } ]
+
+# TRAIT moves on: Fire -> Ice -> Storm -> Fire.
+[content.frame.abilities.trait]
+clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 0.6
+cooldown = 1
+steps    = [ { stance = "next" } ]
+
+[[content.frame.talents]]
+name        = "Ice Edge"
+description = "In Ice stance, basic attack power &+{0}%~"
+starter     = true
+add_stats   = [ { stat = "Attack power basic", values = [0.5, 0.5, 0.5, 0.5], while_stance = "Ice" } ]
+
+[[content.frame.talents]]
+name        = "Storm Edge"
+description = "In Storm stance, POWER attack power &+{0}%~"
+starter     = true
+add_stats   = [ { stat = "Attack power primary", values = [0.5, 0.5, 0.5, 0.5], while_stance = "Storm" } ]

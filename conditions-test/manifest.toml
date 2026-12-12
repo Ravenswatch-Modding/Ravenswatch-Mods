@@ -6,10 +6,10 @@
 [mod]
 id           = "conditions-test"
 name         = "Conditions test hero (#678)"
-version      = "0.5.0"
+version      = "0.6.0"
 author       = "Ovilli"
 description  = "Test hero for the Effects library Conditions layer: state, time-window, cooldown, counter and talent gates."
-enabled      = true
+enabled      = false
 load_order   = 98
 sdk_version  = ">=3.0,<4"
 license      = "MIT"
@@ -85,8 +85,9 @@ quest = { count = "kill", by = "attack", times = 5, reward = { add_stats = [
 #    once every 3 s.
 [[content.frame.talents]]
 name = "Cond Proc"
-description = "ATTACK hits set off a small blast (3 s cooldown)"
-proc = { on = "hit", by = "attack", cooldown = 3, hits = [ { at = 0.1, radius = 2, damage = 50 } ] }
+description = "Every #3@rd ATTACK hit sets off a small blast"
+starter = true
+proc = { on = "hit", by = "attack", every = 3, hits = [ { at = 0.1, radius = 2, damage = 50 } ] }
 
 # 7. Part gated by a talent: POWER sets off a second blast only while this
 #    talent is owned.
@@ -95,20 +96,20 @@ name    = "Cond Owned"
 description = "POWER sets off a second blast"
 actions = [ { on = "power", steps = [ { wait = 0.3 }, { hit = { radius = 5, damage = 50 } } ] } ]
 
-# 8. Enemies nearby (near): basic attack power +50% while 3 or more enemies
-#    are within 5 m.
-[[content.frame.talents]]
-name        = "Cond Crowd"
-description = "With #3@ or more enemies within 5 m, basic attack power &+{0}%~"
-add_stats   = [
-  { stat = "Attack power basic", values = [0.5, 0.5, 0.5, 0.5], near = { enemies = 3, radius = 5 } },
-]
+#OFF # 8. Enemies nearby (near): basic attack power +50% while 3 or more enemies
+#OFF #    are within 5 m.
+#OFF [[content.frame.talents]]
+#OFF name        = "Cond Crowd"
+#OFF description = "With #3@ or more enemies within 5 m, basic attack power &+{0}%~"
+#OFF add_stats   = [
+#OFF   { stat = "Attack power basic", values = [0.5, 0.5, 0.5, 0.5], near = { enemies = 3, radius = 5 } },
+#OFF ]
 
-# 9. Low health (health): basic attack power +50% while at or below half health.
-[[content.frame.talents]]
-name        = "Cond Low"
-description = "At or below #50%@ health, basic attack power &+{0}%~"
-starter     = true
-add_stats   = [
-  { stat = "Attack power basic", values = [0.5, 0.5, 0.5, 0.5], health = { below = 0.5 } },
-]
+#OFF # 9. Low health (health): basic attack power +50% while at or below half health.
+#OFF [[content.frame.talents]]
+#OFF name        = "Cond Low"
+#OFF description = "At or below #50%@ health, basic attack power &+{0}%~"
+#OFF starter     = true
+#OFF add_stats   = [
+#OFF   { stat = "Attack power basic", values = [0.5, 0.5, 0.5, 0.5], health = { below = 0.5 } },
+#OFF ]
