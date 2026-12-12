@@ -1,0 +1,47 @@
+#:schema https://docs.rsmm.me/manifest.schema.json
+# Issue #678 step 4: a kit `hit` counts as its button's (or a talent action's
+# `on` ability's) damage, not SPECIAL. Not for publishing.
+
+[mod]
+id           = "hittype-test"
+name         = "Hit type test (#678)"
+version      = "0.1.0"
+author       = "Ovilli"
+description  = "Test hero: POWER's steps hit and a talent action on ATTACK hit."
+enabled      = true
+load_order   = 99
+sdk_version  = ">=3.0,<4"
+license      = "MIT"
+tags         = ["heroes", "test"]
+multiplayer_scope = "deterministic-shared"
+experimental = true
+loader_flags = ["RSMM_ENABLE_SKILL_HOOK", "RSMM_ENABLE_HERO_CAPTURE"]
+
+[[content]]
+kind        = "hero"
+id          = "HitTypeTest"
+name        = "Hit Type Test"
+description = "Test hero for issue 678 hit types."
+
+[content.frame]
+rig      = "Hero_Romeo"
+mesh     = "Characters\\Heroes\\Romeo\\Romeo_GEO.fbx"
+material = "Characters\\Heroes\\Romeo\\Textures\\M_Romeo.mat.ot"
+
+[content.frame.abilities.attack]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Attack_Default_Step_1.fbx"
+hits = [ { at = 0.2, radius = 3, arc = 120, damage = 100 } ]
+
+# POWER: no hits of its own; its step's area should count as POWER.
+[content.frame.abilities.power]
+clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 1.2
+cooldown = 3
+steps    = [ { wait = 0.3 }, { hit = { radius = 5, damage = 50 } } ]
+
+# The action's area should count as ATTACK.
+[[content.frame.talents]]
+name        = "Echo Strike"
+description = "ATTACK also sets off a small blast"
+starter     = true
+actions     = [ { on = "attack", steps = [ { wait = 0.1 }, { hit = { radius = 3, damage = 30 } } ] } ]

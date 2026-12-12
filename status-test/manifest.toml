@@ -9,7 +9,7 @@ name         = "Status listener test (#678)"
 version      = "0.1.0"
 author       = "Ovilli"
 description  = "Test hero and item for while_status Haste."
-enabled      = true
+enabled      = false
 load_order   = 99
 sdk_version  = ">=3.0,<4"
 license      = "MIT"
