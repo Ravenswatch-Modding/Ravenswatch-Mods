@@ -244,6 +244,7 @@
 3D|Characters\Heroes\Melusine\Narrative\MELUSINE_Book_ReadyLoop.fbx|oCAnimation
 3D|Characters\Heroes\Melusine\Narrative\MELUSINE_Book_SelectionLoop.fbx|oCAnimation
 3D|Characters\Heroes\RED\RED_Human_GEO.fbx|oCGeometry
+3D|Characters\Heroes\RED\Textures\T_Red_Dagger_ALB.tga|oCTexture
 3D|Characters\Heroes\Romeo\Animations\Book\Rome_Book_InReady.fbx|oCAnimation
 3D|Characters\Heroes\Romeo\Animations\Book\Rome_Book_InSelection.fbx|oCAnimation
 3D|Characters\Heroes\Romeo\Animations\Book\Rome_Book_LoopDefeat.fbx|oCAnimation
@@ -309,6 +310,7 @@
 3D|Characters\Heroes\Romeo\Animations\Romeo_Ultimate_1_Perfect_Loop.fbx|oCAnimation
 3D|Characters\Heroes\Romeo\Animations\Romeo_Ultimate_1_SKILL_FlashyEnding_In.fbx|oCAnimation
 3D|Characters\Heroes\Romeo\Animations\Romeo_Walk_Loop.fbx|oCAnimation
+3D|Characters\Heroes\Romeo\OutputsTest_Bean_GEO.fbx|oCGeometry
 3D|Characters\Heroes\Romeo\Romeo_GEO.fbx|oCGeometry
 3D|Characters\Heroes\Romeo\Romeo_Rapiere_GEO.fbx|oCGeometry
 3D|Characters\Heroes\Romeo\Romeo_Rose_GEO.fbx|oCGeometry
@@ -594,6 +596,8 @@ EntitySettings|Heroes\Hero_Common\Hero_Common.entity.ot|oCEntitySettingsResource
 EntitySettings|Heroes\Hero_Common\Hero_Common_Update5.entity.ot|oCEntitySettingsResource
 EntitySettings|Heroes\Hero_Common\Hero_Drop_Bag.entity.ot|oCEntitySettingsResource
 EntitySettings|Heroes\Hero_Common\Hero_OutputsTest.entity.ot|oCEntitySettingsResource
+EntitySettings|Heroes\Hero_Common\Hero_OutputsTest_Bean.entity.ot|oCEntitySettingsResource
+EntitySettings|Heroes\Hero_Common\Hero_OutputsTest_Bean_Special.entity.ot|oCEntitySettingsResource
 EntitySettings|Heroes\Hero_Common\Hero_OutputsTest_Default.entity.ot|oCEntitySettingsResource
 EntitySettings|Heroes\Hero_Common\Hero_OutputsTest_Default_LowRes.entity.ot|oCEntitySettingsResource
 EntitySettings|Heroes\Hero_Common\Hero_OutputsTest_FX.entity.ot|oCEntitySettingsResource

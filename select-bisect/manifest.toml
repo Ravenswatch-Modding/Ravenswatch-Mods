@@ -1,0 +1,132 @@
+#:schema https://docs.rsmm.me/manifest.schema.json
+# Which part of outputs-test hides the hero-select model? Four cut-down
+# copies; each one adds one part to the base. Not for publishing.
+
+[mod]
+id           = "select-bisect"
+name         = "Select-screen bisect (#679)"
+version      = "0.1.0"
+author       = "Ovilli"
+description  = "Cut-down copies of the outputs-test hero, to find what hides its model on the hero-select screen."
+enabled      = true
+load_order   = 99
+sdk_version  = ">=3.0,<4"
+license      = "MIT"
+tags         = ["heroes", "test"]
+multiplayer_scope = "deterministic-shared"
+experimental = true
+
+[[content]]
+kind        = "hero"
+id          = "SelBase"
+name        = "SelBase"
+description = "attack, power, trait only"
+
+[content.frame]
+rig = "Hero_Romeo"
+mesh = "Characters\\Heroes\\Romeo\\Romeo_GEO.fbx"
+material = "Characters\\Heroes\\Romeo\\Textures\\M_Romeo.mat.ot"
+
+[content.frame.abilities.attack]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Attack_Default_Step_1.fbx"
+hits = [{ at = 0.2, radius = 3, arc = 120, damage = 100 }]
+
+[content.frame.abilities.power]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 1.2
+cooldown = 3
+hits = [{ at = 0.4, radius = 3, damage = 100 }]
+
+[content.frame.abilities.trait]
+passive = true
+
+[[content]]
+kind        = "hero"
+id          = "SelRes"
+name        = "SelRes"
+description = "plus a Fury resource"
+
+[content.frame]
+rig = "Hero_Romeo"
+mesh = "Characters\\Heroes\\Romeo\\Romeo_GEO.fbx"
+material = "Characters\\Heroes\\Romeo\\Textures\\M_Romeo.mat.ot"
+
+[content.frame.abilities.attack]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Attack_Default_Step_1.fbx"
+hits = [{ at = 0.2, radius = 3, arc = 120, damage = 100 }]
+
+[content.frame.abilities.power]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 1.2
+cooldown = 3
+hits = [{ at = 0.4, radius = 3, damage = 100 }]
+
+[content.frame.abilities.trait]
+passive = true
+
+[content.frame.resources.Fury]
+max = 100
+show_value = true
+
+[[content]]
+kind        = "hero"
+id          = "SelProj"
+name        = "SelProj"
+description = "plus the Bean projectile and special"
+
+[content.frame]
+rig = "Hero_Romeo"
+mesh = "Characters\\Heroes\\Romeo\\Romeo_GEO.fbx"
+material = "Characters\\Heroes\\Romeo\\Textures\\M_Romeo.mat.ot"
+
+[content.frame.abilities.attack]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Attack_Default_Step_1.fbx"
+hits = [{ at = 0.2, radius = 3, arc = 120, damage = 100 }]
+
+[content.frame.abilities.power]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 1.2
+cooldown = 3
+hits = [{ at = 0.4, radius = 3, damage = 100 }]
+
+[content.frame.abilities.trait]
+passive = true
+
+[content.frame.projectiles.Bean]
+model = "art/bean.glb"
+scale = 2.2
+lifetime = 0.6
+
+[content.frame.abilities.special]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 0.8
+cooldown = 2
+steps = [{ wait = 0.3 }, { fire = "own:Bean", angles = [0, 45, 90, 135, 180, 225, 270, 315], speed = 14, damage = 60, lifetime = 0.6 }]
+
+[[content]]
+kind        = "hero"
+id          = "SelHook"
+name        = "SelHook"
+description = "plus a kill output and its hook"
+
+[content.frame]
+rig = "Hero_Romeo"
+mesh = "Characters\\Heroes\\Romeo\\Romeo_GEO.fbx"
+material = "Characters\\Heroes\\Romeo\\Textures\\M_Romeo.mat.ot"
+
+[content.frame.abilities.power]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 1.2
+cooldown = 3
+hits = [{ at = 0.4, radius = 3, damage = 100 }]
+
+[content.frame.abilities.trait]
+passive = true
+
+[content.frame.abilities.attack]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Attack_Default_Step_1.fbx"
+hits = [{ at = 0.2, radius = 3, arc = 120, damage = 100, outputs = ["kill"] }]
+
+[[content.frame.hooks]]
+when = "Event Attack Ability Hit 1 Kill"
+steps = [ { hit = { radius = 4, damage = 100 } } ]

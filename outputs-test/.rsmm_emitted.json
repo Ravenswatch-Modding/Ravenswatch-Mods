@@ -1,8 +1,11 @@
 [
+  "3D/Characters/Heroes/Romeo/OutputsTest_Bean_GEO.fbx.Geometry.gen",
   "Definitions/Heroes/OutputsTest.herodef.UsedRscCache.ot",
   "Definitions/Heroes/OutputsTest.herodef.ot.DtHeroDefinition.gen",
   "EntitySettings/GameUis/Common_Ui/Life_Bar_Hero_OutputsTest.entity.ot.EntitySettingsResource.gen",
   "EntitySettings/Heroes/Hero_Common/Hero_OutputsTest.entity.ot.EntitySettingsResource.gen",
+  "EntitySettings/Heroes/Hero_Common/Hero_OutputsTest_Bean.entity.ot.EntitySettingsResource.gen",
+  "EntitySettings/Heroes/Hero_Common/Hero_OutputsTest_Bean_Special.entity.ot.EntitySettingsResource.gen",
   "EntitySettings/Heroes/Hero_Common/Hero_OutputsTest_Default.entity.UsedRscCache.ot",
   "EntitySettings/Heroes/Hero_Common/Hero_OutputsTest_Default.entity.ot.EntitySettingsResource.gen",
   "EntitySettings/Heroes/Hero_Common/Hero_OutputsTest_Default_LowRes.entity.UsedRscCache.ot",

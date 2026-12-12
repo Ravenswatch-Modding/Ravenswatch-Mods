@@ -5,7 +5,7 @@
 [mod]
 id           = "outputs-test"
 name         = "Outputs test hero (#679)"
-version      = "0.1.0"
+version      = "0.6.0"
 author       = "Ovilli"
 description  = "Test hero for the Effects library Outputs layer: resource gain on hit, steps hung on a hit's impact event."
 enabled      = true
@@ -28,10 +28,10 @@ rig      = "Hero_Romeo"
 mesh     = "Characters\\Heroes\\Romeo\\Romeo_GEO.fbx"
 material = "Characters\\Heroes\\Romeo\\Textures\\M_Romeo.mat.ot"
 
-# ATTACK: each enemy hit gives 10 Fury (hit `gain`, on the damage record's on_hit).
+# ATTACK: a kill sets off a blast (below).
 [content.frame.abilities.attack]
 clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Attack_Default_Step_1.fbx"
-hits = [ { at = 0.2, radius = 3, arc = 120, damage = 100, gain = { Fury = 10 } } ]
+hits = [ { at = 0.2, radius = 3, arc = 120, damage = 100, outputs = ["kill"] } ]
 
 # POWER: its hit's impact event (on_hit) fires a second, bigger hit through
 # frame.hooks: does an output hang steps today?
@@ -39,10 +39,16 @@ hits = [ { at = 0.2, radius = 3, arc = 120, damage = 100, gain = { Fury = 10 } }
 clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
 duration = 1.2
 cooldown = 3
-hits     = [ { at = 0.4, radius = 3, damage = 100 } ]
+hits     = [ { at = 0.4, radius = 3, damage = 100, outputs = ["first_hit"] } ]
+
+# Step 4 (#679): an attack kill sets off a blast; the power's first landing on
+# each enemy (not every tick) sets off the 0.3 s follow-up.
+[[content.frame.hooks]]
+when  = "Event Attack Ability Hit 1 Kill"
+steps = [ { hit = { radius = 4, damage = 100 } } ]
 
 [[content.frame.hooks]]
-when  = "Event Power Ability Hit 1 Character Impact"
+when  = "Event Power Ability Hit 1 First Hit"
 steps = [ { wait = 0.3 }, { hit = { radius = 5, damage = 50 } } ]
 
 [content.frame.abilities.trait]
@@ -51,3 +57,52 @@ passive = true
 [content.frame.resources.Fury]
 max = 100
 show_value = true
+
+# Step 4 (#679): each Bean that lands gives 5 Fury (projectile `gain`: the
+# Bean tells its hero, the hero pays). Pierces, so one shot can pay more than once.
+[content.frame.projectiles.Bean]
+model    = "art/bean.glb"
+scale    = 2.2
+lifetime = 0.6
+gain     = { Fury = 5 }
+
+[content.frame.abilities.special]
+clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 0.8
+cooldown = 2
+steps    = [ { wait = 0.3 }, { fire = "own:Bean", angles = [0, 45, 90, 135, 180, 225, 270, 315], speed = 14, damage = 60, lifetime = 0.6 } ]
+
+# Step 4 (#679) probe 2: senders with no target reached no one (modes 0-2,
+# 2026-12-12). Now with broadcast on, modes 0 and 1: does the hero hear them?
+
+[[content.frame.edits]]
+notify_owner = "RSMM_OT_B0"
+to = "Event Attack Ability Hit 1 Character Impact"
+
+[[content.frame.edits]]
+set = "Owner RSMM_OT_B0 Sender.mode"
+value = 0
+
+[[content.frame.edits]]
+set = "Owner RSMM_OT_B0 Sender.broadcast"
+value = true
+
+[[content.frame.hooks]]
+event = "RSMM_OT_B0"
+steps = [ { wait = 0.01 } ]
+
+[[content.frame.edits]]
+notify_owner = "RSMM_OT_B1"
+to = "Event Attack Ability Hit 1 Character Impact"
+
+[[content.frame.edits]]
+set = "Owner RSMM_OT_B1 Sender.mode"
+value = 1
+
+[[content.frame.edits]]
+set = "Owner RSMM_OT_B1 Sender.broadcast"
+value = true
+
+[[content.frame.hooks]]
+event = "RSMM_OT_B1"
+steps = [ { wait = 0.01 } ]
