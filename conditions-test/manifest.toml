@@ -1,0 +1,114 @@
+#:schema https://docs.rsmm.me/manifest.schema.json
+# Issue #678 (Effects library 2f, Conditions) step 3: which conditions a frame
+# hero can use today. Each talent switches its own stat, so the observe log
+# shows which condition fired. Not for publishing.
+
+[mod]
+id           = "conditions-test"
+name         = "Conditions test hero (#678)"
+version      = "0.5.0"
+author       = "Ovilli"
+description  = "Test hero for the Effects library Conditions layer: state, time-window, cooldown, counter and talent gates."
+enabled      = true
+load_order   = 98
+sdk_version  = ">=3.0,<4"
+license      = "MIT"
+tags         = ["heroes", "test"]
+multiplayer_scope = "deterministic-shared"
+experimental = true
+loader_flags = ["RSMM_ENABLE_SKILL_HOOK", "RSMM_ENABLE_HERO_CAPTURE"]
+
+[[content]]
+kind        = "hero"
+id          = "ConditionsTest"
+name        = "Conditions Test"
+description = "Test hero for issue 678."
+
+[content.frame]
+rig      = "Hero_Romeo"
+mesh     = "Characters\\Heroes\\Romeo\\Romeo_GEO.fbx"
+material = "Characters\\Heroes\\Romeo\\Textures\\M_Romeo.mat.ot"
+
+[content.frame.abilities.attack]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Attack_Default_Step_1.fbx"
+hits = [ { at = 0.2, radius = 3, arc = 120, damage = 100 } ]
+
+[content.frame.abilities.power]
+clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 1.2
+cooldown = 3
+hits     = [ { at = 0.4, radius = 3, damage = 100 } ]
+
+[content.frame.abilities.special]
+clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 0.8
+cooldown = 2
+hits     = [ { at = 0.3, radius = 3, damage = 60 } ]
+
+[content.frame.abilities.trait]
+passive = true
+
+# 1. State gate (ValueSelector): Attack power basic +50% only while POWER runs.
+[[content.frame.talents]]
+name      = "Cond During"
+description = "+{0}% basic attack power while POWER runs"
+add_stats = [ { stat = "Attack power basic", values = [0.5, 0.5, 0.5, 0.5], during = "POWER" } ]
+
+# 2. Time window (Timer): Attack power primary +50% for 3 s after SPECIAL.
+[[content.frame.talents]]
+name      = "Cond After"
+description = "+{0}% POWER attack power for 3 s after SPECIAL"
+add_stats = [ { stat = "Attack power primary", values = [0.5, 0.5, 0.5, 0.5], after = "SPECIAL", seconds = 3 } ]
+
+# 3. Being hit + cooldown gate: Attack power defensive +50% for 3 s after
+#    taking damage, at most once every 8 s.
+[[content.frame.talents]]
+name      = "Cond Hurt"
+description = "+{0}% DEFENSE attack power for 3 s after you are hit (8 s cooldown)"
+add_stats = [ { stat = "Attack power defensive", values = [0.5, 0.5, 0.5, 0.5], on = "damage_taken", seconds = 3, cooldown = 8 } ]
+
+# 4. Next-use window: crit chance basic +50% within 4 s after SPECIAL, until the
+#    next ATTACK ends.
+[[content.frame.talents]]
+name      = "Cond Next"
+description = "+{0}% basic crit chance on your next ATTACK within 4 s of SPECIAL"
+add_stats = [ { stat = "Crit chance basic", values = [0.5, 0.5, 0.5, 0.5], after = "SPECIAL", seconds = 4, next = "ATTACK" } ]
+
+# 5. Counter (quest): 5 kills, then Max health +20% from then on.
+[[content.frame.talents]]
+name  = "Cond Quest"
+description = "Quest: 5 ATTACK kills. Reward: +{0}% max health"
+quest = { count = "kill", by = "attack", times = 5, reward = { add_stats = [
+  { stat = "Max health", values = [0.2, 0.2, 0.2, 0.2] } ] } }
+
+# 6. Cooldown gate on a reaction: an attack hit lands a small blast, at most
+#    once every 3 s.
+[[content.frame.talents]]
+name = "Cond Proc"
+description = "ATTACK hits set off a small blast (3 s cooldown)"
+proc = { on = "hit", by = "attack", cooldown = 3, hits = [ { at = 0.1, radius = 2, damage = 50 } ] }
+
+# 7. Part gated by a talent: POWER sets off a second blast only while this
+#    talent is owned.
+[[content.frame.talents]]
+name    = "Cond Owned"
+description = "POWER sets off a second blast"
+actions = [ { on = "power", steps = [ { wait = 0.3 }, { hit = { radius = 5, damage = 50 } } ] } ]
+
+# 8. Enemies nearby (near): basic attack power +50% while 3 or more enemies
+#    are within 5 m.
+[[content.frame.talents]]
+name        = "Cond Crowd"
+description = "With #3@ or more enemies within 5 m, basic attack power &+{0}%~"
+add_stats   = [
+  { stat = "Attack power basic", values = [0.5, 0.5, 0.5, 0.5], near = { enemies = 3, radius = 5 } },
+]
+
+# 9. Low health (health): basic attack power +50% while at or below half health.
+[[content.frame.talents]]
+name        = "Cond Low"
+description = "At or below #50%@ health, basic attack power &+{0}%~"
+starter     = true
+add_stats   = [
+  { stat = "Attack power basic", values = [0.5, 0.5, 0.5, 0.5], health = { below = 0.5 } },
+]
