@@ -8,7 +8,7 @@ name         = "Outputs test hero (#679)"
 version      = "0.10.0"
 author       = "Ovilli"
 description  = "Test hero for the Effects library Outputs layer: resource gain on hit, steps hung on a hit's impact event."
-enabled      = true
+enabled      = false
 load_order   = 98
 sdk_version  = ">=3.0,<4"
 license      = "MIT"
