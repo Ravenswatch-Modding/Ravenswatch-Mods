@@ -5,7 +5,7 @@
 [mod]
 id           = "outputs-test"
 name         = "Outputs test hero (#679)"
-version      = "0.8.0"
+version      = "0.10.0"
 author       = "Ovilli"
 description  = "Test hero for the Effects library Outputs layer: resource gain on hit, steps hung on a hit's impact event."
 enabled      = true
@@ -31,7 +31,7 @@ material = "Characters\\Heroes\\Romeo\\Textures\\M_Romeo.mat.ot"
 # ATTACK: a kill sets off a blast (below).
 [content.frame.abilities.attack]
 clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Attack_Default_Step_1.fbx"
-hits = [ { at = 0.2, radius = 3, arc = 120, damage = 100, outputs = ["kill"] } ]
+hits = [ { at = 0.2, radius = 3, arc = 120, damage = 100, outputs = ["kill", "kill_or_destroy", "damage_dealt", "blocked", "no_effect", "non_character"] } ]
 
 # POWER: its hit's impact event (on_hit) fires a second, bigger hit through
 # frame.hooks: does an output hang steps today?
@@ -65,6 +65,7 @@ model    = "art/bean.glb"
 scale    = 2.2
 lifetime = 0.6
 gain     = { Fury = 5 }
+gain_on  = "first_hit"
 
 [content.frame.abilities.special]
 clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
