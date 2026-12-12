@@ -9,7 +9,7 @@ name         = "S/VFX test hero (#680)"
 version      = "0.2.0"
 author       = "Ovilli"
 description  = "Test hero for the Effects library S/VFX layer: hit looks, shakes, sounds, ring, icons, extra animation, summon look, own effects."
-enabled      = true
+enabled      = false
 load_order   = 97
 sdk_version  = ">=3.0,<4"
 license      = "MIT"

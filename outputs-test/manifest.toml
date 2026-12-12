@@ -1,0 +1,53 @@
+#:schema https://docs.rsmm.me/manifest.schema.json
+# Issue #679 (Effects library 2g, Outputs) step 3: which outputs a frame hero
+# can use today. Not for publishing.
+
+[mod]
+id           = "outputs-test"
+name         = "Outputs test hero (#679)"
+version      = "0.1.0"
+author       = "Ovilli"
+description  = "Test hero for the Effects library Outputs layer: resource gain on hit, steps hung on a hit's impact event."
+enabled      = true
+load_order   = 98
+sdk_version  = ">=3.0,<4"
+license      = "MIT"
+tags         = ["heroes", "test"]
+multiplayer_scope = "deterministic-shared"
+experimental = true
+loader_flags = ["RSMM_ENABLE_SKILL_HOOK", "RSMM_ENABLE_HERO_CAPTURE"]
+
+[[content]]
+kind        = "hero"
+id          = "OutputsTest"
+name        = "Outputs Test"
+description = "Test hero for issue 679."
+
+[content.frame]
+rig      = "Hero_Romeo"
+mesh     = "Characters\\Heroes\\Romeo\\Romeo_GEO.fbx"
+material = "Characters\\Heroes\\Romeo\\Textures\\M_Romeo.mat.ot"
+
+# ATTACK: each enemy hit gives 10 Fury (hit `gain`, on the damage record's on_hit).
+[content.frame.abilities.attack]
+clip = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Attack_Default_Step_1.fbx"
+hits = [ { at = 0.2, radius = 3, arc = 120, damage = 100, gain = { Fury = 10 } } ]
+
+# POWER: its hit's impact event (on_hit) fires a second, bigger hit through
+# frame.hooks: does an output hang steps today?
+[content.frame.abilities.power]
+clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Power_Default_Out.fbx"
+duration = 1.2
+cooldown = 3
+hits     = [ { at = 0.4, radius = 3, damage = 100 } ]
+
+[[content.frame.hooks]]
+when  = "Event Power Ability Hit 1 Character Impact"
+steps = [ { wait = 0.3 }, { hit = { radius = 5, damage = 50 } } ]
+
+[content.frame.abilities.trait]
+passive = true
+
+[content.frame.resources.Fury]
+max = 100
+show_value = true
