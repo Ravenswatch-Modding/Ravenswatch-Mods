@@ -1,0 +1,15 @@
+#:schema https://docs.rsmm.me/manifest.schema.json
+
+[mod]
+id               = "dev-boost"
+name             = "Dev Boost"
+version          = "0.2.0"
+author           = "Skigim"
+description      = "Configurable local testing aid: move speed, attack power, starting level, cooldown reset, starting Dream Shards, and starting Magical Objects."
+enabled          = true
+sdk_version      = ">=3.0,<4"
+experimental     = true
+multiplayer_scope = "deterministic-shared"
+loader_flags     = ["RSMM_ENABLE_HERO_CAPTURE"]
+tags             = ["dev", "testing", "cheat"]
+license          = "MIT"
