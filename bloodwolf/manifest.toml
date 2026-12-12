@@ -7,7 +7,7 @@ author="Pam"
 description="Make them bleed."
 license="MIT"
 sdk_version=">=3.0,<4"
-enabled=true
+enabled=false
 multiplayer_scope="deterministic-shared"
 tags=["hero","red"]
 

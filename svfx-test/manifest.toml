@@ -6,7 +6,7 @@
 [mod]
 id           = "svfx-test"
 name         = "S/VFX test hero (#680)"
-version      = "0.1.0"
+version      = "0.2.0"
 author       = "Ovilli"
 description  = "Test hero for the Effects library S/VFX layer: hit looks, shakes, sounds, ring, icons, extra animation, summon look, own effects."
 enabled      = true
@@ -48,7 +48,9 @@ indicator     = { radius = 4, forward = 0, color = [1, 0.2, 0.2, 1] }
 sound         = "Heroes\\Hero_Romeo\\Hero_Romeo.entity.ot | Primary Ability FMod Event Anim Out"
 icon          = "Heroes\\Red\\Ability_Wolf_Special.png"
 icon_disabled = "Heroes\\Red\\Ability_WOLF_Special_Disabled.png"
-hits = [ { at = 0.5, radius = 4, damage = 150, fx = "fx:Scorch", shake = "heavy" } ]
+screen        = "level_up"   # v0.2: level-up screen look on press
+# v0.2: slow motion on impact
+hits = [ { at = 0.5, radius = 4, damage = 150, fx = "fx:Scorch", shake = "heavy", slow_motion = { scale = 0.2, hold = 0.3, ramp = 0.6 } } ]
 
 # SPECIAL: usable while walking, an extra animation step, a summon wearing
 # its own albedo.
@@ -64,6 +66,7 @@ steps    = [ { wait = 0.3 },
 [content.frame.abilities.defense]
 clip     = "Characters\\Heroes\\Romeo\\Animations\\Romeo_Defense_Attack.fbx"
 cooldown = 2
+screen   = "good"   # v0.2: green vignette on press
 steps    = [ { wait = 0.2 }, { fire = "own:Bean", speed = 25, damage = 100 } ]
 
 [content.frame.abilities.trait]
@@ -90,3 +93,31 @@ layers = [
 layers = [
   { texture = "art/fx/spark.png", rate = 40, lifetime = 0.3, size = [0.2, 0.35], speed = 1, colors = [[1, 0.9, 0.5, 1], [1, 0.7, 0.3, 0]] },
 ]
+
+# v0.2: init.lua writes a HUD label (R.ui.hud.label) counting seconds.
+
+# v0.2: value animation: the hero's body swells to 1.6x and back over the
+# 1.2 s of the power (a curve on its mesh scale).
+[[content.frame.edits]]
+clone = { "Level Up Render Setting Intensity Value Anim" = "Body Pulse" }
+from = "Heroes/Hero_Common/Hero_Common"
+[[content.frame.edits]]
+curve = "Body Pulse"
+keys = [[0, 1], [0.4, 1.6], [1, 1]]
+seconds = 1.2
+[[content.frame.edits]]
+link = "Character Mesh.value_10"
+to = "Body Pulse"
+[[content.frame.edits]]
+add_link = "State Power Ability.activates"
+to = "Body Pulse"
+
+# v0.2: 3D text (the enemies' DEBUG floating text) over the hero during power.
+[[content.frame.edits]]
+clone = { "DEBUG 3D text" = "Power Text", "DEBUG text string format" = "Power Text Format" }
+from = "Enemies/Cultists/Cultists_Model"
+[[content.frame.edits]]
+unlink_reads = "Power Text Format"
+[[content.frame.edits]]
+add_link = "State Power Ability.while_active"
+to = "Power Text"
