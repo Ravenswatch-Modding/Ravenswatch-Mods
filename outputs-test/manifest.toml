@@ -5,7 +5,7 @@
 [mod]
 id           = "outputs-test"
 name         = "Outputs test hero (#679)"
-version      = "0.6.0"
+version      = "0.8.0"
 author       = "Ovilli"
 description  = "Test hero for the Effects library Outputs layer: resource gain on hit, steps hung on a hit's impact event."
 enabled      = true
@@ -72,37 +72,12 @@ duration = 0.8
 cooldown = 2
 steps    = [ { wait = 0.3 }, { fire = "own:Bean", angles = [0, 45, 90, 135, 180, 225, 270, 315], speed = 14, damage = 60, lifetime = 0.6 } ]
 
-# Step 4 (#679) probe 2: senders with no target reached no one (modes 0-2,
-# 2026-12-12). Now with broadcast on, modes 0 and 1: does the hero hear them?
-
+# notify: the hero tells itself. Each attack hit broadcasts RSMM_OT_HIT and
+# the hero's own hook hears it (built from probe 3, 2026-12-12).
 [[content.frame.edits]]
-notify_owner = "RSMM_OT_B0"
+notify = "RSMM_OT_HIT"
 to = "Event Attack Ability Hit 1 Character Impact"
 
-[[content.frame.edits]]
-set = "Owner RSMM_OT_B0 Sender.mode"
-value = 0
-
-[[content.frame.edits]]
-set = "Owner RSMM_OT_B0 Sender.broadcast"
-value = true
-
 [[content.frame.hooks]]
-event = "RSMM_OT_B0"
-steps = [ { wait = 0.01 } ]
-
-[[content.frame.edits]]
-notify_owner = "RSMM_OT_B1"
-to = "Event Attack Ability Hit 1 Character Impact"
-
-[[content.frame.edits]]
-set = "Owner RSMM_OT_B1 Sender.mode"
-value = 1
-
-[[content.frame.edits]]
-set = "Owner RSMM_OT_B1 Sender.broadcast"
-value = true
-
-[[content.frame.hooks]]
-event = "RSMM_OT_B1"
+event = "RSMM_OT_HIT"
 steps = [ { wait = 0.01 } ]

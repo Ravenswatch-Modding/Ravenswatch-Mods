@@ -4,7 +4,7 @@ name = "Hero Frame Test"
 version = "0.1.0"
 author = "Skigim"
 description = "In-game test hero for #577 and #523 Phase 1 fixes."
-enabled = true
+enabled = false
 sdk_version = ">=3.0,<4"
 license = "MIT"
 experimental = true
