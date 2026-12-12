@@ -1,6 +1,6 @@
--- S/VFX test (#680) v0.2: a HUD label on its own (R.ui.hud.label).
+-- S/VFX test (#680) v0.2: text on the HUD on its own (R.ui.hud.gauge, bar = false).
 local R = require "rsmm"
-local label, why = R.ui.hud.label{ x = 60, y = 240, color = "#ffcc33" }
+local label, why = R.ui.hud.gauge{ bar = false, x = 60, y = 240, color = "#ffcc33" }
 if not label then
     R.log("svfx-test: no HUD label: " .. tostring(why))
     return
