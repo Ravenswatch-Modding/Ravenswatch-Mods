@@ -6,7 +6,7 @@
 [mod]
 id           = "svfx-test"
 name         = "S/VFX test hero (#680)"
-version      = "0.2.0"
+version      = "0.3.0"
 author       = "Ovilli"
 description  = "Test hero for the Effects library S/VFX layer: hit looks, shakes, sounds, ring, icons, extra animation, summon look, own effects."
 enabled      = false
@@ -94,7 +94,7 @@ layers = [
   { texture = "art/fx/spark.png", rate = 40, lifetime = 0.3, size = [0.2, 0.35], speed = 1, colors = [[1, 0.9, 0.5, 1], [1, 0.7, 0.3, 0]] },
 ]
 
-# v0.2: init.lua writes a HUD label (R.ui.hud.label) counting seconds.
+# v0.3: init.lua makes a text gauge (bar = false) and a bar; both change every second.
 
 # v0.2: value animation: the hero's body swells to 1.6x and back over the
 # 1.2 s of the power (a curve on its mesh scale).
